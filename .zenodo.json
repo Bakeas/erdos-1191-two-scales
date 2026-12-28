@@ -1,0 +1,17 @@
+{
+  "title": "Barriers for averaging arguments and the two-scale problem for Sidon sets (around Erdős Problems #1191 and #329)",
+  "version": "1.0.0",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "A research note on a two-scale relative of Erdős Problem #1191 on the density of infinite Sidon sets, with the data, code and Lean 4 files behind its computations and machine-checked statements. The note asks how dense one Sidon set can be at two scales X and X^β at once. It gives known-type bounds, a random-model barrier for averaged pair counts, a variational problem for the cross-sum obstruction (values 3^(-1/2) and 2^(-1/2)), a counterexample to residue-class forms of that obstruction, a structural question with conditional consequences for Erdős Problem #329, and exact computations. The note does not solve Erdős Problem #1191 and is no progress on its question (i). All content was produced with AI (Anthropic's Claude) under the author's direction; the proofs were checked by AI and partly in Lean, not by a human expert.",
+  "notes": "Licences: the text of the note (paper/) and the data (data/) under CC BY 4.0; the code (code/, reproduce.py) and the Lean files (lean/) under the Apache License 2.0. See README.md (section Licences), LICENSE, LICENSE-CC-BY-4.0.txt and NOTICE.",
+  "creators": [
+    {
+      "name": "Bakeas, Vasileios",
+      "affiliation": "University of Thessaly",
+      "orcid": "0009-0002-9714-9372"
+    }
+  ],
+  "license": "cc-by-4.0",
+  "keywords": ["Sidon sets", "Erdos problems", "additive combinatorics"]
+}

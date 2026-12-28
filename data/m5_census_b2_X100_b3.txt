@@ -1,0 +1,41 @@
+B2 adversarial T: X=100 beta=3 Y=1000000; U = Singer image q=997 m=995007 u=243259 t=272963; |U cap [1,X]| = 0; |U cap (X,Y]| = 998
+constraints: |T| >= n_min = 600 (= ceil(0.6 sqrt Y)), tau <= 0.6; 20 restarts (seeds 1000..1019), 12 s each
+search objective (lexicographic): (greedy S1 size [3 runs], |G(T)|, P = sum_v 2^(-r(v))); moves drop/add/swap, accepted if the objective does not decrease
+baseline T = U cap (X,Y] (|T|=998): |G|=0, max S1=0 (exact), S1/sqrtX=0.0000
+restart  0 strat 0: |T|=600 tau=346/600 d2=0.6000 W8abs=0.1431 W8cs=0.1431 |G|=1 S1=1 (exact) S1/sqrtX=0.1000 check=1 iters=12628 impr=305 P=2.002
+restart  1 strat 1: |T|=600 tau=328/600 d2=0.6000 W8abs=0.1528 W8cs=0.1528 |G|=2 S1=2 (exact) S1/sqrtX=0.2000 check=1 iters=27120 impr=337 P=2.750
+restart  2 strat 2: |T|=600 tau=332/600 d2=0.6000 W8abs=0.1570 W8cs=0.1570 |G|=3 S1=2 (exact) S1/sqrtX=0.2000 check=1 iters=27942 impr=414 P=3.002
+restart  3 strat 3: |T|=600 tau=334/600 d2=0.6000 W8abs=0.1489 W8cs=0.1489 |G|=3 S1=2 (exact) S1/sqrtX=0.2000 check=1 iters=28441 impr=367 P=3.500
+restart  4 strat 4: |T|=600 tau=327/600 d2=0.6000 W8abs=0.1544 W8cs=0.1544 |G|=2 S1=2 (exact) S1/sqrtX=0.2000 check=1 iters=27143 impr=366 P=2.516
+restart  5 strat 0: |T|=600 tau=332/600 d2=0.6000 W8abs=0.1520 W8cs=0.1520 |G|=3 S1=2 (exact) S1/sqrtX=0.2000 check=1 iters=27401 impr=395 P=3.008
+restart  6 strat 1: |T|=600 tau=352/600 d2=0.6000 W8abs=0.1453 W8cs=0.1453 |G|=2 S1=2 (exact) S1/sqrtX=0.2000 check=1 iters=27101 impr=321 P=2.254
+restart  7 strat 2: |T|=600 tau=341/600 d2=0.6000 W8abs=0.1538 W8cs=0.1538 |G|=3 S1=3 (exact) S1/sqrtX=0.3000 check=1 iters=25934 impr=438 P=3.250
+restart  8 strat 3: |T|=600 tau=344/600 d2=0.6000 W8abs=0.1464 W8cs=0.1464 |G|=2 S1=2 (exact) S1/sqrtX=0.2000 check=1 iters=27414 impr=370 P=2.563
+restart  9 strat 4: |T|=600 tau=329/600 d2=0.6000 W8abs=0.1501 W8cs=0.1501 |G|=2 S1=2 (exact) S1/sqrtX=0.2000 check=1 iters=27400 impr=327 P=2.531
+restart 10 strat 0: |T|=600 tau=333/600 d2=0.6000 W8abs=0.1495 W8cs=0.1495 |G|=3 S1=2 (exact) S1/sqrtX=0.2000 check=1 iters=20394 impr=341 P=3.031
+restart 11 strat 1: |T|=600 tau=340/600 d2=0.6000 W8abs=0.1479 W8cs=0.1479 |G|=1 S1=1 (exact) S1/sqrtX=0.1000 check=1 iters=12943 impr=278 P=1.266
+restart 12 strat 2: |T|=600 tau=348/600 d2=0.6000 W8abs=0.1517 W8cs=0.1517 |G|=2 S1=2 (exact) S1/sqrtX=0.2000 check=1 iters=16051 impr=381 P=2.133
+restart 13 strat 3: |T|=600 tau=346/600 d2=0.6000 W8abs=0.1449 W8cs=0.1449 |G|=2 S1=2 (exact) S1/sqrtX=0.2000 check=1 iters=23792 impr=366 P=2.266
+restart 14 strat 4: |T|=600 tau=324/600 d2=0.6000 W8abs=0.1530 W8cs=0.1530 |G|=2 S1=2 (exact) S1/sqrtX=0.2000 check=1 iters=17979 impr=320 P=2.516
+restart 15 strat 0: |T|=600 tau=320/600 d2=0.6000 W8abs=0.1531 W8cs=0.1531 |G|=3 S1=3 (exact) S1/sqrtX=0.3000 check=1 iters=25654 impr=348 P=3.008
+restart 16 strat 1: |T|=600 tau=337/600 d2=0.6000 W8abs=0.1501 W8cs=0.1501 |G|=2 S1=2 (exact) S1/sqrtX=0.2000 check=1 iters=25252 impr=272 P=2.504
+restart 17 strat 2: |T|=600 tau=340/600 d2=0.6000 W8abs=0.1545 W8cs=0.1545 |G|=3 S1=2 (exact) S1/sqrtX=0.2000 check=1 iters=26807 impr=373 P=3.125
+restart 18 strat 3: |T|=600 tau=330/600 d2=0.6000 W8abs=0.1521 W8cs=0.1521 |G|=2 S1=2 (exact) S1/sqrtX=0.2000 check=1 iters=28423 impr=364 P=2.625
+restart 19 strat 4: |T|=600 tau=343/600 d2=0.6000 W8abs=0.1474 W8cs=0.1474 |G|=3 S1=2 (exact) S1/sqrtX=0.2000 check=1 iters=27270 impr=378 P=3.250
+
+BEST: restart 7: |T|=600 tau=341/600 d2=0.6000 W8abs=0.1538 W8cs=0.1538 |G|=3 S1=3 (exact) S1/sqrtX=0.3000
+block profile of best T (8 blocks of (X,Y]): 0.112 0.120 0.092 0.108 0.142 0.130 0.152 0.145
+mod  2: T [298, 302] | V [503, 495] | G [2, 1] | S1 [2, 1]
+mod  3: T [208, 205, 187] | V [336, 349, 313] | G [2, 0, 1] | S1 [2, 0, 1]
+mod  4: T [148, 153, 150, 149] | V [253, 255, 250, 240] | G [1, 1, 1, 0] | S1 [1, 1, 1, 0]
+mod  5: T [88, 143, 133, 124, 112] | V [168, 225, 222, 192, 191] | G [1, 0, 0, 1, 1] | S1 [1, 0, 0, 1, 1]
+mod  6: T [112, 105, 86, 96, 100, 101] | V [178, 168, 144, 158, 181, 169] | G [1, 0, 1, 1, 0, 0] | S1 [1, 0, 1, 1, 0, 0]
+mod  7: T [85, 85, 90, 86, 90, 78, 86] | V [152, 139, 152, 148, 146, 119, 142] | G [1, 0, 0, 2, 0, 0, 0] | S1 [1, 0, 0, 2, 0, 0, 0]
+mod  8: T [75, 79, 83, 84, 73, 74, 67, 65] | V [124, 129, 125, 132, 129, 126, 125, 108] | G [1, 0, 1, 0, 0, 1, 0, 0] | S1 [1, 0, 1, 0, 0, 1, 0, 0]
+mod  9: T [62, 68, 62, 87, 65, 57, 59, 72, 68] | V [108, 112, 110, 125, 113, 95, 103, 124, 108] | G [1, 0, 0, 0, 0, 0, 1, 0, 1] | S1 [1, 0, 0, 0, 0, 0, 1, 0, 1]
+mod 10: T [49, 77, 64, 64, 59, 39, 66, 69, 60, 53] | V [94, 118, 108, 98, 100, 74, 107, 114, 94, 91] | G [0, 0, 0, 0, 1, 1, 0, 0, 1, 0] | S1 [0, 0, 0, 0, 1, 1, 0, 0, 1, 0]
+mod 11: T [62, 56, 57, 45, 54, 43, 51, 52, 64, 50, 66] | V [101, 92, 96, 78, 80, 76, 97, 93, 102, 82, 101] | G [0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1] | S1 [0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1]
+mod 12: T [56, 51, 45, 48, 51, 54, 56, 54, 41, 48, 49, 47] | V [95, 81, 78, 70, 92, 86, 83, 87, 66, 88, 89, 83] | G [1, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0] | S1 [1, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0]
+G (best) = [24, 45, 98]
+S1 (best) = [24, 45, 98]
+total 242.9 s

@@ -1,0 +1,11 @@
+PASS b2_X31_Sii_Usinger4 | d1^2 = 9/31 ~ 0.2903; (|T|/sqrt Y)^2 = 484/961 ~ 0.5036
+PASS b2.5_X31_Sii_Usinger0 | d1^2 = 9/31 ~ 0.2903; (|T|/sqrt Y)^2 = 2809/5350 ~ 0.5250
+PASS b2.5_X31_Sii_Usinger2 | d1^2 = 9/31 ~ 0.2903; (|T|/sqrt Y)^2 = 2809/5350 ~ 0.5250
+PASS b2.5_X31_Sii_Usinger4 | d1^2 = 9/31 ~ 0.2903; (|T|/sqrt Y)^2 = 1352/2675 ~ 0.5054
+PASS b3_X31_Sii_Ubose5 | d1^2 = 9/31 ~ 0.2903; (|T|/sqrt Y)^2 = 15876/29791 ~ 0.5329
+PASS b3_X31_Sii_Usinger0 | d1^2 = 9/31 ~ 0.2903; (|T|/sqrt Y)^2 = 15129/29791 ~ 0.5078
+PASS b3_X31_Sii_Usinger1 | d1^2 = 9/31 ~ 0.2903; (|T|/sqrt Y)^2 = 15876/29791 ~ 0.5329
+PASS b3_X31_Sii_Usinger2 | d1^2 = 9/31 ~ 0.2903; (|T|/sqrt Y)^2 = 15876/29791 ~ 0.5329
+PASS b3_X31_Sii_Usinger3 | d1^2 = 9/31 ~ 0.2903; (|T|/sqrt Y)^2 = 16/31 ~ 0.5161
+ALL PASS
+EXIT 0

@@ -1,0 +1,392 @@
+name                                X beta         Y   S1 |S1|    d1        U   |U|   |V|      alpha*  a*/sY a*/|V|    tau  status   (a)   (b)   (c)  src
+b1.5_X31_Si_Ubose5                 31  1.5       172    i    6  1.08     bose     7     7           3  0.229  0.429  0.667     opt     7     1     3  milp
+b1.5_X31_Si_Usinger0               31  1.5       172    i    6  1.08   singer    13    11           5  0.381  0.455  0.800     opt    11     3     4  milp
+b1.5_X31_Si_Usinger1               31  1.5       172    i    6  1.08   singer    14    13           5  0.381  0.385  0.600     opt    13     2     3  milp
+b1.5_X31_Si_Usinger2               31  1.5       172    i    6  1.08   singer    14    10           5  0.381  0.500  0.800     opt    10     4     3  milp
+b1.5_X31_Si_Usinger3               31  1.5       172    i    6  1.08   singer    12    11           4  0.305  0.364  0.500     opt    11     2     4  milp
+b1.5_X31_Si_Usinger4               31  1.5       172    i    6  1.08   singer    12     9           4  0.305  0.444  0.500     opt     9     2     3  milp
+b1.5_X57_Si_Ubose5                 57  1.5       430    i    8  1.06     bose    18    16           5  0.241  0.312  0.600     opt    16     2     5  milp
+b1.5_X57_Si_Usinger0               57  1.5       430    i    8  1.06   singer    21    20           8  0.386  0.400  0.500     opt    20     4     6  milp
+b1.5_X57_Si_Usinger1               57  1.5       430    i    8  1.06   singer    17    15           6  0.289  0.400  0.500     opt    15     2     5  milp
+b1.5_X57_Si_Usinger2               57  1.5       430    i    8  1.06   singer    19    16           7  0.338  0.438  0.714     opt    16     4     5  milp
+b1.5_X57_Si_Usinger3               57  1.5       430    i    8  1.06   singer    18    14           7  0.338  0.500  0.571     opt    14     3     5  milp
+b1.5_X57_Si_Usinger4               57  1.5       430    i    8  1.06   singer    18    16           7  0.338  0.438  0.714     opt    16     4     4  milp
+b1.5_X133_Si_Ubose5               133  1.5      1533    i   12  1.04     bose    39    38          14  0.358  0.368  0.714     opt    38     7     8  milp
+b1.5_X133_Si_Usinger0             133  1.5      1533    i   12  1.04   singer    40    36          14  0.358  0.389  0.714     opt    36     8     9  milp
+b1.5_X133_Si_Usinger1             133  1.5      1533    i   12  1.04   singer    39    34          13  0.332  0.382  0.538     opt    34     6     8  milp
+b1.5_X133_Si_Usinger2             133  1.5      1533    i   12  1.04   singer    39    36          14  0.358  0.389  0.571     opt    36     9     9  milp
+b1.5_X133_Si_Usinger3             133  1.5      1533    i   12  1.04   singer    36    30          13  0.332  0.433  0.692     opt    30     8     9  milp
+b1.5_X133_Si_Usinger4             133  1.5      1533    i   12  1.04   singer    40    39          13  0.332  0.333  0.615     opt    39     7     9  milp
+b1.5_X307_Si_Ubose5               307  1.5      5379    i   18  1.03     bose    67    64          23  0.314  0.359  0.652     opt    64    12    15  milp
+b1.5_X307_Si_Usinger0             307  1.5      5379    i   18  1.03   singer    74    72          23  0.314  0.319  0.696     opt    72    15    15  milp
+b1.5_X307_Si_Usinger1             307  1.5      5379    i   18  1.03   singer    74    72          24  0.327  0.333  0.458     opt    72    12    14  milp
+b1.5_X307_Si_Usinger2             307  1.5      5379    i   18  1.03   singer    73    68          23  0.314  0.338  0.609     opt    68    14    15  milp
+b1.5_X307_Si_Usinger3             307  1.5      5379    i   18  1.03   singer    73    68          23  0.314  0.338  0.609     opt    68    12    16  milp
+b1.5_X307_Si_Usinger4             307  1.5      5379    i   18  1.03   singer    74    71          24  0.327  0.338  0.583     opt    71    13    16  milp
+b1.5_X553_Si_Ubose5               553  1.5     13004    i   24  1.02     bose    95    91          30  0.263  0.330  0.467     opt    91    16    25  milp
+b1.5_X553_Si_Usinger0             553  1.5     13004    i   24  1.02   singer    99    98          32  0.281  0.327  0.500     opt    98    17    24  milp
+b1.5_X553_Si_Usinger1             553  1.5     13004    i   24  1.02   singer    98    95          30  0.263  0.316  0.533     opt    95    15    24  milp
+b1.5_X553_Si_Usinger2             553  1.5     13004    i   24  1.02   singer   103   100          33  0.289  0.330  0.545     opt   100    17    25  milp
+b1.5_X553_Si_Usinger3             553  1.5     13004    i   24  1.02   singer   106   100          33  0.289  0.330  0.606     opt   100    21    22  milp
+b1.5_X553_Si_Usinger4             553  1.5     13004    i   24  1.02   singer   104   101          34  0.298  0.337  0.500     opt   101    19    23  milp
+b1.5_X993_Si_Ubose5               993  1.5     31291    i   32  1.02     bose   175   166          46  0.260  0.277  0.565     opt   166    25    28  milp
+b1.5_X993_Si_Usinger0             993  1.5     31291    i   32  1.02   singer   176   169          47  0.266  0.278  0.574     opt   169    25    28  milp
+b1.5_X993_Si_Usinger1             993  1.5     31291    i   32  1.02   singer   175   171          48  0.271  0.281  0.562     opt   171    28    28  milp
+b1.5_X993_Si_Usinger2             993  1.5     31291    i   32  1.02   singer   177   172          47  0.266  0.273  0.596     opt   172    27    28  milp
+b1.5_X993_Si_Usinger3             993  1.5     31291    i   32  1.02   singer   176   170          49  0.277  0.288  0.571     opt   170    28    29  milp
+b1.5_X993_Si_Usinger4             993  1.5     31291    i   32  1.02   singer   176   168          48  0.271  0.286  0.562     opt   168    27    28  milp
+b1.5_X2257_Si_Ubose3             2257  1.5    107225    i   48  1.01     bose   321   314     [78,83]  0.238  0.248  0.526      TL   314    44    54  ils-spread
+b1.5_X2257_Si_Usinger0           2257  1.5    107225    i   48  1.01   singer   324   318     [78,86]  0.238  0.245  0.526      TL   318    45    52  ils-spread
+b1.5_X2257_Si_Usinger1           2257  1.5    107225    i   48  1.01   singer   321   314     [77,86]  0.235  0.245  0.545      TL   314    47    56  ils-spread
+b1.5_X2257_Si_Usinger2           2257  1.5    107225    i   48  1.01   singer   326   320     [79,85]  0.241  0.247  0.570      TL   320    47    53  ils-spread
+b1.5_X4557_Si_Ubose3             4557  1.5    307622    i   68  1.01     bose   554   546   [121,142]  0.218  0.222  0.545      TL   546    75    86  ils-spread
+b1.5_X4557_Si_Usinger0           4557  1.5    307622    i   68  1.01   singer   557   546   [120,145]  0.216  0.220  0.567      TL   546    74    86  ils-spread
+b1.5_X4557_Si_Usinger1           4557  1.5    307622    i   68  1.01   singer   554   548   [121,144]  0.218  0.221  0.512      TL   548    74    84  ils-spread
+b1.5_X4557_Si_Usinger2           4557  1.5    307622    i   68  1.01   singer   554   547   [118,144]  0.213  0.216  0.525      TL   547    70    85  ils-spread
+b1.5_X9507_Si_Ubose3             9507  1.5    926969    i   98  1.01     bose   956   945   [175,216]  0.182  0.185  0.531      TL   945   110   127  ils-spread
+b1.5_X9507_Si_Usinger0           9507  1.5    926969    i   98  1.01   singer   959   951   [174,214]  0.181  0.183  0.529      TL   951   109   128  ils-spread
+b1.5_X9507_Si_Usinger1           9507  1.5    926969    i   98  1.01   singer   955   944   [175,216]  0.182  0.185  0.514      TL   944   106   126  ils-spread
+b1.5_X9507_Si_Usinger2           9507  1.5    926969    i   98  1.01   singer   957   947   [176,218]  0.183  0.186  0.580      TL   947   111   130  ils-top
+b1.5_X31_Sii_Ubose5                31  1.5       172   ii    3  0.54     bose     7     7           5  0.381  0.714  0.600     opt     7     2     6  milp
+b1.5_X31_Sii_Usinger0              31  1.5       172   ii    3  0.54   singer    13    11           8  0.610  0.727  0.875     opt    11     3     6  milp
+b1.5_X31_Sii_Usinger1              31  1.5       172   ii    3  0.54   singer    14    13           9  0.686  0.692  0.667     opt    13     2     6  milp
+b1.5_X31_Sii_Usinger2              31  1.5       172   ii    3  0.54   singer    14    10           7  0.534  0.700  0.714     opt    10     5     7  milp
+b1.5_X31_Sii_Usinger3              31  1.5       172   ii    3  0.54   singer    12    11           7  0.534  0.636  0.714     opt    11     2     6  milp
+b1.5_X31_Sii_Usinger4              31  1.5       172   ii    3  0.54   singer    12     9           7  0.534  0.778  0.571     opt     9     2     6  milp
+b1.5_X57_Sii_Ubose5                57  1.5       430   ii    5  0.66     bose    18    16          11  0.530  0.688  0.455     opt    16     4     9  milp
+b1.5_X57_Sii_Usinger0              57  1.5       430   ii    5  0.66   singer    21    20          12  0.579  0.600  0.583     opt    20     6     9  milp
+b1.5_X57_Sii_Usinger1              57  1.5       430   ii    5  0.66   singer    17    15          10  0.482  0.667  0.600     opt    15     4    10  milp
+b1.5_X57_Sii_Usinger2              57  1.5       430   ii    5  0.66   singer    19    16          10  0.482  0.625  0.900     opt    16     9     9  milp
+b1.5_X57_Sii_Usinger3              57  1.5       430   ii    5  0.66   singer    18    14           8  0.386  0.571  0.750     opt    14     5     9  milp
+b1.5_X57_Sii_Usinger4              57  1.5       430   ii    5  0.66   singer    18    16           9  0.434  0.562  0.778     opt    16     6     9  milp
+b1.5_X133_Sii_Ubose5              133  1.5      1533   ii    7  0.61     bose    39    38          20  0.511  0.526  0.650     opt    38    10    14  milp
+b1.5_X133_Sii_Usinger0            133  1.5      1533   ii    7  0.61   singer    40    36          20  0.511  0.556  0.700     opt    36    14    16  milp
+b1.5_X133_Sii_Usinger1            133  1.5      1533   ii    7  0.61   singer    39    34          19  0.485  0.559  0.632     opt    34    11    14  milp
+b1.5_X133_Sii_Usinger2            133  1.5      1533   ii    7  0.61   singer    39    36          19  0.485  0.528  0.684     opt    36    14    15  milp
+b1.5_X133_Sii_Usinger3            133  1.5      1533   ii    7  0.61   singer    36    30          18  0.460  0.600  0.500     opt    30     9    16  milp
+b1.5_X133_Sii_Usinger4            133  1.5      1533   ii    7  0.61   singer    40    39          20  0.511  0.513  0.600     opt    39    13    13  milp
+b1.5_X307_Sii_Ubose5              307  1.5      5379   ii   11  0.63     bose    67    64          32  0.436  0.500  0.625     opt    64    18    25  milp
+b1.5_X307_Sii_Usinger0            307  1.5      5379   ii   11  0.63   singer    74    72          34  0.464  0.472  0.618     opt    72    23    29  milp
+b1.5_X307_Sii_Usinger1            307  1.5      5379   ii   11  0.63   singer    74    72          35  0.477  0.486  0.514     opt    72    20    26  milp
+b1.5_X307_Sii_Usinger2            307  1.5      5379   ii   11  0.63   singer    73    68          34  0.464  0.500  0.588     opt    68    25    27  milp
+b1.5_X307_Sii_Usinger3            307  1.5      5379   ii   11  0.63   singer    73    68          33  0.450  0.485  0.576     opt    68    17    27  milp
+b1.5_X307_Sii_Usinger4            307  1.5      5379   ii   11  0.63   singer    74    71          34  0.464  0.479  0.588     opt    71    21    29  milp
+b1.5_X553_Sii_Ubose5              553  1.5     13004   ii   13  0.55     bose    95    91          45  0.395  0.495  0.444     opt    91    23    48  milp
+b1.5_X553_Sii_Usinger0            553  1.5     13004   ii   13  0.55   singer    99    98          48  0.421  0.490  0.604     opt    98    31    44  milp
+b1.5_X553_Sii_Usinger1            553  1.5     13004   ii   13  0.55   singer    98    95          47  0.412  0.495  0.532     opt    95    26    46  milp
+b1.5_X553_Sii_Usinger2            553  1.5     13004   ii   13  0.55   singer   103   100          50  0.438  0.500  0.600     opt   100    31    49  milp
+b1.5_X553_Sii_Usinger3            553  1.5     13004   ii   13  0.55   singer   106   100          51  0.447  0.510  0.647     opt   100    32    47  milp
+b1.5_X553_Sii_Usinger4            553  1.5     13004   ii   13  0.55   singer   104   101          50  0.438  0.495  0.600     opt   101    30    46  milp
+b1.5_X993_Sii_Ubose5              993  1.5     31291   ii   19  0.60     bose   175   166     [74,79]  0.418  0.446  0.541      TL   166    48    58  ils-spread
+b1.5_X993_Sii_Usinger0            993  1.5     31291   ii   19  0.60   singer   176   169     [72,80]  0.407  0.426  0.611      TL   169    47    58  ils-top
+b1.5_X993_Sii_Usinger1            993  1.5     31291   ii   19  0.60   singer   175   171     [72,82]  0.407  0.421  0.694      TL   171    54    56  ils-top
+b1.5_X993_Sii_Usinger2            993  1.5     31291   ii   19  0.60   singer   177   172     [72,81]  0.407  0.419  0.583      TL   172    54    55  milp
+b1.5_X993_Sii_Usinger3            993  1.5     31291   ii   19  0.60   singer   176   170     [73,83]  0.413  0.429  0.589      TL   170    47    56  ils-spread
+b1.5_X993_Sii_Usinger4            993  1.5     31291   ii   19  0.60   singer   176   168     [74,82]  0.418  0.440  0.608      TL   168    55    56  ils-spread
+b1.5_X2257_Sii_Usinger0          2257  1.5    107225   ii   31  0.65   singer   324   318   [112,141]  0.342  0.352  0.580      TL   318    80   101  ils-spread
+b1.5_X4557_Sii_Usinger0          4557  1.5    307622   ii   47  0.70   singer   557   546   [161,217]  0.290  0.295  0.590      TL   546   115   146  ils-spread
+b1.5_X9507_Sii_Usinger0          9507  1.5    926969   ii   67  0.69   singer   959   951   [254,369]  0.264  0.267  0.697      TL   951   192   237  ils-top
+b1.5_X31_Siii_Ubose5               31  1.5       172  iii    6  1.08     bose     7     7           3  0.229  0.429  0.333     opt     7     1     3  milp
+b1.5_X31_Siii_Usinger0             31  1.5       172  iii    6  1.08   singer    13    11           5  0.381  0.455  1.000     opt    11     3     4  milp
+b1.5_X31_Siii_Usinger1             31  1.5       172  iii    6  1.08   singer    14    13           5  0.381  0.385  0.800     opt    13     2     3  milp
+b1.5_X31_Siii_Usinger2             31  1.5       172  iii    6  1.08   singer    14    10           5  0.381  0.500  0.600     opt    10     3     3  milp
+b1.5_X31_Siii_Usinger3             31  1.5       172  iii    6  1.08   singer    12    11           5  0.381  0.455  0.600     opt    11     2     4  milp
+b1.5_X31_Siii_Usinger4             31  1.5       172  iii    6  1.08   singer    12     9           4  0.305  0.444  0.500     opt     9     2     4  milp
+b1.5_X57_Siii_Ubose5               57  1.5       430  iii    9  1.19     bose    18    16           6  0.289  0.375  0.667     opt    16     3     5  milp
+b1.5_X57_Siii_Usinger0             57  1.5       430  iii    9  1.19   singer    21    20           6  0.289  0.300  0.667     opt    20     4     5  milp
+b1.5_X57_Siii_Usinger1             57  1.5       430  iii    9  1.19   singer    17    15           6  0.289  0.400  0.500     opt    15     3     6  milp
+b1.5_X57_Siii_Usinger2             57  1.5       430  iii    9  1.19   singer    19    16           6  0.289  0.375  0.667     opt    16     4     6  milp
+b1.5_X57_Siii_Usinger3             57  1.5       430  iii    9  1.19   singer    18    14           5  0.241  0.357  0.600     opt    14     2     6  milp
+b1.5_X57_Siii_Usinger4             57  1.5       430  iii    9  1.19   singer    18    16           7  0.338  0.438  0.857     opt    16     4     6  milp
+b1.5_X133_Siii_Ubose5             133  1.5      1533  iii   11  0.95     bose    39    38          16  0.409  0.421  0.688     opt    38     8    10  milp
+b1.5_X133_Siii_Usinger0           133  1.5      1533  iii   11  0.95   singer    40    36          14  0.358  0.389  0.571     opt    36    10     9  milp
+b1.5_X133_Siii_Usinger1           133  1.5      1533  iii   11  0.95   singer    39    34          14  0.358  0.412  0.571     opt    34     9     8  milp
+b1.5_X133_Siii_Usinger2           133  1.5      1533  iii   11  0.95   singer    39    36          16  0.409  0.444  0.625     opt    36    10    10  milp
+b1.5_X133_Siii_Usinger3           133  1.5      1533  iii   11  0.95   singer    36    30          13  0.332  0.433  0.615     opt    30     7    11  milp
+b1.5_X133_Siii_Usinger4           133  1.5      1533  iii   11  0.95   singer    40    39          16  0.409  0.410  0.562     opt    39     8    10  milp
+b1.5_X307_Siii_Ubose5             307  1.5      5379  iii   14  0.80     bose    67    64          27  0.368  0.422  0.556     opt    64    13    22  milp
+b1.5_X307_Siii_Usinger0           307  1.5      5379  iii   14  0.80   singer    74    72          30  0.409  0.417  0.633     opt    72    20    23  milp
+b1.5_X307_Siii_Usinger1           307  1.5      5379  iii   14  0.80   singer    74    72          28  0.382  0.389  0.536     opt    72    15    23  milp
+b1.5_X307_Siii_Usinger2           307  1.5      5379  iii   14  0.80   singer    73    68          30  0.409  0.441  0.633     opt    68    20    21  milp
+b1.5_X307_Siii_Usinger3           307  1.5      5379  iii   14  0.80   singer    73    68          30  0.409  0.441  0.600     opt    68    16    24  milp
+b1.5_X307_Siii_Usinger4           307  1.5      5379  iii   14  0.80   singer    74    71          29  0.395  0.408  0.586     opt    71    16    23  milp
+b1.5_X553_Siii_Ubose5             553  1.5     13004  iii   18  0.77     bose    95    91          39  0.342  0.429  0.538     opt    91    24    35  milp
+b1.5_X553_Siii_Usinger0           553  1.5     13004  iii   18  0.77   singer    99    98          40  0.351  0.408  0.525     opt    98    25    37  milp
+b1.5_X553_Siii_Usinger1           553  1.5     13004  iii   18  0.77   singer    98    95          41  0.360  0.432  0.512     opt    95    23    39  milp
+b1.5_X553_Siii_Usinger2           553  1.5     13004  iii   18  0.77   singer   103   100          42  0.368  0.420  0.690     opt   100    26    37  milp
+b1.5_X553_Siii_Usinger3           553  1.5     13004  iii   18  0.77   singer   106   100          42  0.368  0.420  0.595     opt   100    26    36  milp
+b1.5_X553_Siii_Usinger4           553  1.5     13004  iii   18  0.77   singer   104   101          40  0.351  0.396  0.600     opt   101    22    38  milp
+b1.5_X993_Siii_Ubose5             993  1.5     31291  iii   22  0.70     bose   175   166     [65,72]  0.367  0.392  0.554      TL   166    40    51  milp
+b1.5_X993_Siii_Usinger0           993  1.5     31291  iii   22  0.70   singer   176   169     [66,74]  0.373  0.391  0.606      TL   169    43    52  ils-spread
+b1.5_X993_Siii_Usinger1           993  1.5     31291  iii   22  0.70   singer   175   171     [66,74]  0.373  0.386  0.667      TL   171    49    51  milp
+b1.5_X993_Siii_Usinger2           993  1.5     31291  iii   22  0.70   singer   177   172     [68,76]  0.384  0.395  0.603      TL   172    50    49  milp
+b1.5_X993_Siii_Usinger3           993  1.5     31291  iii   22  0.70   singer   176   170     [64,74]  0.362  0.376  0.594      TL   170    42    52  ils-spread
+b1.5_X993_Siii_Usinger4           993  1.5     31291  iii   22  0.70   singer   176   168     [67,74]  0.379  0.399  0.612      TL   168    46    49  milp
+b1.5_X2257_Siii_Usinger0         2257  1.5    107225  iii   31  0.65   singer   324   318   [112,143]  0.342  0.352  0.625      TL   318    81   105  ils-spread
+b1.5_X4557_Siii_Usinger0         4557  1.5    307622  iii   38  0.56   singer   557   546   [188,260]  0.339  0.344  0.681      TL   546   149   190  ils-spread
+b1.5_X9507_Siii_Usinger0         9507  1.5    926969  iii   51  0.52   singer   959   951   [300,456]  0.312  0.315  0.780      TL   951   252   322  ils-top
+b2_X31_Si_Ubose5                   31    2       961    i    6  1.08     bose    25    25          15  0.484  0.600  0.533     opt    25     8    11  milp
+b2_X31_Si_Usinger0                 31    2       961    i    6  1.08   singer    32    32          17  0.548  0.531  0.647     opt    32    13    12  milp
+b2_X31_Si_Usinger1                 31    2       961    i    6  1.08   singer    28    27          16  0.516  0.593  0.625     opt    27    10    12  milp
+b2_X31_Si_Usinger2                 31    2       961    i    6  1.08   singer    32    32          17  0.548  0.531  0.588     opt    32    10    11  milp
+b2_X31_Si_Usinger3                 31    2       961    i    6  1.08   singer    32    30          16  0.516  0.533  0.562     opt    30     9    13  milp
+b2_X31_Si_Usinger4                 31    2       961    i    6  1.08   singer    30    30          17  0.548  0.567  0.588     opt    30    10    12  milp
+b2_X57_Si_Ubose5                   57    2      3249    i    8  1.06     bose    57    57          28  0.491  0.491  0.500     opt    57    15    22  milp
+b2_X57_Si_Usinger0                 57    2      3249    i    8  1.06   singer    56    56          30  0.526  0.536  0.567     opt    56    21    20  milp
+b2_X57_Si_Usinger1                 57    2      3249    i    8  1.06   singer    51    51          28  0.491  0.549  0.536     opt    51    18    21  milp
+b2_X57_Si_Usinger2                 57    2      3249    i    8  1.06   singer    56    55          29  0.509  0.527  0.621     opt    55    20    21  milp
+b2_X57_Si_Usinger3                 57    2      3249    i    8  1.06   singer    53    52          29  0.509  0.558  0.517     opt    52    17    21  milp
+b2_X57_Si_Usinger4                 57    2      3249    i    8  1.06   singer    56    56          31  0.544  0.554  0.677     opt    56    23    22  milp
+b2_X133_Si_Ubose5                 133    2     17689    i   12  1.04     bose   129   128          64  0.481  0.500  0.656     opt   128    49    54  milp
+b2_X133_Si_Usinger0               133    2     17689    i   12  1.04   singer   130   130          66  0.496  0.508  0.591     opt   130    49    54  milp
+b2_X133_Si_Usinger1               133    2     17689    i   12  1.04   singer   134   133          66  0.496  0.496  0.591     opt   133    49    56  milp
+b2_X133_Si_Usinger2               133    2     17689    i   12  1.04   singer   123   123          64  0.481  0.520  0.562     opt   123    45    55  milp
+b2_X133_Si_Usinger3               133    2     17689    i   12  1.04   singer   126   125          62  0.466  0.496  0.500     opt   125    40    56  milp
+b2_X133_Si_Usinger4               133    2     17689    i   12  1.04   singer   131   129          62  0.466  0.481  0.532     opt   129    38    51  milp
+b2_X307_Si_Ubose3                 307    2     94249    i   18  1.03     bose   304   302   [139,159]  0.453  0.460  0.612      TL   302   103   135  ils-spread
+b2_X307_Si_Usinger0               307    2     94249    i   18  1.03   singer   307   307   [139,162]  0.453  0.453  0.612      TL   307   100   127  ils-top
+b2_X307_Si_Usinger1               307    2     94249    i   18  1.03   singer   307   304   [140,161]  0.456  0.461  0.643      TL   304   108   128  ils-spread
+b2_X307_Si_Usinger2               307    2     94249    i   18  1.03   singer   307   305   [141,163]  0.459  0.462  0.567      TL   305   100   134  ils-spread
+b2_X553_Si_Ubose3                 553    2    305809    i   24  1.02     bose   552   552   [238,300]  0.430  0.431  0.756      TL   552   195   248  ils-top
+b2_X553_Si_Usinger0               553    2    305809    i   24  1.02   singer   549   548   [239,297]  0.432  0.436  0.749      TL   548   200   244  ils-spread
+b2_X553_Si_Usinger1               553    2    305809    i   24  1.02   singer   550   549   [237,296]  0.429  0.432  0.738      TL   549   195   245  ils-top
+b2_X553_Si_Usinger2               553    2    305809    i   24  1.02   singer   551   550   [235,298]  0.425  0.427  0.664      TL   550   194   245  ils-spread
+b2_X993_Si_Ubose3                 993    2    986049    i   32  1.02     bose   985   984   [393,538]  0.396  0.399  0.822      TL   984   338   441  ils-top
+b2_X993_Si_Usinger0               993    2    986049    i   32  1.02   singer   989   987   [397,536]  0.400  0.402  0.783      TL   987   337   432  ils-top
+b2_X993_Si_Usinger1               993    2    986049    i   32  1.02   singer   990   989   [401,534]  0.404  0.405  0.810      TL   989   348   445  ils-top
+b2_X993_Si_Usinger2               993    2    986049    i   32  1.02   singer   992   989   [404,536]  0.407  0.408  0.782      TL   989   339   440  ils-top
+b2_X31_Sii_Ubose5                  31    2       961   ii    3  0.54     bose    25    25          18  0.581  0.720  0.611     opt    25    12    17  milp
+b2_X31_Sii_Usinger0                31    2       961   ii    3  0.54   singer    32    32          21  0.677  0.656  0.619     opt    32    14    18  milp
+b2_X31_Sii_Usinger1                31    2       961   ii    3  0.54   singer    28    27          19  0.613  0.704  0.474     opt    27    12    17  milp
+b2_X31_Sii_Usinger2                31    2       961   ii    3  0.54   singer    32    32          21  0.677  0.656  0.381     opt    32    13    17  milp
+b2_X31_Sii_Usinger3                31    2       961   ii    3  0.54   singer    32    30          21  0.677  0.700  0.619     opt    30    13    17  milp
+b2_X31_Sii_Usinger4                31    2       961   ii    3  0.54   singer    30    30          22  0.710  0.733  0.682     opt    30    15    17  milp
+b2_X57_Sii_Ubose5                  57    2      3249   ii    5  0.66     bose    57    57          34  0.596  0.596  0.412     opt    57    20    33  milp
+b2_X57_Sii_Usinger0                57    2      3249   ii    5  0.66   singer    56    56          36  0.632  0.643  0.694     opt    56    28    30  milp
+b2_X57_Sii_Usinger1                57    2      3249   ii    5  0.66   singer    51    51          34  0.596  0.667  0.588     opt    51    24    31  milp
+b2_X57_Sii_Usinger2                57    2      3249   ii    5  0.66   singer    56    55          33  0.579  0.600  0.606     opt    55    25    31  milp
+b2_X57_Sii_Usinger3                57    2      3249   ii    5  0.66   singer    53    52          33  0.579  0.635  0.424     opt    52    20    29  milp
+b2_X57_Sii_Usinger4                57    2      3249   ii    5  0.66   singer    56    56          34  0.596  0.607  0.647     opt    56    26    31  milp
+b2_X133_Sii_Ubose5                133    2     17689   ii    7  0.61     bose   129   128          77  0.579  0.602  0.649     opt   128    60    73  milp
+b2_X133_Sii_Usinger0              133    2     17689   ii    7  0.61   singer   130   130          79  0.594  0.608  0.608     opt   130    58    75  milp
+b2_X133_Sii_Usinger1              133    2     17689   ii    7  0.61   singer   134   133          79  0.594  0.594  0.734     opt   133    62    75  milp
+b2_X133_Sii_Usinger2              133    2     17689   ii    7  0.61   singer   123   123          73  0.549  0.593  0.575     opt   123    51    75  milp
+b2_X133_Sii_Usinger3              133    2     17689   ii    7  0.61   singer   126   125          77  0.579  0.616  0.532     opt   125    52    73  milp
+b2_X133_Sii_Usinger4              133    2     17689   ii    7  0.61   singer   131   129          77  0.579  0.597  0.519     opt   129    49    73  milp
+b2_X307_Sii_Usinger0              307    2     94249   ii   11  0.63   singer   307   307   [167,185]  0.544  0.544  0.581      TL   307   122   169  ils-spread
+b2_X553_Sii_Usinger0              553    2    305809   ii   13  0.55   singer   549   548   [298,339]  0.539  0.544  0.758      TL   548   256   335  ils-spread
+b2_X993_Sii_Usinger0              993    2    986049   ii   19  0.60   singer   989   987   [495,610]  0.498  0.502  0.784      TL   987   424   576  ils-top
+b2_X31_Siii_Ubose5                 31    2       961  iii    6  1.08     bose    25    25          16  0.516  0.640  0.562     opt    25    10    12  milp
+b2_X31_Siii_Usinger0               31    2       961  iii    6  1.08   singer    32    32          18  0.581  0.562  0.667     opt    32    12    13  milp
+b2_X31_Siii_Usinger1               31    2       961  iii    6  1.08   singer    28    27          14  0.452  0.519  0.643     opt    27    10    12  milp
+b2_X31_Siii_Usinger2               31    2       961  iii    6  1.08   singer    32    32          17  0.548  0.531  0.471     opt    32    10    12  milp
+b2_X31_Siii_Usinger3               31    2       961  iii    6  1.08   singer    32    30          17  0.548  0.567  0.529     opt    30     9    12  milp
+b2_X31_Siii_Usinger4               31    2       961  iii    6  1.08   singer    30    30          18  0.581  0.600  0.667     opt    30    12    13  milp
+b2_X57_Siii_Ubose5                 57    2      3249  iii    8  1.06     bose    57    57          28  0.491  0.491  0.464     opt    57    14    23  milp
+b2_X57_Siii_Usinger0               57    2      3249  iii    8  1.06   singer    56    56          30  0.526  0.536  0.567     opt    56    20    23  milp
+b2_X57_Siii_Usinger1               57    2      3249  iii    8  1.06   singer    51    51          28  0.491  0.549  0.607     opt    51    20    24  milp
+b2_X57_Siii_Usinger2               57    2      3249  iii    8  1.06   singer    56    55          30  0.526  0.545  0.667     opt    55    20    23  milp
+b2_X57_Siii_Usinger3               57    2      3249  iii    8  1.06   singer    53    52          28  0.491  0.538  0.500     opt    52    16    23  milp
+b2_X57_Siii_Usinger4               57    2      3249  iii    8  1.06   singer    56    56          31  0.544  0.554  0.677     opt    56    21    22  milp
+b2_X133_Siii_Ubose5               133    2     17689  iii   12  1.04     bose   129   128          65  0.489  0.508  0.600     opt   128    48    51  milp
+b2_X133_Siii_Usinger0             133    2     17689  iii   12  1.04   singer   130   130          67  0.504  0.515  0.627     opt   130    49    56  milp
+b2_X133_Siii_Usinger1             133    2     17689  iii   12  1.04   singer   134   133          67  0.504  0.504  0.672     opt   133    52    55  milp
+b2_X133_Siii_Usinger2             133    2     17689  iii   12  1.04   singer   123   123          63  0.474  0.512  0.587     opt   123    44    56  milp
+b2_X133_Siii_Usinger3             133    2     17689  iii   12  1.04   singer   126   125          63  0.474  0.504  0.587     opt   125    41    58  milp
+b2_X133_Siii_Usinger4             133    2     17689  iii   12  1.04   singer   131   129          63  0.474  0.488  0.571     opt   129    41    57  milp
+b2_X307_Siii_Usinger0             307    2     94249  iii   15  0.86   singer   307   307   [148,175]  0.482  0.482  0.547      TL   307   108   152  ils-spread
+b2_X553_Siii_Usinger0             553    2    305809  iii   18  0.77   singer   549   548   [268,324]  0.485  0.489  0.780      TL   548   234   294  ils-spread
+b2_X993_Siii_Usinger0             993    2    986049  iii   23  0.73   singer   989   987   [466,591]  0.469  0.472  0.811      TL   987   404   544  ils-spread
+b2.5_X13_Si_Ubose5                 13  2.5       609    i    4  1.11     bose    19    19          13  0.527  0.684  0.615     opt    19     8    10  milp
+b2.5_X13_Si_Usinger0               13  2.5       609    i    4  1.11   singer    21    20          14  0.567  0.700  0.500     opt    20     9     9  milp
+b2.5_X13_Si_Usinger1               13  2.5       609    i    4  1.11   singer    18    18          12  0.486  0.667  0.583     opt    18     9    10  milp
+b2.5_X13_Si_Usinger2               13  2.5       609    i    4  1.11   singer    24    23          14  0.567  0.609  0.500     opt    23     9     9  milp
+b2.5_X13_Si_Usinger3               13  2.5       609    i    4  1.11   singer    19    19          12  0.486  0.632  0.500     opt    19     8    10  milp
+b2.5_X13_Si_Usinger4               13  2.5       609    i    4  1.11   singer    18    18          14  0.567  0.778  0.857     opt    18    11     9  milp
+b2.5_X31_Si_Ubose5                 31  2.5      5350    i    6  1.08     bose    71    71          42  0.574  0.592  0.571     opt    71    31    38  milp
+b2.5_X31_Si_Usinger0               31  2.5      5350    i    6  1.08   singer    74    74          45  0.615  0.608  0.667     opt    74    36    36  milp
+b2.5_X31_Si_Usinger1               31  2.5      5350    i    6  1.08   singer    74    74          44  0.602  0.595  0.682     opt    74    34    38  milp
+b2.5_X31_Si_Usinger2               31  2.5      5350    i    6  1.08   singer    74    73          46  0.629  0.630  0.500     opt    73    33    37  milp
+b2.5_X31_Si_Usinger3               31  2.5      5350    i    6  1.08   singer    73    71          41  0.561  0.577  0.463     opt    71    24    38  milp
+b2.5_X31_Si_Usinger4               31  2.5      5350    i    6  1.08   singer    72    72          43  0.588  0.597  0.558     opt    72    29    36  milp
+b2.5_X57_Si_Ubose5                 57  2.5     24529    i    8  1.06     bose   157   156          92  0.587  0.590  0.587     opt   156    67    89  milp
+b2.5_X57_Si_Usinger0               57  2.5     24529    i    8  1.06   singer   153   152          86  0.549  0.566  0.477     opt   152    60    90  milp
+b2.5_X57_Si_Usinger1               57  2.5     24529    i    8  1.06   singer   157   157          90  0.575  0.573  0.533     opt   157    65    88  milp
+b2.5_X57_Si_Usinger2               57  2.5     24529    i    8  1.06   singer   157   156          92  0.587  0.590  0.620     opt   156    66    88  milp
+b2.5_X57_Si_Usinger3               57  2.5     24529    i    8  1.06   singer   157   157          91  0.581  0.580  0.692     opt   157    75    89  milp
+b2.5_X57_Si_Usinger4               57  2.5     24529    i    8  1.06   singer   158   158          91  0.581  0.576  0.615     opt   158    68    89  milp
+b2.5_X133_Si_Ubose3               133  2.5    203999    i   12  1.04     bose   447   447   [237,274]  0.525  0.530  0.570      TL   447   185   267  ils-spread
+b2.5_X133_Si_Usinger0             133  2.5    203999    i   12  1.04   singer   443   443   [234,271]  0.518  0.528  0.611      TL   443   182   263  ils-spread
+b2.5_X133_Si_Usinger1             133  2.5    203999    i   12  1.04   singer   444   444   [240,275]  0.531  0.541  0.604      TL   444   184   266  ils-spread
+b2.5_X133_Si_Usinger2             133  2.5    203999    i   12  1.04   singer   444   444   [238,272]  0.527  0.536  0.676      TL   444   190   265  ils-top
+b2.5_X183_Si_Ubose3               183  2.5    453030    i   14  1.03     bose   673   672   [359,417]  0.533  0.534  0.758      TL   672   307   401  ils-top
+b2.5_X183_Si_Usinger0             183  2.5    453030    i   14  1.03   singer   674   674   [357,418]  0.530  0.530  0.798      TL   674   305   393  ils-top
+b2.5_X183_Si_Usinger1             183  2.5    453030    i   14  1.03   singer   672   670   [355,417]  0.527  0.530  0.775      TL   670   297   395  ils-top
+b2.5_X183_Si_Usinger2             183  2.5    453030    i   14  1.03   singer   673   673   [355,416]  0.527  0.527  0.777      TL   673   302   399  ils-top
+b2.5_X307_Si_Ubose3               307  2.5   1651375    i   18  1.03     bose  1281  1281   [647,807]  0.503  0.505  0.844      TL  1281   577   779  ils-top
+b2.5_X307_Si_Usinger0             307  2.5   1651375    i   18  1.03   singer  1283  1283   [639,806]  0.497  0.498  0.839      TL  1283   567   777  ils-top
+b2.5_X307_Si_Usinger1             307  2.5   1651375    i   18  1.03   singer  1282  1282   [656,807]  0.510  0.512  0.826      TL  1282   582   784  ils-top
+b2.5_X307_Si_Usinger2             307  2.5   1651375    i   18  1.03   singer  1277  1277   [664,804]  0.517  0.520  0.843      TL  1277   586   778  ils-top
+b2.5_X31_Sii_Ubose5                31  2.5      5350   ii    3  0.54     bose    71    71          51  0.697  0.718  0.588     opt    71    35    45  milp
+b2.5_X31_Sii_Usinger0              31  2.5      5350   ii    3  0.54   singer    74    74          53  0.725  0.716  0.717     opt    74    41    46  milp
+b2.5_X31_Sii_Usinger1              31  2.5      5350   ii    3  0.54   singer    74    74          51  0.697  0.689  0.706     opt    74    40    45  milp
+b2.5_X31_Sii_Usinger2              31  2.5      5350   ii    3  0.54   singer    74    73          53  0.725  0.726  0.623     opt    73    39    45  milp
+b2.5_X31_Sii_Usinger3              31  2.5      5350   ii    3  0.54   singer    73    71          48  0.656  0.676  0.417     opt    71    28    45  milp
+b2.5_X31_Sii_Usinger4              31  2.5      5350   ii    3  0.54   singer    72    72          52  0.711  0.722  0.558     opt    72    35    45  milp
+b2.5_X57_Sii_Ubose5                57  2.5     24529   ii    5  0.66     bose   157   156         101  0.645  0.647  0.574     opt   156    74   101  milp
+b2.5_X57_Sii_Usinger0              57  2.5     24529   ii    5  0.66   singer   153   152         100  0.638  0.658  0.550     opt   152    67   101  milp
+b2.5_X57_Sii_Usinger1              57  2.5     24529   ii    5  0.66   singer   157   157          99  0.632  0.631  0.525     opt   157    73   102  milp
+b2.5_X57_Sii_Usinger2              57  2.5     24529   ii    5  0.66   singer   157   156         102  0.651  0.654  0.588     opt   156    76   103  milp
+b2.5_X57_Sii_Usinger3              57  2.5     24529   ii    5  0.66   singer   157   157         103  0.658  0.656  0.660     opt   157    85   100  milp
+b2.5_X57_Sii_Usinger4              57  2.5     24529   ii    5  0.66   singer   158   158         103  0.658  0.652  0.573     opt   158    74   100  milp
+b2.5_X133_Sii_Usinger0            133  2.5    203999   ii    7  0.61   singer   443   443   [274,288]  0.607  0.619  0.558      TL   443   200   300  ils-spread
+b2.5_X183_Sii_Usinger0            183  2.5    453030   ii    7  0.52   singer   674   674   [425,448]  0.631  0.631  0.642      TL   674   333   448  ils-spread
+b2.5_X307_Sii_Usinger0            307  2.5   1651375   ii   11  0.63   singer  1283  1283   [713,836]  0.555  0.556  0.752      TL  1283   619   854  ils-top
+b2.5_X13_Siii_Ubose5               13  2.5       609  iii    5  1.39     bose    19    19          12  0.486  0.632  0.500     opt    19     9     9  milp
+b2.5_X13_Siii_Usinger0             13  2.5       609  iii    5  1.39   singer    21    20          14  0.567  0.700  0.714     opt    20     9     8  milp
+b2.5_X13_Siii_Usinger1             13  2.5       609  iii    5  1.39   singer    18    18          12  0.486  0.667  0.583     opt    18     8     9  milp
+b2.5_X13_Siii_Usinger2             13  2.5       609  iii    5  1.39   singer    24    23          14  0.567  0.609  0.643     opt    23    10     9  milp
+b2.5_X13_Siii_Usinger3             13  2.5       609  iii    5  1.39   singer    19    19          11  0.446  0.579  0.545     opt    19     7     8  milp
+b2.5_X13_Siii_Usinger4             13  2.5       609  iii    5  1.39   singer    18    18          12  0.486  0.667  0.667     opt    18    10     8  milp
+b2.5_X31_Siii_Ubose5               31  2.5      5350  iii    6  1.08     bose    71    71          44  0.602  0.620  0.568     opt    71    32    36  milp
+b2.5_X31_Siii_Usinger0             31  2.5      5350  iii    6  1.08   singer    74    74          45  0.615  0.608  0.711     opt    74    36    38  milp
+b2.5_X31_Siii_Usinger1             31  2.5      5350  iii    6  1.08   singer    74    74          44  0.602  0.595  0.682     opt    74    34    36  milp
+b2.5_X31_Siii_Usinger2             31  2.5      5350  iii    6  1.08   singer    74    73          44  0.602  0.603  0.659     opt    73    34    37  milp
+b2.5_X31_Siii_Usinger3             31  2.5      5350  iii    6  1.08   singer    73    71          40  0.547  0.563  0.375     opt    71    23    36  milp
+b2.5_X31_Siii_Usinger4             31  2.5      5350  iii    6  1.08   singer    72    72          42  0.574  0.583  0.595     opt    72    32    36  milp
+b2.5_X57_Siii_Ubose5               57  2.5     24529  iii    7  0.93     bose   157   156          95  0.607  0.609  0.611     opt   156    72    95  milp
+b2.5_X57_Siii_Usinger0             57  2.5     24529  iii    7  0.93   singer   153   152          93  0.594  0.612  0.538     opt   152    62    92  milp
+b2.5_X57_Siii_Usinger1             57  2.5     24529  iii    7  0.93   singer   157   157          93  0.594  0.592  0.602     opt   157    67    94  milp
+b2.5_X57_Siii_Usinger2             57  2.5     24529  iii    7  0.93   singer   157   156          94  0.600  0.603  0.532     opt   156    67    93  milp
+b2.5_X57_Siii_Usinger3             57  2.5     24529  iii    7  0.93   singer   157   157          94  0.600  0.599  0.649     opt   157    79    94  milp
+b2.5_X57_Siii_Usinger4             57  2.5     24529  iii    7  0.93   singer   158   158          94  0.600  0.595  0.596     opt   158    70    93  milp
+b2.5_X133_Siii_Usinger0           133  2.5    203999  iii   10  0.87   singer   443   443   [248,279]  0.549  0.560  0.597      TL   443   191   280  ils-spread
+b2.5_X183_Siii_Usinger0           183  2.5    453030  iii   13  0.96   singer   674   674   [367,420]  0.545  0.545  0.755      TL   674   306   406  ils-top
+b2.5_X307_Siii_Usinger0           307  2.5   1651375  iii   14  0.80   singer  1283  1283   [676,824]  0.526  0.527  0.811      TL  1283   593   830  ils-top
+b3_X13_Si_Ubose5                   13    3      2197    i    4  1.11     bose    47    47          29  0.619  0.617  0.448     opt    47    19    27  milp
+b3_X13_Si_Usinger0                 13    3      2197    i    4  1.11   singer    46    43          33  0.704  0.767  0.697     opt    43    25    26  milp
+b3_X13_Si_Usinger1                 13    3      2197    i    4  1.11   singer    47    47          30  0.640  0.638  0.700     opt    47    25    28  milp
+b3_X13_Si_Usinger2                 13    3      2197    i    4  1.11   singer    48    48          31  0.661  0.646  0.645     opt    48    23    27  milp
+b3_X13_Si_Usinger3                 13    3      2197    i    4  1.11   singer    48    48          31  0.661  0.646  0.548     opt    48    22    27  milp
+b3_X13_Si_Usinger4                 13    3      2197    i    4  1.11   singer    46    46          30  0.640  0.652  0.600     opt    46    23    28  milp
+b3_X31_Si_Ubose5                   31    3     29791    i    6  1.08     bose   172   172         108  0.626  0.628  0.602     opt   172    84   102  milp
+b3_X31_Si_Usinger0                 31    3     29791    i    6  1.08   singer   174   174         107  0.620  0.615  0.439     opt   174    71   103  milp
+b3_X31_Si_Usinger1                 31    3     29791    i    6  1.08   singer   173   173         110  0.637  0.636  0.618     opt   173    86    99  milp
+b3_X31_Si_Usinger2                 31    3     29791    i    6  1.08   singer   174   174         108  0.626  0.621  0.537     opt   174    80   100  milp
+b3_X31_Si_Usinger3                 31    3     29791    i    6  1.08   singer   173   173         110  0.637  0.636  0.573     opt   173    78    99  milp
+b3_X31_Si_Usinger4                 31    3     29791    i    6  1.08   singer   173   173         109  0.632  0.630  0.560     opt   173    80   101  milp
+b3_X57_Si_Ubose3                   57    3    185193    i    8  1.06     bose   429   429   [255,274]  0.593  0.594  0.584      TL   429   197   269  ils-spread
+b3_X57_Si_Usinger0                 57    3    185193    i    8  1.06   singer   430   430   [261,276]  0.606  0.607  0.701      TL   430   211   270  ils-spread
+b3_X57_Si_Usinger1                 57    3    185193    i    8  1.06   singer   426   426   [254,272]  0.590  0.596  0.520      TL   426   185   268  ils-spread
+b3_X57_Si_Usinger2                 57    3    185193    i    8  1.06   singer   430   430   [257,276]  0.597  0.598  0.619      TL   430   192   269  ils-top
+b3_X73_Si_Ubose3                   73    3    389017    i    8  0.94     bose   621   621   [375,404]  0.601  0.604  0.608      TL   621   312   414  ils-spread
+b3_X73_Si_Usinger0                 73    3    389017    i    8  0.94   singer   608   608   [372,396]  0.596  0.612  0.688      TL   608   303   413  ils-spread
+b3_X73_Si_Usinger1                 73    3    389017    i    8  0.94   singer   617   617   [371,400]  0.595  0.601  0.706      TL   617   305   415  ils-top
+b3_X73_Si_Usinger2                 73    3    389017    i    8  0.94   singer   621   621   [372,404]  0.596  0.599  0.602      TL   621   291   414  ils-spread
+b3_X100_Si_Ubose3                 100    3   1000000    i    8  0.80     bose   992   992   [602,652]  0.602  0.607  0.714      TL   992   502   675  ils-top
+b3_X100_Si_Usinger0               100    3   1000000    i    8  0.80   singer   994   994   [602,654]  0.602  0.606  0.663      TL   994   502   675  ils-spread
+b3_X100_Si_Usinger1               100    3   1000000    i    8  0.80   singer   991   991   [605,652]  0.605  0.610  0.752      TL   991   506   675  ils-top
+b3_X100_Si_Usinger2               100    3   1000000    i    8  0.80   singer   994   994   [592,653]  0.592  0.596  0.578      TL   994   464   675  ils-spread
+b3_X31_Sii_Ubose5                  31    3     29791   ii    3  0.54     bose   172   172         126  0.730  0.733  0.563     opt   172    93   111  milp
+b3_X31_Sii_Usinger0                31    3     29791   ii    3  0.54   singer   174   174         123  0.713  0.707  0.431     opt   174    75   111  milp
+b3_X31_Sii_Usinger1                31    3     29791   ii    3  0.54   singer   173   173         126  0.730  0.728  0.563     opt   173    90   111  milp
+b3_X31_Sii_Usinger2                31    3     29791   ii    3  0.54   singer   174   174         126  0.730  0.724  0.571     opt   174    86   111  milp
+b3_X31_Sii_Usinger3                31    3     29791   ii    3  0.54   singer   173   173         124  0.718  0.717  0.581     opt   173    86   111  milp
+b3_X31_Sii_Usinger4                31    3     29791   ii    3  0.54   singer   173   173         121  0.701  0.699  0.579     opt   173    85   111  milp
+b3_X57_Sii_Usinger0                57    3    185193   ii    5  0.66   singer   430   430   [283,290]  0.658  0.658  0.594      TL   430   222   284  milp
+b3_X73_Sii_Usinger0                73    3    389017   ii    5  0.59   singer   608   608   [410,420]  0.657  0.674  0.588      TL   608   311   430  milp
+b3_X100_Sii_Usinger0              100    3   1000000   ii    7  0.70   singer   994   994   [619,664]  0.619  0.623  0.695      TL   994   506   682  ils-top
+b3_X13_Siii_Ubose5                 13    3      2197  iii    5  1.39     bose    47    47          27  0.576  0.574  0.519     opt    47    17    25  milp
+b3_X13_Siii_Usinger0               13    3      2197  iii    5  1.39   singer    46    43          29  0.619  0.674  0.655     opt    43    22    25  milp
+b3_X13_Siii_Usinger1               13    3      2197  iii    5  1.39   singer    47    47          30  0.640  0.638  0.700     opt    47    23    23  milp
+b3_X13_Siii_Usinger2               13    3      2197  iii    5  1.39   singer    48    48          29  0.619  0.604  0.621     opt    48    23    24  milp
+b3_X13_Siii_Usinger3               13    3      2197  iii    5  1.39   singer    48    48          28  0.597  0.583  0.536     opt    48    19    24  milp
+b3_X13_Siii_Usinger4               13    3      2197  iii    5  1.39   singer    46    46          29  0.619  0.630  0.690     opt    46    22    24  milp
+b3_X31_Siii_Ubose5                 31    3     29791  iii    6  1.08     bose   172   172         108  0.626  0.628  0.565     opt   172    83   102  milp
+b3_X31_Siii_Usinger0               31    3     29791  iii    6  1.08   singer   174   174         108  0.626  0.621  0.556     opt   174    72   100  milp
+b3_X31_Siii_Usinger1               31    3     29791  iii    6  1.08   singer   173   173         111  0.643  0.642  0.694     opt   173    85   102  milp
+b3_X31_Siii_Usinger2               31    3     29791  iii    6  1.08   singer   174   174         109  0.632  0.626  0.624     opt   174    84   102  milp
+b3_X31_Siii_Usinger3               31    3     29791  iii    6  1.08   singer   173   173         110  0.637  0.636  0.545     opt   173    78   101  milp
+b3_X31_Siii_Usinger4               31    3     29791  iii    6  1.08   singer   173   173         107  0.620  0.618  0.579     opt   173    79   101  milp
+b3_X57_Siii_Usinger0               57    3    185193  iii    8  1.06   singer   430   430   [256,276]  0.595  0.595  0.605      TL   430   214   268  ils-spread
+b3_X73_Siii_Usinger0               73    3    389017  iii    8  0.94   singer   608   608   [372,396]  0.596  0.612  0.664      TL   608   306   415  ils-spread
+b3_X100_Siii_Usinger0             100    3   1000000  iii   10  1.00   singer   994   994   [576,645]  0.576  0.579  0.753      TL   994   497   662  ils-top
+
+AGGREGATE (means over the U instances of each (beta, S1 kind, X); sY = sqrt Y)
+beta  S1     X        Y  nU  |S1|    d1    |V|   aLB/sY   aUB/sY maxUB/sY aLB/|V| aUB/|V|    tau taumin   b/sY    c/sY  (a-c)   #opt   LB>   UB<   D2    D3  UB<c
+ 1.5   i    31      172   6   6.0  1.08   10.2    0.330    0.330    0.381   0.429   0.429  0.644  0.500  0.178   0.254  0.076   6/6      0     6   2.2   0.9     0
+ 1.5   i    57      430   6   8.0  1.06   16.2    0.321    0.321    0.386   0.415   0.415  0.600  0.500  0.153   0.241  0.080   6/6      0     6   2.3   2.1     0
+ 1.5   i   133     1533   6  12.0  1.04   35.5    0.345    0.345    0.358   0.383   0.383  0.641  0.538  0.192   0.221  0.123   6/6      0     6   3.4   4.8     0
+ 1.5   i   307     5379   6  18.0  1.03   69.2    0.318    0.318    0.327   0.338   0.338  0.601  0.458  0.177   0.207  0.111   6/6      0     6   4.3   9.8     0
+ 1.5   i   553    13004   6  24.0  1.02   97.5    0.281    0.281    0.298   0.328   0.328  0.525  0.467  0.153   0.209  0.072   6/6      0     6   4.5  11.8     0
+ 1.5   i   993    31291   6  32.0  1.02  169.3    0.269    0.269    0.277   0.281   0.281  0.572  0.562  0.151   0.159  0.109   6/6      0     6   5.6  19.1     0
+ 1.5   i  2257   107225   4  48.0  1.01  316.5    0.238    0.260    0.263   0.246   0.269  0.542  0.526  0.140   0.164  0.074   0/4      0     4   6.9  30.7     0
+ 1.5   i  4557   307622   4  68.0  1.01  546.8    0.216    0.259    0.261   0.219   0.263  0.537  0.512  0.132   0.154  0.063   0/4      0     4   8.2  47.2     0
+ 1.5   i  9507   926969   4  98.0  1.01  946.8    0.182    0.224    0.226   0.185   0.228  0.538  0.514  0.113   0.133  0.049   0/4      0     4   9.9  68.5     0
+ 1.5  ii    31      172   6   3.0  0.54   10.2    0.546    0.546    0.686   0.708   0.708  0.690  0.571  0.203   0.470  0.076   6/6      0     6   0.7   1.0     1
+ 1.5  ii    57      430   6   5.0  0.66   16.2    0.482    0.482    0.579   0.619   0.619  0.678  0.455  0.273   0.442  0.040   6/6      0     6   0.9   1.4     1
+ 1.5  ii   133     1533   6   7.0  0.61   35.5    0.494    0.494    0.511   0.547   0.547  0.628  0.500  0.302   0.375  0.119   6/6      0     6   1.1   3.6     0
+ 1.5  ii   307     5379   6  11.0  0.63   69.2    0.459    0.459    0.477   0.487   0.487  0.585  0.514  0.282   0.370  0.089   6/6      0     6   1.6   6.8     0
+ 1.5  ii   553    13004   6  13.0  0.55   97.5    0.425    0.425    0.447   0.497   0.497  0.571  0.444  0.253   0.409  0.016   6/6      0     6   1.3   6.9     1
+ 1.5  ii   993    31291   6  19.0  0.60  169.3    0.412    0.459    0.469   0.430   0.479  0.604  0.541  0.287   0.319  0.092   0/6      0     6   2.0  12.0     0
+ 1.5  ii  2257   107225   1  31.0  0.65  318.0    0.342    0.431    0.431   0.352   0.443  0.580  0.580  0.244   0.308  0.034   0/1      0     1   2.9  21.9     0
+ 1.5  ii  4557   307622   1  47.0  0.70  546.0    0.290    0.391    0.391   0.295   0.397  0.590  0.590  0.207   0.263  0.027   0/1      0     1   3.9  31.8     0
+ 1.5  ii  9507   926969   1  67.0  0.69  951.0    0.264    0.383    0.383   0.267   0.388  0.697  0.697  0.199   0.246  0.018   0/1      0     1   4.6  47.7     0
+ 1.5 iii    31      172   6   6.0  1.08   10.2    0.343    0.343    0.381   0.444   0.444  0.639  0.333  0.165   0.267  0.076   6/6      0     6   2.3   0.7     0
+ 1.5 iii    57      430   6   9.0  1.19   16.2    0.289    0.289    0.338   0.374   0.374  0.660  0.500  0.161   0.273  0.016   6/6      0     6   2.6   1.5     1
+ 1.5 iii   133     1533   6  11.0  0.95   35.5    0.379    0.379    0.409   0.418   0.418  0.606  0.562  0.221   0.247  0.132   6/6      0     6   2.8   4.2     0
+ 1.5 iii   307     5379   6  14.0  0.80   69.2    0.395    0.395    0.409   0.420   0.420  0.591  0.536  0.227   0.309  0.086   6/6      0     6   2.5   7.9     0
+ 1.5 iii   553    13004   6  18.0  0.77   97.5    0.357    0.357    0.368   0.417   0.417  0.577  0.512  0.213   0.324  0.032   6/6      0     6   2.5   9.2     0
+ 1.5 iii   993    31291   6  22.0  0.70  169.3    0.373    0.418    0.430   0.390   0.437  0.606  0.554  0.254   0.286  0.087   0/6      0     6   2.7  13.5     0
+ 1.5 iii  2257   107225   1  31.0  0.65  318.0    0.342    0.437    0.437   0.352   0.450  0.625  0.625  0.247   0.321  0.021   0/1      0     1   3.0  21.6     0
+ 1.5 iii  4557   307622   1  38.0  0.56  546.0    0.339    0.469    0.469   0.344   0.476  0.681  0.681  0.269   0.343 -0.004   0/1      0     1   2.6  26.0     0
+ 1.5 iii  9507   926969   1  51.0  0.52  951.0    0.312    0.474    0.474   0.315   0.479  0.780  0.780  0.262   0.334 -0.023   0/1      0     1   2.7  36.8     0
+   2   i    31      961   6   6.0  1.08   29.3    0.527    0.527    0.548   0.559   0.559  0.591  0.533  0.323   0.382  0.145   6/6      0     6   1.0   3.5     0
+   2   i    57     3249   6   8.0  1.06   54.5    0.512    0.512    0.544   0.536   0.536  0.570  0.500  0.333   0.371  0.140   6/6      0     6   1.1   4.9     0
+   2   i   133    17689   6  12.0  1.04  128.0    0.481    0.481    0.496   0.500   0.500  0.572  0.500  0.338   0.409  0.073   6/6      0     6   1.1   8.1     0
+   2   i   307    94249   4  18.0  1.03  304.5    0.455    0.525    0.531   0.459   0.530  0.608  0.567  0.335   0.427  0.029   0/4      0     4   1.0  12.6     0
+   2   i   553   305809   4  24.0  1.02  549.8    0.429    0.538    0.542   0.432   0.542  0.727  0.664  0.354   0.444 -0.015   0/4      0     4   1.0  17.2     0
+   2   i   993   986049   4  32.0  1.02  987.2    0.402    0.540    0.542   0.404   0.543  0.799  0.782  0.343   0.443 -0.041   0/4      0     4   1.0  23.5     0
+   2  ii    31      961   6   3.0  0.54   29.3    0.656    0.656    0.710   0.695   0.695  0.564  0.381  0.425   0.554  0.102   6/6      1     5   0.3   1.9     0
+   2  ii    57     3249   6   5.0  0.66   54.5    0.596    0.596    0.632   0.625   0.625  0.562  0.412  0.418   0.541  0.056   6/6      0     6   0.4   3.2     0
+   2  ii   133    17689   6   7.0  0.61  128.0    0.579    0.579    0.594   0.602   0.602  0.603  0.519  0.416   0.556  0.023   6/6      0     6   0.4   4.7     1
+   2  ii   307    94249   1  11.0  0.63  307.0    0.544    0.603    0.603   0.544   0.603  0.581  0.581  0.397   0.550 -0.007   0/1      0     1   0.4   8.3     0
+   2  ii   553   305809   1  13.0  0.55  548.0    0.539    0.613    0.613   0.544   0.619  0.758  0.758  0.463   0.606 -0.067   0/1      0     1   0.3   9.5     0
+   2  ii   993   986049   1  19.0  0.60  987.0    0.498    0.614    0.614   0.502   0.618  0.784  0.784  0.427   0.580 -0.082   0/1      0     1   0.4  13.4     0
+   2 iii    31      961   6   6.0  1.08   29.3    0.538    0.538    0.581   0.570   0.570  0.590  0.471  0.339   0.398  0.140   6/6      0     6   1.0   3.2     0
+   2 iii    57     3249   6   8.0  1.06   54.5    0.512    0.512    0.544   0.536   0.536  0.580  0.464  0.325   0.404  0.108   6/6      0     6   1.1   4.9     0
+   2 iii   133    17689   6  12.0  1.04  128.0    0.486    0.486    0.504   0.505   0.505  0.607  0.571  0.345   0.417  0.069   6/6      0     6   1.0   7.9     0
+   2 iii   307    94249   1  15.0  0.86  307.0    0.482    0.570    0.570   0.482   0.570  0.547  0.547  0.352   0.495 -0.013   0/1      0     1   0.7  11.3     0
+   2 iii   553   305809   1  18.0  0.77  548.0    0.485    0.586    0.586   0.489   0.591  0.780  0.780  0.423   0.532 -0.047   0/1      0     1   0.6  13.1     0
+   2 iii   993   986049   1  23.0  0.73  987.0    0.469    0.595    0.595   0.472   0.599  0.811  0.811  0.407   0.548 -0.079   0/1      0     1   0.5  17.0     0
+ 2.5   i    13      609   6   4.0  1.11   19.5    0.534    0.534    0.567   0.678   0.678  0.593  0.500  0.365   0.385  0.149   6/6      0     6   0.5   1.3     0
+ 2.5   i    31     5350   6   6.0  1.08   72.5    0.595    0.595    0.629   0.600   0.600  0.574  0.463  0.426   0.508  0.087   6/6      0     6   0.5   4.0     0
+ 2.5   i    57    24529   6   8.0  1.06  156.0    0.577    0.577    0.587   0.579   0.579  0.587  0.477  0.427   0.567  0.010   6/6      0     6   0.4   5.8     1
+ 2.5   i   133   203999   4  12.0  1.04  444.5    0.525    0.604    0.609   0.534   0.614  0.615  0.570  0.410   0.587 -0.062   0/4      0     4   0.3   8.9     0
+ 2.5   i   183   453030   4  14.0  1.03  672.2    0.530    0.620    0.621   0.530   0.620  0.777  0.758  0.450   0.590 -0.060   0/4      0     4   0.3  10.1     0
+ 2.5   i   307  1651375   4  18.0  1.03 1280.8    0.507    0.627    0.628   0.509   0.629  0.838  0.826  0.450   0.607 -0.100   0/4      0     4   0.3  13.3     0
+ 2.5  ii    31     5350   6   3.0  0.54   72.5    0.702    0.702    0.725   0.708   0.708  0.601  0.417  0.497   0.618  0.084   6/6      3     3   0.1   2.2     0
+ 2.5  ii    57    24529   6   5.0  0.66  156.0    0.647    0.647    0.658   0.650   0.650  0.578  0.525  0.478   0.646  0.001   6/6      0     6   0.2   3.6     3
+ 2.5  ii   133   203999   1   7.0  0.61  443.0    0.607    0.638    0.638   0.619   0.650  0.558  0.558  0.443   0.664 -0.058   0/1      0     1   0.1   5.3     1
+ 2.5  ii   183   453030   1   7.0  0.52  674.0    0.631    0.666    0.666   0.631   0.665  0.642  0.642  0.495   0.666 -0.034   0/1      0     1   0.1   5.1     0
+ 2.5  ii   307  1651375   1  11.0  0.63 1283.0    0.555    0.651    0.651   0.556   0.652  0.752  0.752  0.482   0.665 -0.110   0/1      0     1   0.1   8.2     1
+ 2.5 iii    13      609   6   5.0  1.39   19.5    0.507    0.507    0.567   0.642   0.642  0.609  0.500  0.358   0.344  0.162   6/6      0     6   0.6   1.7     0
+ 2.5 iii    31     5350   6   6.0  1.08   72.5    0.590    0.590    0.615   0.595   0.595  0.598  0.375  0.435   0.499  0.091   6/6      0     6   0.5   4.1     0
+ 2.5 iii    57    24529   6   7.0  0.93  156.0    0.599    0.599    0.607   0.602   0.602  0.588  0.532  0.444   0.597  0.002   6/6      0     6   0.3   5.0     1
+ 2.5 iii   133   203999   1  10.0  0.87  443.0    0.549    0.618    0.618   0.560   0.630  0.597  0.597  0.423   0.620 -0.071   0/1      0     1   0.2   7.4     1
+ 2.5 iii   183   453030   1  13.0  0.96  674.0    0.545    0.624    0.624   0.545   0.623  0.755  0.755  0.455   0.603 -0.058   0/1      0     1   0.3   9.5     0
+ 2.5 iii   307  1651375   1  14.0  0.80 1283.0    0.526    0.641    0.641   0.527   0.642  0.811  0.811  0.461   0.646 -0.120   0/1      0     1   0.2  10.6     1
+   3   i    13     2197   6   4.0  1.11   46.5    0.654    0.654    0.704   0.661   0.661  0.606  0.448  0.487   0.580  0.075   6/6      0     6   0.3   2.6     0
+   3   i    31    29791   6   6.0  1.08  173.2    0.630    0.630    0.637   0.628   0.628  0.555  0.439  0.463   0.583  0.046   6/6      0     6   0.2   4.4     0
+   3   i    57   185193   4   8.0  1.06  428.8    0.597    0.638    0.641   0.599   0.640  0.606  0.520  0.456   0.625 -0.028   0/4      0     4   0.1   5.9     0
+   3   i    73   389017   4   8.0  0.94  616.8    0.597    0.643    0.648   0.604   0.650  0.651  0.602  0.485   0.664 -0.067   0/4      0     4   0.1   5.7     4
+   3   i   100  1000000   4   8.0  0.80  992.8    0.600    0.653    0.654   0.605   0.658  0.677  0.578  0.493   0.675 -0.075   0/4      0     4   0.1   5.8     4
+   3  ii    31    29791   6   3.0  0.54  173.2    0.720    0.720    0.730   0.718   0.718  0.548  0.431  0.497   0.643  0.077   6/6      5     1   0.1   2.2     0
+   3  ii    57   185193   1   5.0  0.66  430.0    0.658    0.674    0.674   0.658   0.674  0.594  0.594  0.516   0.660 -0.002   0/1      0     1   0.1   3.6     0
+   3  ii    73   389017   1   5.0  0.59  608.0    0.657    0.673    0.673   0.674   0.691  0.588  0.588  0.499   0.689 -0.032   0/1      0     1   0.0   3.5     1
+   3  ii   100  1000000   1   7.0  0.70  994.0    0.619    0.664    0.664   0.623   0.668  0.695  0.695  0.506   0.682 -0.063   0/1      0     1   0.0   5.1     1
+   3 iii    13     2197   6   5.0  1.39   46.5    0.612    0.612    0.640   0.618   0.618  0.620  0.519  0.448   0.516  0.096   6/6      0     6   0.5   3.3     0
+   3 iii    31    29791   6   6.0  1.08  173.2    0.631    0.631    0.643   0.628   0.628  0.594  0.545  0.464   0.587  0.043   6/6      0     6   0.2   4.3     0
+   3 iii    57   185193   1   8.0  1.06  430.0    0.595    0.641    0.641   0.595   0.642  0.605  0.605  0.497   0.623 -0.028   0/1      0     1   0.2   5.9     0
+   3 iii    73   389017   1   8.0  0.94  608.0    0.596    0.635    0.635   0.612   0.651  0.664  0.664  0.491   0.665 -0.069   0/1      0     1   0.1   5.5     1
+   3 iii   100  1000000   1  10.0  1.00  994.0    0.576    0.645    0.645   0.579   0.649  0.753  0.753  0.497   0.662 -0.086   0/1      0     1   0.1   7.1     1

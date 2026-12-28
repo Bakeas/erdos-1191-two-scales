@@ -1,0 +1,1091 @@
+% Source of the note. The status of every numbered statement is listed in Appendix A.
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{hyperref}
+\hypersetup{pdftitle={Barriers for averaging arguments and the two-scale problem for Sidon sets (around Erd\H{o}s Problems \#1191 and \#329)},pdfauthor={Vasileios Bakeas},colorlinks=true,linkcolor={[rgb]{0,0,0.55}},citecolor={[rgb]{0,0,0.55}},urlcolor={[rgb]{0,0,0.55}}}
+\usepackage[utf8]{inputenc}
+\usepackage{newunicodechar}
+\usepackage{longtable}
+\setlength{\emergencystretch}{2em}
+% Unicode in the verbatim Lean statements (pdflatex)
+\newunicodechar{·}{\ensuremath{\cdot}}
+\newunicodechar{₁}{\ensuremath{_1}}
+\newunicodechar{₂}{\ensuremath{_2}}
+\newunicodechar{₃}{\ensuremath{_3}}
+\newunicodechar{₄}{\ensuremath{_4}}
+\newunicodechar{ℕ}{\ensuremath{\mathbb{N}}}
+\newunicodechar{ℝ}{\ensuremath{\mathbb{R}}}
+\newunicodechar{ℤ}{\ensuremath{\mathbb{Z}}}
+\newunicodechar{→}{\ensuremath{\to}}
+\newunicodechar{↔}{\ensuremath{\leftrightarrow}}
+\newunicodechar{∀}{\ensuremath{\forall}}
+\newunicodechar{∈}{\ensuremath{\in}}
+\newunicodechar{∧}{\ensuremath{\wedge}}
+\newunicodechar{∨}{\ensuremath{\vee}}
+\newunicodechar{∪}{\ensuremath{\cup}}
+\newunicodechar{≠}{\ensuremath{\neq}}
+\newunicodechar{≤}{\ensuremath{\leq}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\theoremstyle{plain}
+\newtheorem*{facts}{Facts}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\D}{\mathcal{D}}
+\newcommand{\Adm}{\mathrm{Adm}}
+\newcommand{\Wh}{\widehat{W}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\CSB}{(\mathrm{CS}_{\mathrm B}^{*})}
+\newcommand{\CSL}{(\mathrm{CS}_{<})}
+\newcommand{\CSres}{(\mathrm{CS}_{\mathrm{res}})}
+
+\title[Barriers and the two-scale problem for Sidon sets]{Barriers for averaging arguments and the two-scale problem for Sidon sets (around Erd\H{o}s Problems \#1191 and \#329)}
+\author{Vasileios Bakeas}
+\address{Department of Mechanical Engineering, University of Thessaly, Volos, Greece}
+\email{bakeasb@gmail.com}
+\urladdr{https://orcid.org/0009-0002-9714-9372}
+\date{December 2026}
+\subjclass[2020]{Primary 11B83; Secondary 05D40, 11B05, 68V20}
+\keywords{Sidon sets, $B_2$ sequences, Erd\H{o}s problems, density of integer sequences, Singer difference sets, cross sums, random models, Lean}
+
+\begin{document}
+
+\begin{abstract}
+Erd\H{o}s Problem \#1191 asks whether every infinite Sidon set $A\subset\N$ satisfies $\liminf_{x\to\infty} A(x)(\log x)^{1/2}x^{-1/2}=0$. This note does not resolve it, and nothing in it is progress towards it. We study a two-scale relative: how dense can one Sidon set be at two scales $X$ and $X^\beta$ at the same time? Let $\sigma(\beta)$ be the largest common normalized density. The Erd\H{o}s--Tur\'an/Lindstr\"om window argument applied to two pieces gives $\sigma(\beta)\le 2^{-1/2}$ for $1<\beta<2$, and a splice of a Singer set with a Bose set gives $\sigma(\beta)\ge 2^{-1/2}$ for $\beta>2$. We give a random two-piece model that, with probability $1-o(1)$, passes every fixed countable family of averaged pair tests in the relevant range of window lengths; informally, such tests cannot improve the first bound. We then quantify, at two scales, the remaining four-point obstruction identified for Erd\H{o}s Problem \#44 by Bloom: the cross sums $t_1+t_2-t_3$ of the large piece must avoid the small piece. The variational problem attached to this obstruction has the values $3^{-1/2}$ and $2^{-1/2}$. Residue-class forms of the obstruction fail for $\beta>2$, by a periodic placement. We formulate a structural question; an affirmative answer in a uniform form would make Kr\"uckeberg's constant $2^{-1/2}$ the answer to Erd\H{o}s Problem \#329, contrary to a conjecture of Erd\H{o}s and Kr\"uckeberg. Exact computations, the parts checked in Lean, and the use of AI are described.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Throughout, $\log$ is the natural logarithm. A set $A$ of integers is a \emph{Sidon set} if $a+b=c+d$ with $a,b,c,d\in A$ implies $\{a,b\}=\{c,d\}$. For $A\subset\N$ and real $x$ write $A(x)=A[x]=|A\cap[1,x]|$.
+
+\subsection{The problem}
+Erd\H{o}s Problem \#1191 has two parts.
+\begin{itemize}
+\item[(i)] Is $\liminf_{x\to\infty} A(x)(\log x)^{1/2}/x^{1/2}=0$ for every infinite Sidon set $A$?
+\item[(ii)] Is there an infinite Sidon set $A$ and $c>0$ with $\liminf_{x\to\infty} A(x)(\log x)^{c}/x^{1/2}>0$?
+\end{itemize}
+Erd\H{o}s showed in a letter of 1953, reported by St\"ohr~\cite[pp.~129--135]{St55}, that this $\liminf$ is finite for every infinite Sidon set, and St\"ohr posed the determination of $\sup_A\liminf A(n)\sqrt{\log n}/\sqrt n$ in print~\cite[p.~133, Problem~1]{St55}; an answer $0$ is exactly an affirmative answer to~(i). O'Bryant~\cite[Theorem~1]{OBI} proved $\liminf_{n\to\infty}A(n)/\sqrt{n/\log n}\le2/\sqrt{\log2}$ for every infinite Sidon set (the case $g=1$ of his theorem), and O'Bryant~\cite[Conjecture~29]{OBII} conjectures, in the case $d=1$, $h=2$, exactly the affirmative answer to~(i). Both questions are open.
+
+\subsection{What this note is about}
+\textbf{This note does not answer (i) or (ii), and nothing in it is progress on (i).} We study a two-scale relative of the density question. For $\beta>1$ and real $X\ge1$ let
+\[
+m_\beta(X):=\max_{S}\ \min\Bigl(\frac{S[X]}{\sqrt X},\ \frac{S[X^\beta]}{X^{\beta/2}}\Bigr),\qquad \sigma(\beta):=\limsup_{X\to\infty} m_\beta(X),
+\]
+the maximum over all Sidon sets $S\subset[1,X^\beta]$. So $\sigma(\beta)$ measures how dense, on the square-root scale, one Sidon set can be at two scales $X$ and $X^\beta$ at once. A counterexample to~(i) needs density about $\sqrt{x/\log x}$ at \emph{every} scale, while $\sigma(\beta)$ concerns density $\delta\sqrt x$ at \emph{two} scales; so the two-scale problem is neither necessary nor sufficient for~(i). It is a test case for methods: any proof of~(i) must exclude sets that are dense at many scales, and the two-scale problem isolates the interaction of two of them. A better constant in the two-scale problem is not progress on~(i).
+
+\subsection{Results in brief}
+\begin{itemize}
+\item \emph{Known-type bounds} (Section~\ref{sec:twoscale}). For $1<\beta<2$, the Erd\H{o}s--Tur\'an/Lindstr\"om window argument applied to the two pieces $S\cap[1,X]$ and $S\cap(X,X^\beta]$ gives $d_1^2+d_2^2\le 1+o(1)$ for the two normalized densities, hence $\sigma(\beta)\le2^{-1/2}$ (Proposition~\ref{prop:pc}). For $\beta>2$, O'Bryant's splice lemma applied to a Singer set and a Bose set gives $\sigma(\beta)\ge 2^{-1/2}$ (Theorem~\ref{thm:beta2}). For $1<\beta<2$, a single dilated and rotated Singer set cannot carry two dense scales $X$ and $X^\beta$ whose larger one is comparable to its modulus (Theorem~\ref{thm:singer}).
+\item \emph{A barrier} (Section~\ref{sec:barrier}). A random two-piece model with $d_1^2+d_2^2=1$ passes, with probability $1-o(1)$, every fixed countable family of averaged pair tests at all window lengths between $X^{\beta/2+\gamma}$ and $X^{1-\gamma}$ (Proposition~\ref{prop:conc}); a sketch shows that it is not Sidon (Remark~\ref{rem:notsidon}). Informally (Remark~\ref{rem:barrier}), arguments that use only such averaged pair counts cannot improve $2^{-1/2}$ for $1<\beta<2$.
+\item \emph{The cross-sum obstruction} (Section~\ref{sec:cross}). When $\max S_1<\min T$, the set $S_1\cup T$ is Sidon if and only if both pieces are Sidon, their difference sets are disjoint, and two cross conditions hold, the main one being $S_1\cap(T+T-T)=\emptyset$ (Lemma~\ref{lem:char}; also checked in Lean). In Erd\H{o}s Problem \#44 the other mixed conditions cost few deletions once $M/N^2\to\infty$ (Proposition~\ref{prop:deletion}).
+\item \emph{Profiles and a variational problem} (Section~\ref{sec:profiles}). Pair bounds for block, residue and position$\times$phase profiles (Lemma~\ref{lem:block}, Lemma~\ref{lem:residue}, Theorem~\ref{thm:2d}); a sharp continuous Schur-triple bound (Lemma~\ref{lem:schur}), which is the continuous form of a theorem of Huczynska~\cite{Huc14}; and the values $3^{-1/2}$ and $2^{-1/2}$ of the variational problem in which the cross sums vanish on the support (Theorem~\ref{thm:var}).
+\item \emph{Residue structure is not enough} (Section~\ref{sec:residue}). A periodic placement built from lifted Singer sets shows that the residue-class form of the obstruction is false for $\beta>2$ (Theorem~\ref{thm:periodic}, Corollary~\ref{cor:csres}).
+\item \emph{A question and its consequences} (Section~\ref{sec:question}). We state Question~\ref{q:csb} and call its affirmative answer Hypothesis~$\CSB$. We prove that two inequalities, Property~(P) of Definition~\ref{def:P}, imply $\sigma(\beta)=2^{-1/2}$ for $\beta>2$ and, in their form uniform in $Y\ge X^3$, $\limsup A(N)/\sqrt N\le 2^{-1/2}$ for every infinite Sidon set (Theorems~\ref{thm:52}--\ref{thm:54}), and that Hypothesis~$\CSB$ implies Property~(P) (Proposition~\ref{prop:logic}).
+\item \emph{Evidence} (Section~\ref{sec:evidence}). For ten moduli per family, the largest about $2.25\cdot10^6$, a search over all affine images of Singer, Bose and Ruzsa sets (exhaustive up to a symmetry reduction that is not yet independently checked) finds that the largest count $M_{\rm alg}$ of an image in a short window exceeds the maximum $M_{\rm null}$ over one random replicate of the same size by at most $2$ in every cell, and by at most $1$ in $236$ of $240$ cells. A window ratio bounded below by a positive constant along a sequence of moduli, for some fixed $\theta\le1/2$, would contradict Property~(P) (Propositions~\ref{prop:a31} and~\ref{prop:a33}), and hence, by Proposition~\ref{prop:logic}, answer Question~\ref{q:csb} negatively.
+\end{itemize}
+
+\subsection{What this note does not claim}
+It does not answer (i) or (ii) of \#1191, nor \#329 or \#44. The two-scale problem is posed, not solved: $\sigma(\beta)$ for $1<\beta<2$ is open between $0$ and $2^{-1/2}$, and $\sigma(\beta)$ for $\beta>2$ is open between $2^{-1/2}$ and $1$. Question~\ref{q:csb} is a question; we do not claim to know its answer, and the computations of Section~\ref{sec:evidence} concern finite instances of restricted classes. Statements labelled in the text as sketches, heuristics or informal are not claimed as proved. The short arguments in Remarks~\ref{rem:kolo} and~\ref{rem:a31} are checked (Appendix~\ref{app:status}); the other remarks are comments and are not claimed as results. Results that are known or immediate from the literature are credited and presented as such.
+
+\subsection{Credits and related work}\label{sec:credits}
+\begin{itemize}
+\item \emph{The cross-sum mechanism is not new.} T.~Bloom, in a comment of 13 July 2026 on the forum thread of Erd\H{o}s Problem \#44~\cite{Bl26}, explained that, starting from any Sidon set $B$, the mixed relations of the types $a_1\pm a_2=b_1\pm b_2$ and $a_1\pm a_2=a_3\pm b$ can be destroyed by deleting $\ll N^{3/2}$ elements, and wrote that ``the hard part of this problem seems to be'' to rule out relations such as $a-b_1=b_2-b_3$ (our paraphrase, apart from the quoted words). Lopez~\cite[\S2]{Lo26a} uses the same deletion count for a fixed prefix. O'Bryant~\cite[\S4.1]{OBI} describes, informally, why a dense block cannot be rotated into $[0.99m,1.99m)$: dense Sidon sets are uniformly distributed. The page on \#44 of the site \emph{Erd\H{o}s Problem a Day}~\cite{EPAD44} contains a one-point, one-scale deletion count with constant~$4$ (its ``deletion barrier''); Davis~\cite{Da26} gives a one-point deletion bound for affine Singer, Bose--Chowla and Ruzsa sets by the same count. Our contribution here is only the quantitative two-scale form.
+\item \emph{Single-scale material.} Lemma~\ref{lem:etsse} is the two-piece form of O'Bryant's exact Erd\H{o}s--Tur\'an Sidon set equation~\cite{OB22} (restated in~\cite{CHO23}); the window counts go back to Erd\H{o}s and Tur\'an~\cite{ET41} and Lindstr\"om~\cite{Li69}; O'Bryant's energy lemma~\cite[Lemma~20]{OBII} bounds the density over a range of scales in the $\sqrt{x/\log x}$ problem; Section~\ref{sec:twoscale} uses only the elementary window count at two scales. The splice in Theorem~\ref{thm:beta2} is O'Bryant's~\cite[Lemma~9]{OBI}, case $g=1$, and the factor $2^{-1/2}$ is Kr\"uckeberg's~\cite{Kr61}. Voskresenskii~\cite{Vo26a,Vo26b} gives single-scale barriers for window and residue-class arguments; Section~\ref{sec:barrier} is a two-scale barrier in the same spirit.
+\item \emph{Disjoint difference sets at one scale.} Pairs of sequences with $(A-A)\cap(B-B)=\{0\}$, without a Sidon hypothesis and at one scale, were studied by Erd\H{o}s and Freud~\cite{EF84} and by Fang and S\'andor~\cite{FS22}. Proposition~\ref{prop:reform} reformulates $\sigma(\beta)>0$ in these terms at two scales.
+\item \emph{Tools.} Lemma~\ref{lem:schur} is the continuous form of Huczynska's theorem~\cite[Theorems~3.3--3.4]{Huc14}. The partner involution of Lemma~\ref{lem:singercut} is the map $f_a$ of Alexeev and Mixon~\cite{AM25} (it goes back to Hall~\cite{Hal47}); for one external mark it is also in Davis's research log~\cite{Da26}, and Lopez~\cite[\S3]{Lo26a} uses it. We also use the constructions of Singer~\cite{Si38}, Bose~\cite{Bo42}, Ruzsa~\cite{Ru93} and Erd\H{o}s--Tur\'an~\cite{ET41}, the prime number theorem (also in progressions)~\cite{Dav}, Chernoff's and Hoeffding's inequalities~\cite{MU05,Hoe63}, and Lindstr\"om's bound~\cite{Li69}.
+\item \emph{Recent community work.} Several AI-assisted contributions of November and December 2026, posted on GitHub and not refereed, are close to parts of this note; we have read them but not checked their proofs. (1) Davis~\cite{SC61}: let $A$ be a fixed infinite Sidon set, $S$ an affine image of a Singer, Bose--Chowla or Ruzsa set modulo $L$, and $B$ the set of elements of $A$ whose residues lie in $S$; then $|B\cap[m,m+L)|\le(2^{-1/2}+o(1))\sqrt{m+L}$, stated there to be sharp, and $|B\cap[1,X]|\le(20/27+o(1))\sqrt X$ when $X/\sqrt L\to\infty$. The proof shows that the limiting density $f$ of the retained elements satisfies $f(x)+f(y)+f(x+y)\le2$, using cross sums $x+y=z+a$ with many early elements $a$ of $A$; it does not cover windows of length $X=O(\sqrt L)$. (2) QuiqueAlfa~\cite{QA26}: one Erd\H{o}s--Tur\'an parabolic block per scale contributes at most $2^{-1/2}$, and in fact at most $7/10$, to $\limsup A(N)/\sqrt N$. (3) Lopez~\cite{Lo26a}: for \#44, every \emph{fixed} finite Sidon prefix with $k$ elements has completions of size at least $(c(k)-o(1))\sqrt M$ in $[1,M]$ for all large $M$, with an explicit $c(k)>2^{-1/2}$ that tends to $2^{-1/2}$ as $k$ grows; \cite{Lo26b} bounds completions inside finite-field coset constructions. Items (1) and (2) are unconditional bounds for restricted classes of constructions; Theorem~\ref{thm:53} below is a conditional bound for all Sidon sets. The inequality for $f$ in (1) is a one-piece analogue, for classical blocks, of the variational problem of Section~\ref{sec:profiles}, with the same value $2^{-1/2}$ (Theorem~\ref{thm:var}). Item (3) does not contradict our conditional statements, which concern starts that are dense at a large scale (Remark~\ref{rem:prefix}). For $B_h$ sets with $h\ge3$, Wang and Yang~\cite{WY26} construct infinite sets with a positive normalized upper limit by joining translated blocks.
+\end{itemize}
+
+\subsection{What may be new}\label{sec:new}
+The following items have, to our knowledge, not appeared before (``not found'' is all we can say), each item separately: (a) to our knowledge, the two-scale quantitative formulation ($\sigma(\beta)$ and $m_\beta(X)$); (b) to our knowledge, the census of the sets $G(T)$ in Section~\ref{sec:evidence}; (c) to our knowledge, the variational problem for general profiles with two pieces, and its values $3^{-1/2}$ and $2^{-1/2}$, with the stability bounds (a one-piece analogue for classical blocks, with the value $2^{-1/2}$, is in~\cite{SC61}); (d) to our knowledge, the conditional Theorems~\ref{thm:51}--\ref{thm:53} and~\ref{thm:54}(a); (e) to our knowledge, the refutation of the residue forms by periodic placement, and the formulation of Question~\ref{q:csb} with proved pair bounds for admissible phases; (f) to our knowledge, Question~\ref{q:qs} on Singer-type sets in short windows, its link to Property~(P), and the null baseline (\cite{SC61} notes that its method does not cover windows of length $O(\sqrt L)$). Items (c), (d) and (f) should be read together with the restricted-class results~\cite{SC61,QA26} above.
+
+\subsection{Status of the statements}
+Every numbered Theorem, Proposition, Lemma or Corollary in this note is one of the following: a result quoted from the literature (with reference); a statement proved in Lean~4 with Mathlib (Section~\ref{sec:lean}); or a statement whose written proof was read line by line and re-derived by an AI checker (Section~\ref{sec:ai}). No human expert has checked any of the proofs. Everything else is called a Definition, Remark, Sketch, Heuristic, Example or Question, and the text says which. Appendix~\ref{app:status} lists the status of every numbered statement.
+
+\subsection{Notation}
+$S[x]=|S\cap[1,x]|$; $\D(U)$ is the set of positive differences of a finite set $U$; $e(x)=\exp(2\pi i x)$; $\norm{x}$ is the distance from $x$ to the nearest integer. In the two-scale setting, $X\ge4$ is real, $Y>X$ is real, $\beta=\log Y/\log X$, $S_1\subset[1,X]$, $T\subset(X,Y]$, and
+\[
+d_1:=\frac{|S_1|}{\sqrt X},\qquad d_2:=\frac{S[Y]}{\sqrt Y}=\frac{|S_1|+|T|}{\sqrt Y}\ \ (S=S_1\cup T),\qquad d_2':=\frac{|T|}{\sqrt Y}.
+\]
+We write $\eta_X:=X^{-(2-\beta)/4}$ and $\rho_X:=X^{-(\beta-1)/2}$. ``Direct formulation'' means $S_1=S\cap[1,X]$ and $T=S\cap(X,Y]$ for one Sidon set $S\subset[1,Y]$.
+
+%======================================================================
+\section{The two-scale problem}\label{sec:twoscale}
+
+\begin{facts}[standard; see~\cite{ET41}]
+(a) A finite set $U$ is Sidon if and only if every positive difference of $U$ comes from exactly one pair. (b) A Sidon set with $n$ elements in $M$ consecutive integers has $n(n-1)/2\le M-1$, so $n<\tfrac12+\sqrt{2M}$.
+\end{facts}
+(For (a): $a-b=c-d$ is the same relation as $a+d=b+c$. For (b): the $\binom n2$ positive differences are distinct by (a) and lie in $[1,M-1]$.)
+
+By Fact~(b), $m_\beta(X)\le(\tfrac12+\sqrt{2X})/\sqrt X$; by Lindstr\"om's bound $A[n]\le\sqrt n+n^{1/4}+1$~\cite{Li69}, $\sigma(\beta)\le1$ for every $\beta>1$.
+
+\begin{proposition}[reformulation]\label{prop:reform}
+For $\beta>1$ the following are equivalent:
+(a) $\sigma(\beta)>0$;
+(b) there are $\delta>0$ and arbitrarily large $X$ with Sidon sets $S_1\subset[1,X]$, $T\subset[1,X^\beta]$ such that $|S_1|\ge\delta\sqrt X$, $|T|\ge\delta X^{\beta/2}$ and $\D(S_1)\cap\D(T)=\emptyset$.
+Moreover (a)$\Rightarrow$(b) holds with $\delta=\sigma(\beta)/3$, and (b)$\Rightarrow$(a) gives $\sigma(\beta)\ge\delta/\sqrt3$.
+\end{proposition}
+\begin{proof}
+(a)$\Rightarrow$(b). Put $\sigma=\sigma(\beta)$. For arbitrarily large $X$ some Sidon $S\subset[1,X^\beta]$ has
+\[
+\min\bigl(S[X]/\sqrt X,\ S[X^\beta]/X^{\beta/2}\bigr)>\sigma/2.
+\]
+Put $S_1=S\cap[1,X]$, $T=S\cap(X,X^\beta]$. Then $|S_1|\ge(\sigma/2)\sqrt X$ and, by Fact~(b),
+\[
+|T|>(\sigma/2)X^{\beta/2}-\tfrac12-\sqrt{2X}\ge(\sigma/3)X^{\beta/2}\qquad\text{for }X\ge X_0(\sigma,\beta),
+\]
+since $\beta>1$. A common element of $\D(S_1)$ and $\D(T)$ would be the difference of two different pairs of $S$, which Fact~(a) forbids.
+
+(b)$\Rightarrow$(a). Let $X\ge\max(3,2^{1/(\beta-1)})$, so that $X^{\beta-1}\ge2$, and put $M:=\lceil X^\beta\rceil+\lceil X\rceil+1$, $S:=S_1\cup(T+M)$. For a two-element multiset $\{a,b\}\subset S$ let $k$ be the number of its elements in $T+M$. Its sum lies in $[2,2X]$ if $k=0$, in $[M+2,M+X^\beta+X]$ if $k=1$, and in $[2M+2,2M+2X^\beta]$ if $k=2$. These ranges are disjoint, because $M\ge X^\beta+X+1>2X$. So in a relation $a+b=c+e$ in $S$ both sides have the same $k$. For $k=0$ and $k=2$ use that $S_1$ and $T$ are Sidon. For $k=1$ write $a=s_1$, $b=t_1+M$, $c=s_2$, $e=t_2+M$; then $s_1+t_1=s_2+t_2$, and $t_1\ne t_2$ would give $|t_1-t_2|=|s_1-s_2|\in\D(T)\cap\D(S_1)=\emptyset$. So $S$ is Sidon. Now $S\subset[1,2X^\beta+X+3]$; put $X':=(2X^\beta+X+3)^{1/\beta}$. Since $X+3\le2X\le X^\beta$, we get $X\le X'\le3^{1/\beta}X$. Hence $S[X']\ge|S_1|\ge\delta\sqrt X\ge(\delta/\sqrt3)\sqrt{X'}$ and $S[X'^\beta]\ge|T|\ge\delta X^{\beta/2}\ge\delta(X'^\beta/3)^{1/2}$. So $m_\beta(X')\ge\delta/\sqrt3$ with $X'\to\infty$. (With this $M$, the hypotheses $2X<M$ and $X+B<M$ of the Lean theorem \texttt{placement} hold with the natural number $\lfloor X\rfloor$ in place of $X$ and $B=\lfloor X^\beta\rfloor$.)
+\end{proof}
+
+\begin{lemma}[window count; Erd\H{o}s--Tur\'an~\cite{ET41}, Lindstr\"om~\cite{Li69}]\label{lem:window}
+Let $U$ be a set of $n$ integers inside an interval of $L$ consecutive integers, $h\ge1$ an integer, $F_U(t):=|U\cap[t,t+h-1]|$, and $W_h(U):=\sum_{b<a,\ a,b\in U,\ a-b<h}(h-(a-b))$. Then $\sum_tF_U(t)=nh$, $\sum_tF_U(t)^2=nh+2W_h(U)$, and $2W_h(U)\ge n^2h^2/(L+h-1)-nh$. If $U$ is Sidon, then $W_h(U)\le\sum_{d=1}^{h-1}(h-d)=h(h-1)/2$.
+\end{lemma}
+\begin{proof}
+$\sum_tF_U(t)^2=\sum_{a,b\in U}(h-|a-b|)_+$, and $F_U(t)\ne0$ for at most $L+h-1$ values of $t$; apply Cauchy--Schwarz. For Sidon $U$ each $d\ge1$ is the difference of at most one pair.
+\end{proof}
+
+\begin{proposition}[the Erd\H{o}s--Tur\'an/Lindstr\"om window argument for two pieces]\label{prop:pc}
+Let $1<\beta<2$, $X\ge4$ real, $S\subset[1,X^\beta]$ Sidon, $d_1:=S[X]/\sqrt X$ and $d_2:=S[X^\beta]/X^{\beta/2}$. Then
+\[
+d_1^2+d_2^2\le1+12X^{-(2-\beta)/4}+8X^{-(\beta-1)/2}.
+\]
+In particular $\sigma(\beta)\le2^{-1/2}$ for every $1<\beta<2$.
+\end{proposition}
+\begin{proof}
+Let $\eta=X^{-(2-\beta)/4}$, $\rho=X^{-(\beta-1)/2}$ and $h=\lfloor X^{(2+\beta)/4}\rfloor$. Then $2\le h\le X$, $h\ge X^{(2+\beta)/4}/2$, $h/X\le\eta$, $h/X^\beta\le\eta$ and $X^{\beta/2}/h\le2\eta$. Let $S_1=S\cap[1,X]$ ($n_1=d_1\sqrt X$ elements in at most $\lfloor X\rfloor$ consecutive integers) and $T=S\cap(X,X^\beta]$ ($n_2$ elements in at most $X^\beta$ consecutive integers). Pairs inside $S_1$ and pairs inside $T$ are different pairs of the Sidon set $S$, so by Lemma~\ref{lem:window}, $(n_1^2h^2/(X+h)-n_1h)+(n_2^2h^2/(X^\beta+h)-n_2h)\le h(h-1)<h^2$, that is
+\[
+\frac{n_1^2}{X+h}+\frac{n_2^2}{X^\beta+h}\le1+\frac{n_1+n_2}{h}\le1+4\eta,
+\]
+because $n_1+n_2\le\tfrac12+\sqrt{2X^\beta}\le2X^{\beta/2}$. Also $d_1,d_2\le2$ by Fact~(b). The first term is $\ge d_1^2X/(X+h)\ge d_1^2(1-\eta)\ge d_1^2-4\eta$. For the second, $n_2/X^{\beta/2}=d_2-d_1X^{(1-\beta)/2}\ge d_2-2\rho$. If $d_2\ge2\rho$ then $(n_2/X^{\beta/2})^2\ge d_2^2-8\rho$ and the second term is $\ge(d_2^2-8\rho)(1-\eta)\ge d_2^2-8\rho-4\eta$ (also if $d_2^2-8\rho<0$), so $d_1^2+d_2^2\le1+12\eta+8\rho$. If $d_2<2\rho$ then $d_2^2<4\rho$ and $d_1^2-4\eta\le1+4\eta$, so $d_1^2+d_2^2\le1+8\eta+4\rho$.
+\end{proof}
+
+\begin{corollary}[Erd\H{o}s \#44 with a dense start]\label{cor:44}
+Let $0<\eta_0<1/2$, $N\ge4$, $\delta,\gamma>0$, $A\subset[1,N]$ Sidon with $|A|\ge\delta\sqrt N$, and $B\subset(N,M]$ with $A\cup B$ Sidon and $|A\cup B|\ge\gamma\sqrt M$, where $N^{1+\eta_0}\le M\le N^{2-\eta_0}$. Then $\delta^2+\gamma^2\le1+12N^{-\eta_0/4}+8N^{-\eta_0/2}$.
+\end{corollary}
+\begin{proof}
+Proposition~\ref{prop:pc} with $X=N$, $\beta=\log M/\log N\in[1+\eta_0,2-\eta_0]$ and $S=A\cup B$; the error terms are monotone in $\beta$.
+\end{proof}
+
+\subsection*{The exact two-piece identity}
+For a finite nonempty $U\subset\Z$ and an integer $h\ge1$, $F_U(t)\ne0$ only for $t\in I_U:=[\min U-h+1,\max U]$, a set of $\tau_U:=\max U-\min U+h$ integers. Put $V_U:=\sum_{t\in I_U}F_U(t)^2-(|U|h)^2/\tau_U=\sum_{t\in I_U}(F_U(t)-|U|h/\tau_U)^2\ge0$ (and $V_\emptyset:=0$, $(|\emptyset|h)^2/\tau_\emptyset:=0$). For $S_1<T$ (every element of $S_1$ below every element of $T$) put $W^{\times}:=\sum_{s\in S_1,\,t\in T,\,t-s<h}(h-(t-s))$ and $M_h:=\sum_{1\le d<h,\ d\notin\D(S_1\cup T)}(h-d)$.
+
+\begin{lemma}[two-piece Erd\H{o}s--Tur\'an Sidon set equation]\label{lem:etsse}
+Let $S=S_1\cup T$ be Sidon with $\max S_1<\min T$, $n_1=|S_1|$, $n_2=|T|$. For every integer $h\ge1$,
+\[
+\frac{(n_1h)^2}{\tau_{S_1}}+\frac{(n_2h)^2}{\tau_T}+V_{S_1}+V_T+2W^\times+2M_h=h(h-1)+(n_1+n_2)h.
+\]
+\end{lemma}
+\begin{proof}
+(i) Every pair $b<a$ of $S$ with $a-b<h$ lies in $S_1$, in $T$, or has $b\in S_1$, $a\in T$; so $W_h(S)=W_h(S_1)+W_h(T)+W^\times$. (ii) $W_h(S)=\sum_{d<h}(h-d)r_S(d)$, where $r_S(d)\in\{0,1\}$ because $S$ is Sidon, with $r_S(d)=1$ if and only if $d\in\D(S)$; so $W_h(S)+M_h=h(h-1)/2$. (iii) By Lemma~\ref{lem:window}, $\sum_tF_{S_1}^2+\sum_tF_T^2=(n_1+n_2)h+2(W_h(S)-W^\times)=(n_1+n_2)h+h(h-1)-2M_h-2W^\times$, and $\sum_tF_U^2=(|U|h)^2/\tau_U+V_U$.
+\end{proof}
+
+\begin{corollary}[stability with explicit errors]\label{cor:stab}
+In the direct formulation with $1<\beta<2$ and $Y=X^\beta$, for every integer $h$ with $X^{\beta/2}<h<X$ put $Q_h:=(V_{S_1}+V_T+2W^\times+2M_h)/h^2$ and
+$\mathrm{err}:=d_1^2h/X+2d_1d_2X^{-(\beta-1)/2}+d_2X^{\beta/2}/h-1/h$. Then $0\le Q_h\le1-d_1^2-d_2^2+\mathrm{err}$. Since $d_1,d_2\le2$, $\mathrm{err}\le4h/X+8X^{-(\beta-1)/2}+2X^{\beta/2}/h$; for $0<\gamma<(2-\beta)/4$ and $h\in[X^{\beta/2+\gamma},X^{1-\gamma}]$ this is at most $6X^{-\gamma}+8X^{-(\beta-1)/2}$.
+\end{corollary}
+\begin{proof}
+Divide Lemma~\ref{lem:etsse} by $h^2$: $Q_h=1-1/h+(n_1+n_2)/h-n_1^2/\tau_{S_1}-n_2^2/\tau_T$. Since $\tau_{S_1}<X+h$ and $\tau_T<X^\beta$ (as $h<X$), $n_1^2/\tau_{S_1}\ge d_1^2-d_1^2h/X$ and, with $n_2=d_2X^{\beta/2}-d_1X^{1/2}\ge0$, $n_2^2/\tau_T\ge(d_2-d_1X^{(1-\beta)/2})^2\ge d_2^2-2d_1d_2X^{-(\beta-1)/2}$. Finally $(n_1+n_2)/h=d_2X^{\beta/2}/h$. Empty pieces contribute $0$ and the bounds still hold.
+\end{proof}
+
+So a near-extremal set has, at every window length $h\in[X^{\beta/2+\gamma},X^{1-\gamma}]$, few missing differences below $h$, few cross pairs, and nearly constant window counts in both pieces. The random model of Section~\ref{sec:barrier} matches every averaged (linear) pair statistic of this kind; it is not Sidon, and heuristically it has about $h/e$ missing differences below $h$, compensated by an equal expected number of surplus representations (Remark~\ref{rem:notsidon}). So the identity alone gives no contradiction for sets that look random to linear pair statistics.
+
+\subsection*{\texorpdfstring{$\beta>2$: a splice}{beta > 2: a splice}}
+\begin{lemma}[O'Bryant's splice~{\cite[Lemma~9]{OBI}}, case $g=1$]\label{lem:splice}
+Let $V\subset[0,V_2)$ and $W\subset[W_1,W_1+m)$ be Sidon sets with $W_1-V_2\ge\max(V_2,m)$. Then some $W^*\subset W$ with $|W^*|\ge|W|-\binom{|V|}2$ makes $V\cup W^*$ Sidon.
+\end{lemma}
+\begin{proof}[Proof (for the reader's convenience)]
+Differences inside $V$ are $<V_2$, differences inside $W$ are $<m$, and both are $\le W_1-V_2<$ every difference $w-v$. Remove from $W$ the smaller element of the unique pair of $W$ with difference $d$, for each $d\in\D(V)\cap\D(W)$. Then $\D(V)\cap\D(W^*)=\emptyset$, and two equal differences $w-v=w'-v'$ with $w\ne w'$ would give a common difference of $V$ and $W^*$. So all positive differences of $V\cup W^*$ are distinct.
+\end{proof}
+
+\begin{theorem}\label{thm:beta2}
+For every $\beta>2$, $\sigma(\beta)\ge2^{-1/2}$. More precisely, for every $\eps\in(0,1/4)$ and $X\ge X_0(\eps,\beta)$ there is a Sidon set $S\subset[1,X^\beta]$ with $S[X]\ge(1-2\eps)\sqrt X$ and $S[X^\beta]\ge(1-3\eps)X^{\beta/2}/\sqrt2$. Hence $\sigma(\beta)\in[2^{-1/2},1]$ for $\beta>2$.
+\end{theorem}
+\begin{proof}
+We use: for a prime $q$ there is a Sidon set $D_q\subset[0,q^2+q+1)$ with $q+1$ elements (a Singer perfect difference set~\cite{Si38}, Sidon modulo $q^2+q+1$, hence in $\Z$), and a Sidon set $B_q\subset[0,q^2-1)$ with $q$ elements (Bose~\cite{Bo42}); and, by the prime number theorem~\cite{Dav}, $(\theta y,y]$ contains a prime for $y\ge y_0(\theta)$, for each fixed $\theta\in(0,1)$.
+Choose a prime $q_1\in((1-\eps)(\sqrt X-1),\sqrt X-1]$; then $q_1^2+q_1+1\le X$. Put $V:=D_{q_1}+1\subset[1,X]$ and $V_2:=\lfloor X\rfloor+1$. Put $y:=\sqrt{(X^\beta-X-1)/2}$, choose a prime $q_2\in((1-\eps)y,y]$, and put $m:=q_2^2-1<y^2$, $W_1:=V_2+m$, $W:=B_{q_2}+W_1\subset[W_1,W_1+m)$. Then $W_1-V_2=m\ge V_2$ for large $X$ (this needs only $\beta>1$), and $\max W<V_2+2m<X^\beta$. Lemma~\ref{lem:splice} gives $W^*$, and $S:=V\cup W^*\subset[1,X^\beta]$ is Sidon. Since $\min W>X$, $S[X]\ge|V|>(1-\eps)(\sqrt X-1)\ge(1-2\eps)\sqrt X$ for large $X$. Also $S[X^\beta]\ge|W^*|\ge q_2-\binom{q_1+1}2>(1-\eps)y-X/2$, while $y\ge(1-\eps/2)X^{\beta/2}/\sqrt2$ for large $X$ and $X/2=o(X^{\beta/2})$ \emph{because $\beta>2$}. So $S[X^\beta]/X^{\beta/2}\ge(1-\eps)(1-\eps/2)/\sqrt2-X^{1-\beta/2}/2\ge(1-3\eps)/\sqrt2$ for large $X$.
+\end{proof}
+
+\begin{remark}\label{rem:sqrt2}
+The factor $\sqrt2$ is the cost of placing $W$ at distance $m$ above $V$; it is the same factor as in Kr\"uckeberg's construction~\cite{Kr61} and in~\cite[\S4]{OBI}. The case $\beta=2$ is not treated here. For $1<\beta<2$ the bound $0\le\sigma(\beta)\le2^{-1/2}$ of Proposition~\ref{prop:pc} is all we know; no construction with $\sigma(\beta)>0$ for some $\beta<2$ is known to us.
+\end{remark}
+
+\subsection*{\texorpdfstring{One Singer set cannot carry two dense scales with $1<\beta<2$}{One Singer set cannot carry two dense scales with 1 < beta < 2}}
+Let $q$ be a prime power, $m=q^2+q+1$, $D\subset\Z_m$ a Singer perfect difference set ($|D|=q+1$; every nonzero residue is $d-d'$ for exactly one ordered pair)~\cite{Si38}, $u$ a unit of $\Z_m$, $t\in\Z_m$, $E:=\{(ud+t)\bmod m:d\in D\}$ read in $[0,m)$, $E':=E+1$, and $\widehat E(k):=\sum_{x\in E}e(-kx/m)$.
+
+\begin{theorem}\label{thm:singer}
+(a) $|\widehat E(k)|^2=q$ for every $k\not\equiv0\pmod m$.
+(b) For every real $0\le Y\le m$: $\bigl||E\cap[0,Y)|-(q+1)Y/m\bigr|\le\sqrt q(1+\log m)+1$.
+(c) Let $1<\beta<2$, $\delta>0$, $\kappa\in(0,1]$, and suppose that for some real $X$ both $E'[X]\ge\delta\sqrt X$ and $E'[X^\beta]\ge\delta X^{\beta/2}$, and $X^\beta\ge\kappa m$. Then either $m<(2/\delta^2)^{1/(\beta-1)}$, or
+\[
+\delta\le\sqrt2\,(2/\delta^2)^{1/(2\beta)}m^{-(\beta-1)/(2\beta)}+\kappa^{-1/(2\beta)}(2+\log m)\,m^{-(2-\beta)/(4\beta)}.
+\]
+In particular, for $m\ge m_0(\beta,\delta,\kappa)$ no image $uD+t$ of one Singer set has two dense scales $X$ and $X^\beta\asymp m$.
+\end{theorem}
+\begin{proof}
+(a) $|\widehat E(k)|^2=\sum_{x,x'\in E}e(-k(x-x')/m)$. The diagonal gives $q+1$; as $x\ne x'$ runs over $E$, $x-x'=u(d-d')$ runs over every nonzero residue exactly once, contributing $-1$.
+(b) For an integer $0\le Y'\le m$ let $I=\{0,\dots,Y'-1\}$. By Parseval on $\Z_m$, $|E\cap I|=m^{-1}\sum_k\widehat E(k)\overline{\widehat I(k)}$; the term $k=0$ is $(q+1)Y'/m$, and for $k\ne0$, $|\widehat I(k)|\le1/|\sin(\pi k/m)|$. Since $m$ is odd and $\sin(\pi\theta)\ge2\theta$ on $[0,1/2]$, $\sum_{k=1}^{m-1}1/|\sin(\pi k/m)|\le m(1+\log m)$. For real $Y$ take $Y'=\lceil Y\rceil$; the change costs less than $1$.
+(c) $E'[X^\beta]\le q+1\le\sqrt{2m}$, so $X^\beta\le2m/\delta^2$. If $X>m$, then $m^\beta<2m/\delta^2$. Otherwise, by (b) with $\sqrt q\le m^{1/4}$, $E'[X]\le(q+1)X/m+m^{1/4}(2+\log m)\le\sqrt{2X^2/m}+m^{1/4}(2+\log m)$. Divide by $\sqrt X$ and insert $X\le(2m/\delta^2)^{1/\beta}$ into the first term and $X\ge(\kappa m)^{1/\beta}$ into the second.
+\end{proof}
+
+By (b), $E'$ is thin at every scale in $[\omega m^{1/2}(2+\log m)^2,m/\omega]$ for $\omega\to\infty$. Below $m^{1/2}$ the method says nothing; Question~\ref{q:qs} in Section~\ref{sec:evidence} asks exactly about that range.
+
+%======================================================================
+\section{\texorpdfstring{A random model for averaged pair counts (an informal barrier at $2^{-1/2}$)}{A random model for averaged pair counts}}\label{sec:barrier}
+
+\begin{definition}[random two-piece model]\label{def:model}
+Fix $1<\beta<2$ and $d_1,d_2\in(0,1]$ with $d_1^2+d_2^2=1$. For large $X$ put $L_1=\lfloor X\rfloor$, $L=\lfloor X^\beta\rfloor$, $p_1=d_1X^{-1/2}$, $p_2=d_2X^{-\beta/2}$ (so $p_2<p_1\le1$ for $X\ge X_0(d_1,d_2,\beta)$). Here $d_2$ is the density parameter of $T$; in the notation of Section~\ref{sec:intro} it plays the role of $d_2'$. Let $\xi_x$, $1\le x\le L$, be independent Bernoulli variables with mean $p_x=p_1$ for $x\le L_1$ and $p_x=p_2$ for $x>L_1$, and put $S_1=\{x\le L_1:\xi_x=1\}$, $T=\{x>L_1:\xi_x=1\}$, $S=S_1\cup T$, and $r_S(d):=\#\{(b,a)\in S^2:a-b=d\}$.
+\end{definition}
+
+\begin{lemma}[exact mean]\label{lem:mean}
+For every integer $1\le d\le L_1$ (and $X$ large),
+\[
+\mathbb E\,r_S(d)=(L_1-d)p_1^2+(L-L_1-d)p_2^2+d\,p_1p_2,\qquad
+\bigl|\mathbb E\,r_S(d)-1\bigr|\le\frac{d+1}{X}+\frac{X+d+1}{X^{\beta}}+d\,X^{-(1+\beta)/2}.
+\]
+\end{lemma}
+\begin{proof}
+Pairs $(x,x+d)$ inside $[1,L_1]$: $L_1-d$ choices; inside $(L_1,L]$: $L-L_1-d$ choices; across: $x\in(L_1-d,L_1]$, $d$ choices. The two ends are different integers, so each probability is a product. Write $L_1=X-\theta_1$ and $L-L_1=X^\beta-X-\theta_2$ with $\theta_1\in[0,1)$, $|\theta_2|<1$. Using $d_1^2+d_2^2=1$,
+$\mathbb E\,r_S(d)=1-d_1^2(d+\theta_1)/X-d_2^2(X+d+\theta_2)/X^\beta+d_1d_2\,d\,X^{-(1+\beta)/2}$, and $d_1,d_2\le1$.
+\end{proof}
+So for $h\le X^{1-\gamma}$, $\sum_{d<h}|\mathbb E\,r_S(d)-1|=O(hX^{-\gamma}+hX^{1-\beta})=o(h)$: the model meets the Sidon budget on average, at every scale $h<X^{1-\gamma}$, exactly as Corollary~\ref{cor:stab} asks of a near-extremal set.
+
+\begin{proposition}[concentration]\label{prop:conc}
+Let $0<\gamma<(2-\beta)/4$ and $H_X:=\Z\cap[X^{\beta/2+\gamma},X^{1-\gamma}]$. For each $h\in H_X$ let $w_h:\{1,\dots,h-1\}\to[-1,1]$ be any deterministic weight and $Z_h:=\sum_{d<h}w_h(d)\,r_S(d)$. Then for every $\eps\in(0,1]$ and $X\ge X_0(\beta,\gamma,d_2,\eps)$,
+\[
+\Pr\bigl(|Z_h-\mathbb EZ_h|>\eps h\ \text{for some }h\in H_X\bigr)\le2X^{1+\beta}\exp(-2d_2X^\gamma/3)+4X\exp(-\eps^2X^\gamma/207360).
+\]
+The only $\eps$-dependent condition on $X_0$ is $16X^\beta\exp(-2d_2X^\gamma/3)<\eps$, so $\eps=\eps(X):=X^{-\gamma/4}$ is allowed. Consequently, for any fixed countable family $(w^{(k)})_{k\ge1}$ of weight arrays, with probability $1-o(1)$ as $X\to\infty$ we have $|Z_h(w^{(k)})-\mathbb EZ_h(w^{(k)})|\le X^{-\gamma/4}h$ for all $k\le X$ and all $h\in H_X$; together with Lemma~\ref{lem:mean}, $Z_h(w^{(k)})=\sum_{d<h}w^{(k)}_h(d)+o(h)$.
+\end{proposition}
+\begin{proof}
+Fix $h$. Let $B_j:=[jh+1,(j+1)h]\cap[1,L]$, $0\le j<J=\lceil L/h\rceil$. A pair $x<y$ with $y-x<h$ and $x\in B_j$ has $y\in B_j\cup B_{j+1}$. Put $g_j:=\sum_{x\in B_j,\ x<y\le\min(x+h-1,L)}w_h(y-x)\xi_x\xi_y$. Then $Z_h=\sum_jg_j$, and $g_j$ depends only on $(\xi_x)_{x\in B_j\cup B_{j+1}}$, so the $g_j$ with $j$ even are independent, and so are those with $j$ odd.
+
+\emph{Truncation.} Let $N_j:=|S\cap B_j|$ and $M_j:=N_j+N_{j+1}$, so $|g_j|\le M_j^2$. Put $\bar\mu_j:=2hp_1$ if $B_j\cup B_{j+1}$ meets $[1,L_1]$ and $\bar\mu_j:=2hp_2$ otherwise; then $\mathbb EM_j\le\bar\mu_j$ and $\bar\mu_j\ge2hp_2\ge2d_2X^\gamma$. By Chernoff's bound (e.g.~\cite[Theorem~4.4]{MU05}, applied after adding independent Bernoulli variables to $M_j$ so that its mean is exactly $\bar\mu_j$, which only increases $M_j$),
+\[
+\Pr(M_j>3\bar\mu_j)\le\exp(-\bar\mu_j/3)\le\exp(-2d_2X^\gamma/3).
+\]
+Let $G_h:=\{M_j\le3\bar\mu_j\ \forall j\}$; then
+\[
+\Pr(G_h^c)\le J\exp(-2d_2X^\gamma/3)\le2X^\beta\exp(-2d_2X^\gamma/3).
+\]
+
+\emph{Hoeffding.} $\tilde g_j:=g_j\mathbf 1[M_j\le3\bar\mu_j]$ still depends only on blocks $j,j+1$, and $|\tilde g_j|\le9\bar\mu_j^2$. At most $X/h+2\le3X/h$ indices $j$ have $\bar\mu_j^4=16d_1^4h^4/X^2$, and at most $2X^\beta/h$ have $\bar\mu_j^4=16d_2^4h^4/X^{2\beta}$. So
+\[
+\sum_j(18\bar\mu_j^2)^2=324\sum_j\bar\mu_j^4\le324(48h^3/X+32h^3/X^\beta)\le25920\,h^3/X.
+\]
+Hoeffding's inequality~\cite[Theorem~2]{Hoe63}, applied to the even and to the odd part with deviation $\eps h/4$ each, gives, since $h\le X^{1-\gamma}$,
+\[
+\Pr\Bigl(\Bigl|\sum_j(\tilde g_j-\mathbb E\tilde g_j)\Bigr|>\eps h/2\Bigr)\le4\exp(-\eps^2X/(207360h))\le4\exp(-\eps^2X^\gamma/207360).
+\]
+
+\emph{Bias.} For $X\ge X_0$,
+\begin{align*}
+\Bigl|\mathbb EZ_h-\sum_j\mathbb E\tilde g_j\Bigr|&\le\sum_j\mathbb E[M_j^2\mathbf 1[M_j>3\bar\mu_j]]\le J(2h)^2\exp(-2d_2X^\gamma/3)\\
+&\le8X^\beta h\exp(-2d_2X^\gamma/3)<\eps h/2.
+\end{align*}
+
+On $G_h$, $Z_h=\sum_j\tilde g_j$. So $\Pr(|Z_h-\mathbb EZ_h|>\eps h)\le\Pr(G_h^c)+4\exp(-\eps^2X^\gamma/207360)$. A union bound over the at most $X$ values $h\in H_X$ gives the claim. For the last sentence take $\eps=X^{-\gamma/4}$ and a union bound over $k\le X$: the total failure probability is at most
+\[
+X\bigl(2X^{1+\beta}e^{-2d_2X^\gamma/3}+4Xe^{-X^{\gamma/2}/207360}\bigr)\to0.
+\]
+\end{proof}
+
+\begin{remark}[what the barrier says; informal]\label{rem:barrier}
+Fix $1<\beta<2$. Consider any argument whose only inputs are (1) the two counts $S[X]\ge(d_1-o(1))\sqrt X$ and $S[X^\beta]\ge(d_2-o(1))X^{\beta/2}$, with equidistribution of the two pieces at every scale $\ge X^{\beta/2+\gamma}$, and (2) averaged pair tests $\sum_{d<h}w_h(d)r_S(d)\le\sum_{d<h}w_h(d)+o(h)$ for a countable family of weights fixed in advance and $h\in[X^{\beta/2+\gamma},X^{1-\gamma}]$ (windows, Fej\'er or Lindstr\"om-type smoothings, residue-class weights, position-free energies). Such an argument cannot prove $d_1^2+d_2^2\le1-c$ for any $c>0$: by Lemma~\ref{lem:mean} and Proposition~\ref{prop:conc} for (2), and by Chernoff's bound with a union bound over windows for (1), the random two-piece model with $d_1^2+d_2^2=1$ satisfies all these inputs with probability $1-o(1)$. A strict improvement of Proposition~\ref{prop:pc} must use $r_S(d)\le1$ \emph{pointwise} (four-element information), correlations between the positions of pairs, or tests chosen after seeing $S$. This description of a ``class of arguments'' is informal; only Lemma~\ref{lem:mean} and Proposition~\ref{prop:conc} are claimed as statements.
+\end{remark}
+
+\begin{remark}[the model is not Sidon; sketch]\label{rem:notsidon}
+The following is a sketch: its written proof has not been checked line by line by the AI checker of Section~\ref{sec:ai}. Let $Y_h$ count the $4$-element sets $\{x,x+d,x',x'+d\}\subset[1,L_1]$ with $1\le d<h$, $x\ne x'$, $|x-x'|\ne d$, that lie in $S_1$. A set $\{a<b<c<e\}$ with $a+e=b+c$ and $c-a<h$ arises from two values of $d$ (namely $b-a$ and $c-a$), so the first moment is
+\[
+\mu:=\mathbb EY_h\ \ge\ p_1^4\Bigl[\sum_{d<h}\frac{(L_1-d)(L_1-d-3)}2-L_1\binom{h-1}2\Bigr]\ \ge\ \frac{h\,d_1^4}{3}
+\]
+for $4\le h\le X^{1-\gamma}$ and $X\ge X_1(\gamma)$.
+(The lower bound fails for $h\le3$; every $h\in H_X$ is larger. The correction $L_1\binom{h-1}2$ is needed: for $(L_1,h)=(60,10)$ there are $11145$ such sets in $[1,60]$, while the uncorrected sum is $12900$.) With $\Delta\le8d_1^7h^2X^{-1/2}+15d_1^6h+6d_1^5hX^{-1/2}$ for the correlated pairs and the second-moment method~\cite[Ch.~4]{AS16}, $\Pr(Y_h=0)\le(\mu+\Delta)/\mu^2\to0$ uniformly for $h\in H_X$. So already $S_1$ is asymptotically almost surely not Sidon, with about $hd_1^4/2$ coincidences below $h$. Heuristically, $r_S(d)$ is close to Poisson$(1)$: about $0.26h$ of the $d<h$ have $r_S(d)\ge2$ and about $h/e$ have $r_S(d)=0$, and the missing and doubled differences cancel in every average.
+\end{remark}
+
+%======================================================================
+\section{The characterization and the cross-sum obstruction}\label{sec:cross}
+
+\begin{lemma}[characterization]\label{lem:char}
+Let $S_1,T\subset\Z$ be finite with $\max S_1<\min T$. Then $S_1\cup T$ is Sidon if and only if
+\begin{enumerate}
+\item[(1)] $S_1$ and $T$ are Sidon;
+\item[(2)] $\D(S_1)\cap\D(T)=\emptyset$;
+\item[(3)] $S_1\cap(T+T-T)=\emptyset$;
+\item[(4)] $T\cap(S_1+S_1-S_1)=\emptyset$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+($\Rightarrow$) Subsets of Sidon sets are Sidon. A common element of $\D(S_1)$ and $\D(T)$ is the difference of two different pairs. If $s=t_1+t_2-t_3$ with $s\in S_1$, $t_i\in T$, then $s+t_3=t_1+t_2$ and $\{s,t_3\}\ne\{t_1,t_2\}$ since $s\notin T$; (4) is the same with the roles exchanged.
+($\Leftarrow$) Let $x+y=z+w$ in $S_1\cup T$, and let $k$ count the elements of $S_1$ on each side. Two elements of $S_1$ against two of $T$ is impossible, since $x+y\le2\max S_1<2\min T$. Two against one: $s+s'=s''+t$ gives $t\in S_1+S_1-S_1$, excluded by (4). One against none: $s+t=t'+t''$ gives $s\in T+T-T$, excluded by (3). One against one: $s+t=s'+t'$ gives $s-s'=t'-t$; if $s\ne s'$ this is a common positive difference (up to sign), excluded by (2); if $s=s'$ then $t=t'$. Equal $k$ on both sides with $k\in\{0,2\}$ is handled by (1).
+\end{proof}
+Lemma~\ref{lem:char} is proved in Lean (Section~\ref{sec:lean}, theorem \texttt{sidon\_union\_iff}). Its ``if'' direction for $S_1,T\subset\N$ with $\min T>2\max S_1$ (where (4) holds automatically) also appears as the Lean lemma \texttt{glue} of an AI-assisted contribution to Erd\H{o}s Problem \#44~\cite{FF26}, which we found after this note was written and have not compiled. Without the hypothesis $\max S_1<\min T$ a further condition $(S_1+S_1)\cap(T+T)=\emptyset$ is needed: $S_1=\{1,6\}$ and $T=\{2,5\}$ satisfy (1)--(4), but $1+6=2+5$.
+
+In the direct formulation, $\min T>X\ge\max S_1$, and (4) only involves $T\cap(X,2X)$, since $S_1+S_1-S_1\subset(-X,2X)$. Condition (3) is the main one. For $v\in[1,X]$ and a Sidon set $T$ with $\min T>X$ put
+\[
+\mu_T(v):=\#\{(t_1,t_2)\in T^2:\ t_1+t_2-v\in T\},\qquad G(T):=\{v\in[1,X]:\ T\cup\{v\}\text{ is Sidon}\}.
+\]
+Then $G(T)=\{v\in[1,X]:\mu_T(v)=0\}=[1,X]\setminus(T+T-T)$, and (3) says $S_1\subset G(T)$. Counting cannot see (3): for a spread $T$ of density $d_2$ the average of $\mu_T$ over $[1,X]$ is about $d_2^3X^{\beta/2}/2\to\infty$, yet $S_1$, with $d_1\sqrt X$ points, must lie in the zero set of $\mu_T$.
+
+\begin{proposition}[the four mixed relations and a deletion count]\label{prop:deletion}
+Let $A\subset[1,N]$ and $B\subset[1,M]$ be disjoint Sidon sets. Then $A\cup B$ is Sidon if and only if none of the following holds (with $a$'s in $A$, $b$'s in $B$, and the relation nontrivial):
+\[
+(1)\ a_1+a_2=b_1+b_2;\quad (2)\ a_1-a_2=b_1-b_2\ (a_1\ne a_2);\quad (3)\ a_1+a_2=a_3+b;\quad (4)\ a+b_3=b_1+b_2.
+\]
+Relations (1)--(3) can be removed by deleting at most $N+2\sqrt N+\tfrac12$ elements of $B$; if $B\subset(2N,M]$, relations (1) and (3) cannot occur.
+\end{proposition}
+\begin{proof}
+Let $x+y=z+w$ be a nontrivial relation in $A\cup B$ and count how many of $x,y,z,w$ lie in $B$. None or all: $A$ or $B$ is not Sidon. One: type (3). Three: type (4). Two on the same side: type (1). One on each side: $a+b=a'+b'$, i.e.\ $a-a'=b'-b$ with $a\ne a'$ (else the relation is trivial), type (2). For the deletions: for each $d\in\D(A)$ at most one pair of $B$ has difference $d$; delete one element of it. This costs at most $|\D(A)|=\binom{|A|}2\le N-1$ (Fact~(b)). In (1) and (3) every $b$ involved is $<2N$ ($b_1+b_2=a_1+a_2\le2N$; $b=a_1+a_2-a_3<2N$); delete $B\cap[1,2N)$, at most $\tfrac12+\sqrt{4N}$ elements by Fact~(b). Deletions create no new relations.
+\end{proof}
+
+\begin{remark}[credit and consequences]\label{rem:bloom}
+Relation (4) is the cross-sum condition $A\cap(B+B-B)=\emptyset$. Bloom~\cite{Bl26} wrote that ruling out such relations seems to be the hard part of Erd\H{o}s Problem \#44, and stated the deletion of the other mixed relations with a bound $\ll N^{3/2}$; Lopez~\cite[\S2]{Lo26a} uses the same count for a fixed prefix (at most $\binom{|A|}2$ deletions when $B\subset(2N,M]$); the one-point, one-scale count with constant $4$ is on the \#44 page of~\cite{EPAD44}; and O'Bryant~\cite[\S4.1]{OBI} describes the same obstruction informally. Proposition~\ref{prop:deletion} only makes the count explicit: relative to $|B|\ge\gamma\sqrt M$, relations (1)--(3) cost a vanishing fraction of $B$ once $M/N^2\to\infty$, and at most $\delta^2/(2\gamma\sqrt C)+o(1)$ of $B$ at $M=CN^2$ when $|A|=\delta\sqrt N$. For $N^{1+\eta}\le M\le N^{2-\eta}$ the deletion bound is vacuous ($N\gg\sqrt M$), and
+ Corollary~\ref{cor:44} already gives $\delta^2+\gamma^2\le1+o(1)$. So for $M/N^2\to\infty$ the cross sums (4) are the only one of the four mixed relations that this count does not remove by deleting a vanishing fraction of $B$; the window $M\asymp N^2$ is mixed.
+\end{remark}
+
+\subsection*{Singer cuts}
+\begin{lemma}[Singer cuts]\label{lem:singercut}
+Let $U=((uD+t)\bmod m)+1\subset[1,m]$ be an image of a Singer set ($m=q^2+q+1$, $|U|=q+1$), let $X<Y\le m$, $T:=U\cap(X,Y]$ and $v\in[1,X]\setminus U$. For each $t\in U$ there is exactly one ordered pair $(u_1(t),u_2(t))\in U^2$, $u_1\ne u_2$, with $t-v\equiv u_1-u_2\pmod m$. If $m\ge2Y$, then
+\[
+\mu_T(v)=\#\{t\in T:\ u_1(t)\in T\text{ and }u_2(t)\in T\},
+\]
+and $v\in G(T)$ if and only if, for every $t\in T$, one of its two partners lies outside $(X,Y]$. For $Y\le m<2Y$ only ``$\le$'' holds.
+\end{lemma}
+\begin{proof}
+Since $1\le v\le m$, $t\in[1,m]$ and $v\notin U$, we have $t-v\not\equiv0$; every nonzero residue is a difference of exactly one ordered pair of $U$ (an affine image of a perfect difference set). If $m\ge2Y$ and $t,u_1,u_2\in(X,Y]$, then $t+u_2-u_1\in(2X-Y,2Y-X)$, while $v+jm\notin(2X-Y,2Y-X)$ for $j\ne0$; so $t+u_2-u_1\equiv v$ forces $t+u_2-u_1=v$. Hence for $t\in T$, $t-v\in\D(T)$ if and only if both partners of $t$ lie in $T$, and $\mu_T(v)=\#\{t\in T:t-v\in\D(T)\}$. For $m<2Y$ the wrap-around $v+m$ is possible.
+\end{proof}
+The map $t\mapsto u_2(t)$ is an involution of $U$ (from $t-v\equiv u_1-u_2$ we get $u_2-v\equiv u_1-t$, so $u_2(u_2(t))=t$). It can have fixed points: $u_2(t)=t$ exactly when $2t-v$ is congruent modulo $m$ to an element of $U$ (for $m=13$, $U=\{1,2,4,10\}$ and $v=3$, the points $t=2$ and $t=10$ are fixed); nothing in this note uses fixed points. It is the map $f_v$ of Alexeev and Mixon~\cite{AM25}, who describe its fixed points in the same way; it goes back to the projective-plane structure of Singer sets~\cite{Hal47}. For one external mark it also appears, as a projective linear map, in Davis's research log~\cite{Da26}, and Lopez~\cite[\S3]{Lo26a} uses it for several marks.
+
+\begin{lemma}[deletion bound]\label{lem:delbound}
+Let $U\subset(X,Y]$ be Sidon, $S_1\subset[1,X]$ nonempty, and $T\subset U$ with $S_1\cap(T+T-T)=\emptyset$. Put $\mathcal B:=\#\{(s,u_1,u_2,u_3):s\in S_1,\ u_i\in U,\ s+u_3=u_1+u_2\}=\sum_{s\in S_1}\mu_U(s)$. Then $|U\setminus T|\ge\mathcal B/(4|S_1|)$.
+\end{lemma}
+\begin{proof}
+Each configuration has one of $u_1,u_2,u_3$ outside $T$, else $s\in T+T-T$. Fix $u\in U$. As $u_3=u$: for each $s$, $u_1+u_2=s+u$ has at most $2$ ordered representations ($U$ is Sidon), so at most $2|S_1|$ configurations. As $u_1=u$: $u_3-u_2=u-s\ge1$ is a positive difference of $U$ in at most one way, so at most $|S_1|$; the same for $u_2$. So each $u\in U\setminus T$ lies in at most $4|S_1|$ configurations, and $\mathcal B\le4|S_1|\,|U\setminus T|$.
+\end{proof}
+The same count, for one point, is used in~\cite{EPAD44}, in~\cite{Da26} and in~\cite[Theorem~2]{QA26}. Whether the constant $4$ can be lowered without using positions is open (we only have a heuristic). For a Singer cut, an $L^2$ (second-moment) estimate, which we have only sketched, suggests that $\mu_U(s)\asymp q$ outside an exceptional set of size $O(\sqrt Y\log^4Y)$; this is a sketch, and it is useless against $\sqrt X$, because a whole $S_1$ could sit inside the exceptional set.
+
+%======================================================================
+\section{Profiles, pair bounds and a variational problem}\label{sec:profiles}
+
+\subsection{Block and residue profiles}
+Let $S_1\subset[1,X]$ and $T\subset(X,Y]$ be Sidon with $\D(S_1)\cap\D(T)=\emptyset$, $a:=|S_1|$, $b:=|T|$. For an integer $K\ge1$ let $L:=(Y-X)/K$, $B_k:=(X+(k-1)L,X+kL]$, $T_k:=T\cap B_k$, $b_k:=|T_k|$, $p_k:=b_k/b$ and $\Pi:=K\sum_kp_k^2\in[1,K]$.
+
+\begin{lemma}[block profiles]\label{lem:block}
+For every integer $h\ge1$,
+\[
+\frac{a^2h^2}{\lfloor X\rfloor+h-1}+\sum_k\frac{b_k^2h^2}{\lceil L\rceil+h-1}\le h(h-1)+(a+b)h.
+\]
+\end{lemma}
+\begin{proof}
+$S_1$ lies in $\lfloor X\rfloor$ consecutive integers and each $B_k$ contains at most $\lceil L\rceil$ integers, so Cauchy--Schwarz as in Lemma~\ref{lem:window} bounds the left side by $\sum_tF_{S_1}(t)^2+\sum_k\sum_tF_{T_k}(t)^2=(a+b)h+2W_h(S_1)+2\sum_kW_h(T_k)$. Pairs inside one $T_k$ are pairs of $T$, and all pairs of $S_1$ and of $T$ have distinct differences, so $W_h(S_1)+\sum_kW_h(T_k)\le h(h-1)/2$.
+\end{proof}
+
+\begin{corollary}[two-piece profile bound]\label{cor:twopiece}
+In the direct formulation with $1<\beta<2$, $X\ge4$, $Y=X^\beta$, $\eta=X^{-(2-\beta)/4}$, $\rho=X^{-(\beta-1)/2}$:
+\[
+d_1^2+\frac{b^2}{Y}\Pi\le1+(4+5K)\eta,\qquad d_1^2+d_2^2\Pi\le1+(4+5K)\eta+8K\rho.
+\]
+\end{corollary}
+\begin{proof}
+Take $h=\lfloor X^{(2+\beta)/4}\rfloor$ as in Proposition~\ref{prop:pc} and divide Lemma~\ref{lem:block} by $h^2$. As $a+b\le2\sqrt Y$, $(a+b)/h\le4\eta$. The first term is $\ge d_1^2/(1+\eta)$; since $\lceil L\rceil+h-1\le(Y+Kh)/K$, the second is $\ge(b^2/Y)\Pi/(1+K\eta)$. Multiply by $1+K\eta\ge1+\eta$: $d_1^2+(b^2/Y)\Pi\le(1+4\eta)(1+K\eta)\le1+(4+5K)\eta$. Finally $b/\sqrt Y=d_2-d_1\rho$, so $b^2/Y\ge d_2^2-8\rho$, and $\Pi\le K$.
+\end{proof}
+
+\begin{corollary}[one-piece profile bound]\label{cor:onepiece}
+For every Sidon $T\subset(X,Y]$ with $Z:=Y-X\ge16$ and every $K\ge1$: $(b^2/Z)\Pi\le1+(4+5K)Z^{-1/4}$.
+\end{corollary}
+\begin{proof}
+Drop the $S_1$ term in Lemma~\ref{lem:block}, take $h=\lfloor Z^{3/4}\rfloor\ge Z^{3/4}/2$ and $\zeta=Z^{-1/4}\le1/2$, and use $b\le\tfrac12+\sqrt{2(Z+1)}\le2\sqrt Z$ and $\lceil L\rceil+h-1\le(Z+Kh)/K$: $(b^2/Z)\Pi\le(1+4\zeta)(1+K\zeta)\le1+(4+5K)\zeta$.
+\end{proof}
+
+For residues modulo $q$ put $s(r):=|S_1\cap(r+q\Z)|/a$, $p(k,r):=|T_k\cap(r+q\Z)|/b$, $\norm{s}^2:=q\sum_rs(r)^2\ge1$ and $\Pi_q:=Kq\sum_{k,r}p(k,r)^2\ge1$.
+
+\begin{lemma}[blocks $\times$ residues]\label{lem:residue}
+In the direct formulation with $1<\beta<2$, $Y=X^\beta$ and $X^{(2+\beta)/4}\ge2q$:
+\begin{gather*}
+d_1^2\norm{s}^2+\frac{b^2}{Y}\Pi_q\le1+(4q+5Kq)\eta_X,\\
+d_1^2\norm{s}^2+d_2^2\Pi_q\le1+(4q+5Kq)\eta_X+8Kq\rho_X.
+\end{gather*}
+The one-piece versions hold for all real $X<Y$, with $Z:=Y-X$: $(b^2/Z)\Pi_q\le1+(4q+5Kq)Z^{-1/4}$ for every Sidon $T\subset(X,Y]$ if $Z^{3/4}\ge2q$, and $d_1^2\norm{s}^2\le1+9qX^{-1/4}$ for every Sidon $S_1\subset[1,X]$ if $X^{3/4}\ge2q$.
+\end{lemma}
+\begin{proof}
+Compress each piece $P=S_1\cap(r+q\Z)$ or $T_k\cap(r+q\Z)$ to $P':=(P-r)/q$. A set of integers $\equiv r\pmod q$ inside $N$ consecutive integers compresses into at most $(N-1)/q+1$ consecutive integers, so $S_1$-pieces span at most $X/q+1$ and $T$-pieces at most $L/q+1$ compressed integers. Differences of compressed pieces are original differences divided by $q$, so all $q+Kq$ compressed pieces together still have pairwise distinct differences. The argument of Lemma~\ref{lem:block} with a window $h'$ gives $\sum_r|S_{1,r}|^2/(X/q+h')+\sum_{k,r}|T_{k,r}|^2/(L/q+h')\le1+(a+b)/h'$. With $H:=qh'$ this reads
+\[
+d_1^2\norm{s}^2\frac{X}{X+H}+\frac{b^2}{Y}\Pi_q\,\frac{Y}{Y-X+KH}\le1+\frac{q(a+b)}H.
+\]
+Take $h':=\lfloor X^{(2+\beta)/4}/q\rfloor\ge1$; then $H\in[X^{(2+\beta)/4}/2,X^{(2+\beta)/4}]$, $q(a+b)/H\le4q\eta$, $H/X\le\eta$ and $KH/Y\le K\eta$, and we finish as in Corollary~\ref{cor:twopiece}: multiplying by $1+K\eta$ gives $d_1^2\norm s^2+(b^2/Y)\Pi_q\le(1+4q\eta)(1+K\eta)\le1+(4q+5Kq)\eta$, and then $b^2/Y\ge d_2^2-8\rho_X$ and $\Pi_q\le Kq$. The one-piece versions use only the $T$-pieces (window $H\approx Z^{3/4}$), respectively only the $S_1$-pieces (window $H\approx X^{3/4}$, with $qa/H\le4qX^{-1/4}$).
+\end{proof}
+The pair bound sees the residue profiles of both pieces at once, but only through the difference class $0\bmod q$; with the window of the proof its error terms are small when $q\ll X^{(2-\beta)/4}$ (two pieces) or $q\ll X^{1/4}$ (one piece of $S_1$).
+
+\subsection{\texorpdfstring{Position $\times$ phase}{Position x phase}}
+Let $G:=\Z_q\times\T^r$ ($\T=\R/\Z$) with Haar probability $\nu$, and let $\varphi(n):=(n\bmod q,\ n\theta\bmod1)$ for some $\theta\in\R^r$. For $w\in(0,1/2]$ and measurable $R\subset G$ let $R_w:=\{(\varrho,\alpha):(\varrho,\alpha+y)\in R\text{ for some }y\in[0,w)^r\}$ and $\sigma_w:=\nu(R_w)$. Let $\Lambda_w(x):=\prod_{i\le r}(w-\norm{x_i})_+$ on $\T^r$ (for $r=0$: $\Lambda_w:\equiv1$ and $w^r:=1$, so that $E=0$ and $R_w=R$ below) and,
+ for $\vartheta\in\T^r$ and an integer $h\ge1$,
+\[
+\Pi_h(\vartheta):=\sum_{|e|<h}(h-|e|)\Lambda_w(e\vartheta),\qquad E=E_q(\theta,h,w):=\frac{\Pi_h(q\theta)}{h^2w^{2r}}-1.
+\]
+
+\begin{lemma}[the error term]\label{lem:fejer}
+(a) $\Pi_h(\vartheta)=\sum_{m\in\Z^r}c_mF_h(m\cdot\vartheta)$ with $c_m:=\prod_i\hat c(m_i)$, $\hat c(0)=w^2$, $\hat c(n)=\sin^2(\pi nw)/(\pi^2n^2)$, and $F_h(x):=|\sum_{j<h}e(jx)|^2$. All terms are $\ge0$, so $E=(hw^r)^{-2}\sum_{m\ne0}c_mF_h(m\cdot q\theta)\ge0$.
+(b) If $\norm{m\cdot q\theta}\ge\Delta/h$ for every $m\in\Z^r$ with $0<|m|_\infty\le M_0$, then $E\le2r/(\pi^2M_0w^{r+1})+(2M_0+1)^r/(4\Delta^2)$. In particular $E\le\eps$ if $M_0:=\lceil4r/(\pi^2\eps w^{r+1})\rceil$ and $\Delta:=((2M_0+1)^r/(2\eps))^{1/2}$.
+\end{lemma}
+\begin{proof}
+(a) On $\T$, $(w-\norm x)_+=|[0,w)\cap([0,w)+x)|=(\mathbf 1_{[0,w)}*\mathbf 1_{(-w,0]})(x)$, whose Fourier coefficients are $|\widehat{\mathbf 1}_{[0,w)}(n)|^2=\hat c(n)\ge0$; they are summable, so the Fourier series converges absolutely to this continuous function, and $\sum_n\hat c(n)=w$. Take products over the $r$ coordinates and use $\sum_{|e|<h}(h-|e|)e(ex)=|\sum_{j<h}e(jx)|^2$.
+(b) If $|m|_\infty>M_0$, some $|m_i|>M_0$; since $\sum_{|n|>M_0}\hat c(n)\le2/(\pi^2M_0)$ and $\sum_n\hat c(n)=w$, these $m$ contribute $\sum c_m\le2rw^{r-1}/(\pi^2M_0)$, and $F_h\le h^2$. For $0<|m|_\infty\le M_0$: $c_m\le w^{2r}$ and $F_h(x)\le1/(4\norm x^2)\le h^2/(4\Delta^2)$, and there are at most $(2M_0+1)^r$ such $m$.
+\end{proof}
+
+\begin{theorem}[position $\times$ phase window bound]\label{thm:2d}
+Let $P_1,\dots,P_n$ be finite sets of integers, $P_\ell$ inside $N_\ell$ consecutive integers, such that all pairs $(x,x')$, $x\ne x'$, inside the same piece have pairwise distinct differences $x-x'$ over all pieces together. Let $R^{(\ell)}\subset G$ be finite unions of boxes $\{\varrho\}\times\prod_i[a_i,b_i)$ (so that $R^{(\ell)}_w$ is measurable) with
+ $\varphi(x)\in R^{(\ell)}$ for all $x\in P_\ell$, and $\sigma_w^{(\ell)}:=\nu(R^{(\ell)}_w)$. Then for every integer $h\ge1$ and $w\in(0,1/2]$,
+\[
+\sum_\ell\frac{|P_\ell|^2}{(N_\ell+qh+q)\,\sigma_w^{(\ell)}}\le1+E_q(\theta,h,w)+\frac{\sum_\ell|P_\ell|}{hw^r}.
+\]
+\end{theorem}
+\begin{proof}
+For $t\in\Z$ and $\alpha\in\T^r$ let $G_\ell(t,\alpha):=\#\{x\in P_\ell:\ t\le x<t+qh,\ x\equiv t\ (q),\ x\theta-\alpha\in[0,w)^r\bmod1\}$.
+(1) $\sum_t\int G_\ell\,d\alpha=|P_\ell|hw^r$.
+(2) $\sum_t\int G_\ell^2\,d\alpha=\sum_{x,x'\in P_\ell,\ x\equiv x'(q)}(h-|x-x'|/q)_+\Lambda_w((x-x')\theta)$. The diagonal gives $|P_\ell|hw^r$. Off the diagonal $x-x'=qe$ with $0<|e|<h$, and each nonzero $qe$ occurs for at most one ordered pair in all pieces together, so the off-diagonal parts sum over $\ell$ to at most $\sum_{0<|e|<h}(h-|e|)\Lambda_w(eq\theta)=h^2w^{2r}(1+E)-hw^r$.
+(3) If $G_\ell(t,\alpha)\ne0$, then $(t\bmod q,\alpha)\in R^{(\ell)}_w$, and $t$ ranges over at most $N_\ell+qh-1$ consecutive integers, at most $(N_\ell+qh)/q+1$ in each residue class; so the support of $G_\ell$ has measure at most $(N_\ell+qh+q)\sigma_w^{(\ell)}$ in counting measure in $t$ times Lebesgue measure in $\alpha$ (each residue class $\varrho$ contributes at most $(N_\ell+qh)/q+1$ values of $t$ times the Lebesgue measure of the fibre of $R^{(\ell)}_w$ over $\varrho$, and these fibre measures sum to $q\sigma_w^{(\ell)}$).
+(4) By Cauchy--Schwarz, $(|P_\ell|hw^r)^2\le(N_\ell+qh+q)\sigma_w^{(\ell)}\sum_t\int G_\ell^2$. Divide by $h^2w^{2r}$, sum over $\ell$ and insert (2).
+\end{proof}
+
+\begin{corollary}[admissible phases]\label{cor:admissible}
+Fix $\eps\in(0,1/2]$, $\eta>0$, $r\ge0$, $q_0,\Gamma\ge1$ and $K',K\ge1$; put $w:=\eps/(r\Gamma)$ with $M_0$, $\Delta$ as in Lemma~\ref{lem:fejer}(b) if $r\ge1$ (for $r=0$ there is no phase, $E=0$, and admissibility is vacuous). Call $(q,\theta)$ \emph{admissible at level $h$} if $q\le q_0$ and $\norm{m\cdot q\theta}\ge\Delta/h$ for all $0<|m|_\infty\le M_0$. Let $R,A\subset(0,1]\times G$ be unions of cells $J\times\{\varrho\}\times\prod_i[j_i/\Gamma,(j_i+1)/\Gamma)$, where $J$ is one of $K'$ (for $R$) or $K$ (for $A$) equal blocks of $(0,1]$, and let $\sigma,\tau$ be their measures (Lebesgue $\times\nu$). Let $X<Y$, $S_1\subset[1,X]$ and $T\subset(X,Y]$ with $S_1\cup T$ Sidon, and suppose that all but $\eps|S_1|$ elements $s\in S_1$ satisfy $(s/X,\varphi(s))\in R$ and all but $\eps|T|$ elements $t\in T$ satisfy $((t-X)/(Y-X),\varphi(t))\in A$. Then, with $c_\eps:=(1+2\eps)(1+\eps)(1-\eps)^{-2}$ and with terms $o(1)$ that are bounded by explicit functions of $X$ tending to $0$, depending only on $(\eps,r,q_0,\Gamma,K',K,\eta)$ and \emph{uniform} in $\theta$, in $q\le q_0$, in $S_1,T$ and in $Y\ge X^{1+\eta}$:
+\begin{enumerate}
+\item[(a)] if $(q,\theta)$ is admissible at level $h_1:=\lfloor X^{3/4}/q\rfloor$, then $d_1^2\le c_\eps\,\sigma+o(1)$;
+\item[(b)] if it is admissible at level $h_2:=\lfloor(Y-X)^{3/4}/q\rfloor$ and $Y\ge X^{1+\eta}$, then $|T|^2/Y\le c_\eps\,\tau+o(1)$;
+\item[(c)] if $1+\eta\le\beta\le2-\eta$ and it is admissible at level $h_3:=\lfloor X^{(2+\beta)/4}/q\rfloor$, then $d_1^2/\sigma+(|T|^2/Y)/\tau\le c_\eps+o(1)$ (with $0/0:=0$).
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+A cell of side $1/\Gamma$ thickened by $w$ in each of $r$ coordinates grows by at most $(1+\eps/r)^r\le e^\eps\le1+2\eps$, so $\sigma_w\le(1+2\eps)\sigma$ cell by cell, and likewise for $A$. Apply Theorem~\ref{thm:2d} to the conforming elements, split into position blocks; all pieces are pieces of the Sidon set $S_1\cup T$, and $E\le\eps$ by Lemma~\ref{lem:fejer}(b) (admissibility at a level $h'\le h$ implies it at $h$). Pieces of $S_1$ have $N_\ell\le X/K'+1$, pieces of $T$ have $N_\ell\le(Y-X)/K+1$. Cauchy--Schwarz over the blocks, $(\sum_\ell a_\ell)^2\le(\sum_\ell b_\ell)(\sum_\ell a_\ell^2/b_\ell)$ with $b_\ell:=(N_\ell+qh+q)\sigma_w^{(\ell)}$, gives $|S_1'|^2\le(X+K'(qh+q+1))(1+2\eps)\sigma(1+\eps+|S_1|/(hw^r))$ for the conforming part $S_1'$, and the analogue for $T$. With $h=h_1$, both $K'qh_1/X\le K'X^{-1/4}$ and $|S_1|/(h_1w^r)\le2q_0X^{-1/4}(1+o(1))/w^r$ are $o(1)$, and $|S_1'|\ge(1-\eps)|S_1|$. Parts (b) and (c) are the same; in (b) every error term is a function of $Y-X\ge X^{1+\eta}-X$, hence of $X$ alone, and $|T'|^2/Y\le|T'|^2/(Y-X)$; in (c) one application of Theorem~\ref{thm:2d} to all pieces shares the term $1+E$, the single window $h_3$ satisfies $\sqrt Y\ll qh_3\ll X$, and Cauchy--Schwarz is applied separately over the blocks of $S_1$ and of $T$.
+\end{proof}
+Admissibility covers residues modulo a bounded $q$ ($r=0$, no condition), generic Bohr phases of bounded rank, and periodic placement with any period $M_0<q^*\le h/\Delta$ (take $\theta=1/q^*$, $q=1$, $r=1$: then $\norm{m/q^*}\ge1/q^*$ for $0<m\le M_0<q^*$); in particular all $q^*$ with $M_0<q^*\le\sqrt X$ at the levels used here.
+
+\begin{example}[containment does not imply the pair bound for non-admissible phases]\label{ex:nonadm}
+(1) $\theta=1/3$, $q=1$, $r=1$, $3\mid\Gamma$, $R=\bigcup_{j=0}^2[j/3,j/3+1/\Gamma)$: every integer has $\varphi(n)\in R$ and $\nu(R)=3/\Gamma$, yet $S_1$ may be a Singer set with $d_1\to1$. (2) $\theta=X^{-3/2}$: $n\theta\in[0,X^{-1/2}]$ for $n\le X$; with $R=[0,1/\Gamma)$, $\nu(R)=1/\Gamma$ while $S_1$ is dense. In both cases the Haar measure of $R$ is not the share of $[1,X]$ that $\varphi$ maps into $R$; these are the two kinds of phase that admissibility excludes.
+\end{example}
+
+\subsection{Schur weights}
+Use the position $u:=(t-X)/(Y-X)\in(0,1]$ for $t\in(X,Y]$ and $J_k:=((k-1)/K,k/K]$. The cross-sum relation $t_1+t_2-t_3=v\in[1,X]$ reads $u_3=u_1+u_2+(X-v)/(Y-X)$, i.e.\ in the limit the Schur relation $u_1+u_2=u_3$.
+
+\begin{definition}[Schur weights]\label{def:schur}
+$\Adm_K:=\{(i,j,k)\in[K]^3:k\in\{i+j-1,i+j\}\}$. For a probability vector $p$ on $[K]$ let $W_K(p):=\sum_{(i,j,k)\in\Adm_K}p_ip_jp_k$ and $\Wh_K(p):=\tfrac K2W_K(p)$. For a density $f$ on $(0,1]$ let $\mathcal S(f):=\iint_{x,y>0,\,x+y\le1}f(x)f(y)f(x+y)\,dx\,dy$. For residues, with profiles $p(k,r)$ on $[K]\times\Z_q$ and $s(r)$ on $\Z_q$,
+\[
+\Wh_{K,q}(p;s):=\frac K2\,q\sum_{(i,j,k)\in\Adm_K}\ \sum_{r_1,r_2,r_3\in\Z_q}p(i,r_1)p(j,r_2)p(k,r_3)\,s(r_1+r_2-r_3).
+\]
+\end{definition}
+For the step density $f_p:=Kp_k$ on $J_k$ one has $\mathcal S(f_p)=\Wh_K(p)$ and $\int f_p^2=\Pi$: the square $J_i\times J_j$ meets $\{x+y\in J_k\}$ in a set of positive area exactly when $k\in\{i+j-1,i+j\}$, and that area is $1/(2K^2)$ (for $i+j-1=K$ the upper triangle leaves $(0,1]$ and is not counted). Uniform $p$ gives $\Wh_{K,q}(p;s)=1/2=\mathcal S(1)$ exactly, for every $K$, $q$ and $s$, since $|\Adm_K|=K^2$ (Lemma~\ref{lem:pos}); the unnormalized $W_K$ tends to $0$ like $1/K$ for bounded densities, so $\Wh$ is the right quantity.
+
+\begin{theorem}[Huczynska~{\cite[Theorems~3.3 and~3.4]{Huc14}}]\label{thm:huc}
+For $S\subset[1,N]$ let $r(S):=\#\{(x,y)\in S^2:x+y\in S\}$ (ordered pairs, $x=y$ allowed). If $|S|=s>(N+1)/2$, then $r(S)\ge(2s-N)(2s-N-1)/2$, with equality only for $S=[N-s+1,N]$.
+\end{theorem}
+
+
+\begin{lemma}[continuous Schur triples]\label{lem:schur}
+Let $A\subset(0,1]$ be measurable with $|A|=\tfrac12+\eps$, $\eps\ge0$. Then $|\{(x,y):x,y,x+y\in A\}|\ge2\eps^2$, with equality for $A=(\tfrac12-\eps,1]$.
+\end{lemma}
+\begin{proof}
+The measure equals $\int_A\psi(z)\,dz$ with $\psi(z):=|\{x\in(0,z):x\in A,\ z-x\in A\}|$. With $\ell(z):=|A\cap(0,z)|$, the sets $A\cap(0,z)$ and $z-(A\cap(0,z))$ lie in $(0,z)$ and have measure $\ell(z)$, so $\psi(z)\ge2\ell(z)-z$. The function $g(z):=\ell(z)-z/2$ is Lipschitz with $g(0)=0$ and $g(1)=\eps$. For $0\le u<\eps$ let $z_u:=\max\{z:g(z)\le u\}<1$. Then $g>u$ on $(z_u,1]$, and $\eps-u\le g(1)-g(z_u)=|A\cap(z_u,1]|-(1-z_u)/2\le|A\cap(z_u,1]|/2$. So $|\{z\in A:g(z)>u\}|\ge2(\eps-u)$, and $\int_A\psi\ge\int_A2g_+=2\int_0^\infty|\{z\in A:g(z)>u\}|\,du\ge2\int_0^\eps2(\eps-u)\,du=2\eps^2$. For $A=(\tfrac12-\eps,1]$ the set is the triangle $\{x,y>\tfrac12-\eps,\ x+y\le1\}$ of area $(2\eps)^2/2$.
+\end{proof}
+\begin{proof}[Second proof, from Theorem~\ref{thm:huc}]
+Assume $\eps>0$. Fix $\kappa\in(0,1/6)$ and $n\ge2$; put $I_i:=((i-1)/n,i/n]$ and $f_n:=\sum_in|A\cap I_i|\mathbf 1_{I_i}$. Then $\norm{f_n-\mathbf 1_A}_1\to0$ (true for continuous functions, the averaging operator is an $L^1$ contraction, and continuous functions are dense). Let $A_n:=\{i:|A\cap I_i|\ge(1-\kappa)/n\}$; on $A\cap\{f_n<1-\kappa\}$ we have $|f_n-\mathbf 1_A|>\kappa$, so $|A_n|/n\ge|A|-\omega_n$ with $\omega_n:=\norm{f_n-\mathbf 1_A}_1/\kappa\to0$. The line $x+y=(i+j-1)/n$ splits $I_i\times I_j$ into a lower triangle ($x+y\in I_{i+j-1}$) and an upper triangle ($x+y\in I_{i+j}$), each of area $1/(2n^2)$. An upper triangle with $i,j,i+j\in A_n$ contributes at least $(\tfrac12-3\kappa)/n^2$ to the measure (the points with $x\notin A$, with $y\notin A$, or with $x+y\notin A$ have measure at most $\kappa/n^2$ each); the same holds for a lower triangle with $i,j,i+j-1\in A_n$; distinct triangles are disjoint. Upper triangles: their number is $r(A_n)\ge(2|A_n|-n)(2|A_n|-n-1)/2$ by Theorem~\ref{thm:huc}. Lower triangles with $i,j\ge2$: $(i,j,i+j-1)\in A_n^3$ if and only if $(i-1)+(j-1)=(i+j-1)-1$ with all three in $A':=(A_n-1)\cap[1,n-1]$, $|A'|\ge|A_n|-1$, so their number is at least $(2|A'|-(n-1))(2|A'|-n)/2$. With $2|A_n|-n\ge2n(\eps-\omega_n)$ the total is $\ge(\tfrac12-3\kappa)\cdot4\eps^2-o(1)$ as $n\to\infty$. Let $\kappa\to0$. (Upper triangles alone give only $\eps^2$.)
+\end{proof}
+
+\begin{proposition}[Schur weights and $L^2$ norm]\label{prop:schurstab}
+(a) If $\Wh_K(p)=0$, then $\Pi=K\sum_kp_k^2\ge2$, for every $K$.
+(b) If $f$ is a probability density on $(0,1]$ with $\int f^2\le2-\zeta$, $0<\zeta\le1$, then $\mathcal S(f)\ge2(\zeta/8)^5$; in particular $\Pi\le2-\zeta$ implies $\Wh_K(p)\ge2(\zeta/8)^5$, uniformly in $K$.
+\end{proposition}
+\begin{proof}
+(b) Let $\lambda:=1-\sqrt{1-\zeta/4}\in[\zeta/8,1)$ and $A:=\{f\ge\lambda\}$. The mass of $f$ off $A$ is at most $\lambda$, so $(1-\lambda)^2\le(\int_Af)^2\le|A|\int f^2\le|A|(2-\zeta)$, i.e.\ $|A|\ge(1-\zeta/4)/(2-\zeta)\ge\tfrac12+\zeta/8$. By Lemma~\ref{lem:schur} with $\eps\ge\zeta/8$, $\mathcal S(f)\ge\lambda^3\cdot2(\zeta/8)^2\ge2(\zeta/8)^5$. (a) follows from (b) applied to $f_p$.
+\end{proof}
+
+\subsection{The variational problem}
+Let $G$ be a finite abelian group. A \emph{$T$-profile} is a measurable $f\ge0$ on $(0,1]\times G$ with $\sum_g\int_0^1f(x,g)\,dx=1$, and $\norm f^2:=|G|\sum_g\int f^2$. An \emph{$S_1$-profile} is a probability $s$ on $G$, $\norm s^2:=|G|\sum_gs(g)^2$. Put
+\[
+\Wh(f;s):=|G|\sum_{g_1,g_2,g_3}s(g_1+g_2-g_3)\iint_{x+y\le1}f(x,g_1)f(y,g_2)f(x+y,g_3)\,dx\,dy
+\]
+(for step functions on $[K]\times\Z_q$ this is $\Wh_{K,q}$), and
+\[
+V_<(c):=\sup\{\min(d_1,d_2):\ \Wh(f;s)\le c,\ d_1^2\norm s^2+d_2^2\norm f^2\le1\},
+\]
+\[
+V_>(c):=\sup\{\min(d_1,d_2):\ \Wh(f;s)\le c,\ d_1^2\norm s^2\le1,\ d_2^2\norm f^2\le1\},
+\]
+the suprema over $G$, $f$, $s$ and $d_1,d_2\ge0$. $V_<$ models the two-piece bound (Lemma~\ref{lem:residue}, $1<\beta<2$); $V_>$ models the one-piece bounds only.
+
+\begin{lemma}[support region]\label{lem:support}
+Let $0<\lambda\le1/2$, $R:=\{g:s(g)\ge\lambda/|G|\}$, $A:=\{(x,g):f(x,g)\ge\lambda/|G|\}$, $\sigma:=|R|/|G|$, $\alpha(x):=|A_x|/|G|$ and $\tau:=\int_0^1\alpha$. Then
+(i) $\sigma\ge(1-\lambda)^2/\norm s^2$ and $\tau\ge(1-\lambda)^2/\norm f^2$;
+(ii) $\tau\le\Phi(\sigma)+2.5\lambda+\Wh(f;s)/\lambda^8$, where $\Phi(\sigma):=\max(1-\sigma,1/2)$.
+In particular, if sets $R\subset G$ and $A\subset(0,1]\times G$ satisfy $(A_x+A_y-A_{x+y})\cap R=\emptyset$ for almost every $(x,y)$ with $x+y\le1$, then $\tau\le\max(1-\sigma,1/2)$ for $\sigma:=|R|/|G|$, $\tau:=|A|/|G|$.
+\end{lemma}
+\begin{proof}
+(i) $s$ has mass $\ge1-\lambda$ on $R$, and $(\sum_Rs)^2\le|R|\sum s^2=\sigma\norm s^2$; likewise for $f$ on $A$.
+(ii) Let $\mathcal B:=\{(x,y,g_1,g_2,g_3):x+y\le1,\ (x,g_1),(y,g_2),(x+y,g_3)\in A,\ g_1+g_2-g_3\in R\}$. On $\mathcal B$ all four factors of $\Wh$ are $\ge\lambda/|G|$, so $\Wh\ge\lambda^4|\mathcal B|/|G|^3$. For fixed $g_1\in A_x$, $g_2\in A_y$ and $z=x+y$, $\#\{g_3\in A_z:g_3\in g_1+g_2-R\}\ge|A_z|+|R|-|G|$. Let $\mathcal E:=\{x:\alpha(x)\ge\lambda\}$ and $H:=\{z:\alpha(z)\ge1-\sigma+\lambda\}\subset \mathcal E$. For $x,y\in \mathcal E$ with $x+y\in H$ the fibre of $\mathcal B$ has at least $|G|^3\lambda^3$ elements, so $|\mathcal B|/|G|^3\ge\lambda^3\int_H\psi$ with $\psi(z):=|\{x\in(0,z):x,z-x\in \mathcal E\}|\ge2\ell(z)-z$, $\ell(z):=|\mathcal E\cap(0,z)|$. With $H_\lambda:=\{z\in H:2\ell(z)-z\ge\lambda\}$ we get $|H_\lambda|\le\Wh/\lambda^8$. Let $z^*:=\operatorname{ess\,sup}(H\setminus H_\lambda)$ ($z^*:=0$ if this set is null). Points $z\in H\setminus H_\lambda$ have $\ell(z)<(z+\lambda)/2$ and accumulate at $z^*$ from below; $\ell$ is continuous, so $\ell(z^*)\le(z^*+\lambda)/2$. Hence $|\mathcal E|\le \ell(z^*)+(1-z^*)\le1-z^*/2+\lambda/2$ and $|H|\le \ell(z^*)+|H_\lambda|\le(z^*+\lambda)/2+|H_\lambda|$. Now $\int\alpha\le\lambda+(1-\sigma+\lambda)|\mathcal E\setminus H|+|H|=\lambda+(1-\sigma+\lambda)|\mathcal E|+(\sigma-\lambda)|H|$. If $\sigma\le\lambda$ this is $\le1-\sigma+2\lambda$. Otherwise insert the two bounds: $\tau\le\lambda+(1-\sigma+\lambda)+z^*(\sigma-\lambda-\tfrac12)+\lambda/2+|H_\lambda|$; the middle part is linear in $z^*\in[0,1]$, so $(1-\sigma+\lambda)+z^*(\sigma-\lambda-\frac12)\le\max(1-\sigma+\lambda,\frac12)\le\Phi(\sigma)+\lambda$. For the last statement rerun the proof with the given $R$, $A$ and all three thresholds (in $\mathcal E$, $H$, $H_\lambda$) equal to $\xi>0$: the bad set is null, so $|H_\xi|=0$ and $\tau\le\Phi(\sigma)+2.5\xi$ for every $\xi>0$.
+\end{proof}
+
+\begin{theorem}[variational values]\label{thm:var}
+$V_<(0)=3^{-1/2}$ and $V_>(0)=2^{-1/2}$, both attained. Moreover, uniformly in $G$: for every $\lambda\in(0,1/2]$ and $c\ge0$,
+\[
+V_<(c)^2\le(1-\lambda)^{-2}\bigl(\tfrac13+2.5\lambda+c/\lambda^8\bigr),\qquad V_>(c)^2\le(1-\lambda)^{-2}\bigl(\tfrac12+2.5\lambda+c/\lambda^8\bigr).
+\]
+\end{theorem}
+\begin{proof}
+Take $\lambda,R,A,\sigma,\tau$ as in Lemma~\ref{lem:support}, so $\norm s^2\ge(1-\lambda)^2/\sigma$ and $\norm f^2\ge(1-\lambda)^2/\tau$. ($<$) With $d:=\min(d_1,d_2)$: $d^2(1/\sigma+1/\tau)\le d_1^2/\sigma+d_2^2/\tau\le(1-\lambda)^{-2}$, so $d^2\le(1-\lambda)^{-2}\sigma\tau/(\sigma+\tau)$. The function $\sigma\tau/(\sigma+\tau)$ is increasing in $\tau$ with derivative $\sigma^2/(\sigma+\tau)^2\le1$, so with $\omega:=2.5\lambda+c/\lambda^8$ and Lemma~\ref{lem:support}(ii), $\sigma\tau/(\sigma+\tau)\le\sigma\Phi(\sigma)/(\sigma+\Phi(\sigma))+\omega$. For $\sigma\ge1/2$ this is $\sigma/(2\sigma+1)+\omega\le\frac13+\omega$; for $\sigma\le1/2$ it is $\sigma(1-\sigma)+\omega\le\frac14+\omega$. ($>$) $d^2\le(1-\lambda)^{-2}\min(\sigma,\tau)\le(1-\lambda)^{-2}\min(\sigma,\Phi(\sigma)+\omega)\le(1-\lambda)^{-2}(\frac12+\omega)$. Let $\lambda\to0$ for $c=0$.
+Attainment: $G$ trivial, $s=1$, $f=2\cdot\mathbf 1_{(1/2,1]}$ gives $\Wh=0$ ($x,y>1/2$ forces $x+y>1$), $\norm f^2=2$, $\norm s^2=1$; then $d_1^2+2d_2^2\le1$ allows $d_1=d_2=3^{-1/2}$, and the one-piece bounds allow $d_1=1$, $d_2=2^{-1/2}$ (sum-free placement). Alternatively $G=\Z_2$, $s=\delta_0$, $f=\mathbf 1_{(0,1]\times\{1\}}$ ($1+1-1=1\notin\{0\}$): $\norm s^2=\norm f^2=2$, giving $1/2$ (two-piece) and $2^{-1/2}$ (one-piece) (parity).
+\end{proof}
+So the values are attained by sum-free placement (the large piece in the top half of its range) for $1<\beta<2$, and by placement or parity for $\beta>2$; no profile with a finite group does better. Residue structure alone (constant fibres $A_x=C$) gives only $\sigma+\tau\le1$, since $C\subset C+C-C$ forces $C\cap R=\emptyset$; hence only $1/2$ in the two-piece problem. Theorem~\ref{thm:var} is only as strong as the pair bounds that feed it: for large periods ($\beta<2$) the two-piece bound is available for positions but not for phases, and the value of that mixed problem is open.
+
+%======================================================================
+\section{Residue structure is not enough}\label{sec:residue}
+
+Write $p_T(k,r):=|T\cap B_k\cap(r+q\Z)|/|T|$ and $s_{S_1}(r):=|S_1\cap(r+q\Z)|/|S_1|$ for the profiles of the actual sets. For $q=1$ we write $p_T(k)$ for the block profile, so that $\Wh_K(p_T)$ is defined.
+
+\begin{proposition}[a naive form fails]\label{prop:naive}
+(a) If $T\subset(X,Y]$ is a Sidon set of odd numbers, then $\mu_T(v)=0$ for every even $v$, so $|G(T)|\ge\lfloor X/2\rfloor$, whatever the block profile of $T$.
+(b) Let $\beta>2$. There are $X\to\infty$, $Y=X^{\beta+o(1)}$ and pairs $(S_1,T)$, $S_1\subset[1,X]$, $T\subset(X,Y]$, with $S_1\cup T$ Sidon, $\max S_1<\min T$, $|S_1|^2/X\to1/2$, $|T|^2/Y\to1/4$ and $\Wh_K(p_T)\to1/2$ for every fixed $K$.
+\end{proposition}
+\begin{proof}
+(a) $t_1+t_2-t_3$ is odd. (b) Let $\eps\to0$ slowly; the primes below exist for large $X$ by the prime number theorem~\cite{Dav}. Take a prime $q_1$ with $q_1^2+q_1+1\le X/2$ and $q_1\ge(1-\eps)\sqrt{X/2}$, and $S_1:=2(D_{q_1}+1)\subset[2,X]$: Sidon, even, $|S_1|=q_1+1$. Take a prime $p\ge(1-\eps)X^{\beta/2}/2$ with $4p^2+2X+1\le X^\beta$, let $T_0(p):=\{2pa+(a^2\bmod p):0\le a<p\}$, which is Sidon (Erd\H{o}s--Tur\'an~\cite{ET41}), and $T:=2(T_0(p)+\lceil X\rceil)+1$; put $Y:=\max T$. Then $T$ is odd and Sidon, $T\subset(2X,Y]$, $|T|=p$, and $T_0(p)$ has exactly one element in each $[2pa,2p(a+1))$, so $T$ is spread evenly over its range and $\Wh_K(p_T)\to\Wh_K(\text{uniform})=1/2$ (for fixed $K$, as $X\to\infty$, since $Y-X\sim Y$). Consecutive elements of $T$ differ by at least $2(p+1)>X$ because $\beta>2$, so $\D(T)\cap\D(S_1)=\emptyset$; $S_1\cap(T+T-T)=\emptyset$ and $T\cap(S_1+S_1-S_1)=\emptyset$ by parity. Lemma~\ref{lem:char} gives that $S_1\cup T$ is Sidon. Finally $|S_1|^2/X\to1/2$ and $|T|^2/Y=p^2/(4p^2+O(p+X))\to1/4$ as $\eps\to0$.
+\end{proof}
+
+So a hypothesis that infers sparseness of $S_1$ from the block profile of $T$ alone is false; one must at least allow residue (parity) structure. The natural next form allows residues modulo a bounded $q$.
+
+\begin{question}[residue form $\CSres$]\label{q:csres}
+Let $I\subset(1,\infty)$. Is it true that for every $\eta>0$, $\delta\in(0,1]$ and $c>0$ there exist integers $K,Q$ and a real $X_0$ (depending only on $\eta,\delta,c$ and $I$) such that for all real $X\ge X_0$, all real $Y$ with $\log Y/\log X\in I$ and $Y\ge X^{1+\eta}$, and all $S_1\subset[1,X]$, $T\subset(X,Y]$ with $S_1\cup T$ Sidon, $|S_1|\ge\delta\sqrt X$ and $|T|\ge\delta\sqrt Y$, there is a modulus $q\le Q$ with $\Wh_{K,q}(p_T;s_{S_1})<c$?
+We write $\CSres[I]$ for an affirmative answer and, for $0<\eta_0<1/2$, $\CSL[\eta_0]:=\CSres[[1+\eta_0,2-\eta_0]]$.
+\end{question}
+($K$ is existential: with $K=Q=1$, $\Wh_{1,1}=1/2$ for every $T$, and Theorem~\ref{thm:beta2} would contradict the statement for $\beta>2$.) For $\beta>2$ the answer is negative (Corollary~\ref{cor:csres}); for $1<\beta<2$ it is open.
+
+\begin{lemma}[CRT lift]\label{lem:crt}
+Let $N=Mk$ with $\gcd(M,k)=1$, let $E\subset\Z_N$ be Sidon modulo $N$ ($r_1+r_2\equiv r_3+r_4$ implies $\{r_1,r_2\}=\{r_3,r_4\}$), $q^*\ge2k-1$ and $c\in\Z$. Then
+\[
+\Lambda_c(E):=\{q^*\cdot(r\bmod M)+c+(r\bmod k):r\in E\}
+\]
+(residues read in $[0,M)$ and $[0,k)$) is a Sidon set of $|E|$ integers in $[c,q^*(M-1)+c+k-1]$, and every element is $\equiv c+i\pmod{q^*}$ with $i\in[0,k-1]$.
+\end{lemma}
+\begin{proof}
+Let $\lambda_1+\lambda_2=\lambda_3+\lambda_4$ with $\lambda_\nu=q^*j_\nu+c+i_\nu$. Then $q^*(j_1+j_2)+(i_1+i_2)=q^*(j_3+j_4)+(i_3+i_4)$ with $i_1+i_2,\ i_3+i_4\in[0,2k-2]\subset[0,q^*-1]$, so $i_1+i_2=i_3+i_4$ and $j_1+j_2=j_3+j_4$. Hence $(j_1,i_1)+(j_2,i_2)=(j_3,i_3)+(j_4,i_4)$ in $\Z_M\times\Z_k$, i.e.\ $r_1+r_2\equiv r_3+r_4\pmod N$ by the Chinese remainder isomorphism $r\mapsto(r\bmod M,r\bmod k)$. So $\{r_1,r_2\}=\{r_3,r_4\}$ and $\{\lambda_1,\lambda_2\}=\{\lambda_3,\lambda_4\}$. Distinct $r$ give distinct $(j,i)$, hence distinct $\lambda$ (as $i<q^*$).
+\end{proof}
+A perfect difference set $E$ modulo $N$ is Sidon modulo $N$: if $r_1+r_2\equiv r_3+r_4$ and $r_1\ne r_3$, then $r_1-r_3\equiv r_4-r_2$ is a nonzero difference, which has only one representation, so $(r_1,r_3)=(r_4,r_2)$; if $r_1=r_3$, then $r_2=r_4$.
+The Sidon property and the cardinality in Lemma~\ref{lem:crt} are proved in Lean (\texttt{crt\_lift\_sidon}, \texttt{crt\_lift\_card}; Section~\ref{sec:lean}).
+
+\begin{lemma}[box counts for Fourier-uniform sets]\label{lem:box}
+Let $N=Mk$, $\gcd(M,k)=1$, $M\ge2$, and let $E\subset\Z_N$ satisfy $|\widehat E(\xi)|\le\Phi$ for all $\xi\not\equiv0$, where $\widehat E(\xi)=\sum_{r\in E}e(-\xi r/N)$. Let $P=\{x_0+jd:0\le j<n\}\subset[0,M)$ be an arithmetic progression of integers ($d\ge1$), and $I=\{i_0\}$ or $I=\Z_k$. Then
+\[
+\Bigl|\#\{r\in E:(r\bmod M)\in P,\ (r\bmod k)\in I\}-|E|\,n\,|I|/N\Bigr|\le\Phi\,(3+\log M).
+\]
+\end{lemma}
+\begin{proof}
+Let $\psi:\Z_N\to\Z_M\times\Z_k$ be the CRT isomorphism and $f:=\mathbf 1_{\psi^{-1}(P\times I)}$. The characters of $\Z_N$ correspond bijectively, via $\psi$, to the characters $(j,i)\mapsto e(\xi_1j/M+\xi_2i/k)$ of $\Z_M\times\Z_k$ (with $0\leftrightarrow(0,0)$), and $\widehat f(\xi)=\widehat{\mathbf 1}_P(\xi_1)\widehat{\mathbf 1}_I(\xi_2)$. By Parseval, $\#(E\cap\operatorname{supp}f)=N^{-1}\sum_\xi\widehat E(\xi)\overline{\widehat f(\xi)}$; the term $\xi=0$ is $|E|n|I|/N$, and the rest is at most $(\Phi/N)\bigl(\sum_{\xi_1}|\widehat{\mathbf 1}_P(\xi_1)|\bigr)\bigl(\sum_{\xi_2}|\widehat{\mathbf 1}_I(\xi_2)|\bigr)$. The second sum is $k$ in both cases. For the first, let $g:=\gcd(d,M)$, $M':=M/g$. Then $|\widehat{\mathbf 1}_P(\xi_1)|=n$ when $M'\mid\xi_1$ ($g$ values) and $\le1/|\sin(\pi\xi_1d/M)|$ otherwise. The $g$ exceptional values contribute $gn\le2M$ (if $n\ge2$ then $g\le d$ and $n\le(M-1)/d+1$; if $n=1$ then $gn\le M$). For the others, $\xi_1d/M\equiv\xi_1(d/g)/M'\pmod1$ and $\xi_1\mapsto\xi_1(d/g)\bmod M'$ maps $\Z_M$ onto $\Z_{M'}$ $g$-to-$1$, so they contribute $g\sum_{x=1}^{M'-1}1/\sin(\pi x/M')\le gM'(1+\log M')\le M(1+\log M)$, using $\sum_{x=1}^{n-1}1/\sin(\pi x/n)\le n(1+\log n)$ for $n\ge2$ (from $\sin(\pi y)\ge2y$ on $[0,1/2]$; for even $n$ the middle term is $1$ and $n\log2\ge1$).
+\end{proof}
+
+\begin{lemma}[positivity]\label{lem:pos}
+Let $p$ be a probability on $[K]\times\Z_q$ and $s$ a probability on $\Z_q$, and $P_l:=\sum_ap(l,a)$. Then $|\Adm_K|=K^2$, and for $\kappa\in[0,1]$:
+(a) if $s(a)\ge(1-\kappa)/q$ for all $a$, then $\Wh_{K,q}(p;s)\ge(1-\kappa)\Wh_K(P)$;
+(b) if $p(l,a)\ge(1-\kappa)/(Kq)$ for all $(l,a)$, then $\Wh_{K,q}(p;s)\ge(1-\kappa)^3/2$ for every $s$;
+(c) if $P_l\ge(1-\kappa)/K$ for all $l$, then $\Wh_K(P)\ge(1-\kappa)^3/2$.
+\end{lemma}
+\begin{proof}
+$|\Adm_K|=\#\{i+j\le K+1\}+\#\{i+j\le K\}=K(K+1)/2+K(K-1)/2=K^2$. All terms of $\Wh_{K,q}$ are $\ge0$. (a) Replace $s$ by its lower bound and sum over $r_1,r_2,r_3$. (b) Replace each $p$ by $(1-\kappa)/(Kq)$ and use $\sum_{r_1,r_2,r_3}s(r_1+r_2-r_3)=q^2$: $\Wh\ge\frac K2qK^2(1-\kappa)^3(Kq)^{-3}q^2=(1-\kappa)^3/2$. (c) The case $q=1$.
+\end{proof}
+
+\begin{theorem}[periodic placement]\label{thm:periodic}
+Let $\beta_0>2$, $Q\ge1$, $K\ge1$. Let $k$ be a prime with $k\equiv1\pmod3$ and $k>\max(Q,40)$, and $q^*:=4k$. There are pairs $(S_1,T)$ with $X\to\infty$ such that $S_1\subset[1,X]$, $T\subset(X,Y]$, and
+\begin{enumerate}
+\item[(a)] $S_1\cup T$ is Sidon and $\max S_1<\min T$;
+\item[(b)] $|S_1|^2/X\to1/4$, $|T|^2/Y\to1/4$, $(|S_1|+|T|)^2/Y\to1/4$ and $\log Y/\log X\to\beta_0$;
+\item[(c)] $S_1\subset\{2k-1,\dots,3k-2\}+q^*\Z$ and $T\subset\{0,\dots,k-1\}+q^*\Z$; so $(T+T-T)\cap S_1=\emptyset$ already modulo $q^*$, and $\Wh_{K',q^*}(p_T;s_{S_1})=0$ for every $K'$;
+\item[(d)] $\Wh_{K,q}(p_T;s_{S_1})\ge(1-4/k)^3/2-o(1)\ge1/3$ for every $q\le Q$ (blocks $B_l=(X+(l-1)L,X+lL]$, $L=(Y-X)/K$).
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+\emph{Ingredients.} Singer~\cite{Si38}: for a prime $q$ there is a perfect difference set $D_q\subset\Z_m$, $m=q^2+q+1$, $|D_q|=q+1$; by Theorem~\ref{thm:singer}(a), $|\widehat D_q(\xi)|^2=q$ for $\xi\not\equiv0$, so $\Phi=\sqrt q$ in Lemma~\ref{lem:box}. The prime number theorem for arithmetic progressions with a fixed modulus~\cite[Ch.~20]{Dav}: for fixed $\Lambda$, $a$ with $\gcd(a,\Lambda)=1$ and $\vartheta\in(0,1)$, the interval $(\vartheta y,y]$ contains a prime $\equiv a\pmod\Lambda$ for $y\ge y_0(\Lambda,a,\vartheta)$. There are infinitely many primes $k\equiv1\pmod3$.
+
+\emph{Step 0 (moduli).} As $k\equiv1\pmod3$ and $k\ne3$, $x^2+x+1$ has a root $\omega$ modulo $k$, which lifts uniquely to a root $\hat\omega$ modulo $k^2$ (Hensel: $(2\omega+1)^2=4(\omega^2+\omega+1)-3\not\equiv0\pmod k$). Fix $a\equiv\omega\pmod k$ with $a\not\equiv\hat\omega\pmod{k^2}$; then $\gcd(a,k)=1$, and every prime $q\equiv a\pmod{k^2}$ satisfies $k\mid q^2+q+1$ and $k^2\nmid q^2+q+1$. So $m=q^2+q+1=Mk$ with $\gcd(M,k)=1$. Fix $\eps\in(0,1/2)$ and take such primes $q_1\in((1-\eps)y,y]$ and $q_2\in((1-\eps)y^{\beta_0},y^{\beta_0}]$, with $y\to\infty$; $m_\nu=M_\nu k$.
+
+\emph{Step 1 (the sets).} $S_1:=\Lambda_{2k-1}(D_{q_1})+q^*\subset[q^*+2k-1,q^*M_1+3k-2]$ and $X:=q^*(M_1+1)$, so $S_1\subset[1,X]$. Put $N_0:=2M_1+3$; then $q^*N_0=2X+q^*>2X$. Let $T_0:=\Lambda_0(D_{q_2})+q^*N_0$; its elements are $t=q^*(N_0+j)+i$ with $(j,i)=(r\bmod M_2,r\bmod k)$, and $Y:=q^*(N_0+M_2)>\max T_0$. Let $T$ be $T_0$ minus, for each $d\in\D(S_1)$, the larger element of the pair of $T_0$ with difference $d$ (at most one pair, as $T_0$ is Sidon). All these sets are Sidon by Lemma~\ref{lem:crt}, and there are at most $\binom{q_1+1}2$ deletions.
+
+\emph{Step 2 (Sidon).} We check Lemma~\ref{lem:char}: $S_1$ and $T$ are Sidon; $\D(S_1)\cap\D(T)=\emptyset$ by the deletions; $T\cap(S_1+S_1-S_1)=\emptyset$ since $S_1+S_1-S_1\subset(-X,2X)$ and $\min T>2X$; and $S_1\cap(T+T-T)=\emptyset$ because the residues of $T+T-T$ modulo $q^*=4k$ lie in $[-(k-1),2k-2]$, i.e.\ in $[0,2k-2]\cup[3k+1,4k-1]$, which misses $\{2k-1,\dots,3k-2\}$. This proves (a) and (c); for (c), $r_1+r_2-r_3$ for $T$-residues never lies in the support of $s_{S_1}$ modulo $q^*$, so every term of $\Wh_{K',q^*}$ vanishes.
+
+\emph{Step 3 (sizes).} $|S_1|=q_1+1$ and $X=4(m_1+k)$, so $|S_1|^2/X=(q_1+1)^2/X=(m_1+q_1)/(4(m_1+k))\to1/4$. Next $|T|\ge q_2+1-q_1(q_1+1)/2$ and $Y=4k(N_0+M_2)=4m_2+2X+4k$. Since $\beta_0>2$, $q_1^2=o(q_2)$; so $|T|^2/Y\to1/4$, $(|S_1|+|T|)^2/Y\to1/4$ and $\log Y/\log X\to\beta_0$.
+
+\emph{Step 4 (equidistribution in every block $\times$ residue cell).} Fix $q\le Q$, $l\in[K]$ and $a\in\Z_q$, and let $g:=\gcd(q^*,q)=\gcd(4,q)\le4$ (as $k>Q$ is prime). Since $Y-X=q^*M_2+X+q^*$, we have $L/q^*\ge M_2/K$. Let $J_l:=\{j\in[0,M_2):q^*(N_0+j)>X+(l-1)L,\ q^*(N_0+j)+k-1\le X+lL\}$, an integer interval; every $t=q^*(N_0+j)+i$ with $j\in J_l$ lies in $B_l$.
+With $\alpha:=L/q^*=(M_2+M_1+2)/K$ and $q^*N_0=2X+q^*$, $X=q^*(M_1+1)$, the condition $j\in J_l$ reads $(l-1)\alpha-M_1-2<j\le l\alpha-M_1-2-(k-1)/q^*$, intersected with $[0,M_2)$. The upper cut never binds, since $\lfloor K\alpha-M_1-2-(k-1)/q^*\rfloor=M_2-1$. Hence $|J_1|\ge\alpha-M_1-2-(k-1)/q^*>\alpha-M_1-3$, and $|J_l|\ge\alpha-1-(k-1)/q^*>\alpha-2$ for $l\ge2$ (for $l=1$ the intersection with $[0,M_2)$ starts the count at $j=0$, which is the bound just given; for $l\ge2$ the lower end $(l-1)\alpha-M_1-2$ is positive once $\alpha>M_1+2$, so the intersection does not cut it). So the first block loses at most $M_1+3$ indices and the others at most $2$, and $|J_l|\ge L/q^*-M_1-4\ge M_2/K-M_1-4$. For $i\in[0,k)$: if $g\mid(a-q^*N_0-i)$, the $j\in J_l$ with $q^*(N_0+j)+i\equiv a\pmod q$ form an arithmetic progression of difference $q/g$ with at least $|J_l|g/q-1$ terms; otherwise there are none; at least $k/g-1$ values of $i$ qualify. Lemma~\ref{lem:box} with $I=\{i\}$ and $\Phi=\sqrt{q_2}$ gives a lower bound for each such $i$ (possibly negative); since the counts are $\ge0$, summing these bounds over the admissible $i$ gives
+\[
+\begin{aligned}
+\#(T_0\cap B_l\cap(a+q\Z))&\ge\Bigl(\frac kg-1\Bigr)\Bigl(\frac{|J_l|g}q-1\Bigr)\frac{q_2+1}{m_2}-k\sqrt{q_2}(3+\log m_2)\\
+&=\frac{q_2+1}{M_2q}\Bigl(1-\frac gk\Bigr)\Bigl(|J_l|-\frac qg\Bigr)-k\sqrt{q_2}(3+\log m_2).
+\end{aligned}
+\]
+Subtract the at most $q_1(q_1+1)/2$ deletions and divide by $|T|\in[(q_2+1)/2,q_2+1]$:
+\[
+\begin{gathered}
+p_T(l,a)\ge(1-4/k)(1-\omega_1)/(Kq)-\omega_2,\qquad\text{where}\\
+\omega_1:=K(M_1+4+Q)/M_2,\qquad \omega_2:=2\bigl[k\sqrt{q_2}(3+\log m_2)+q_1(q_1+1)/2\bigr]/(q_2+1).
+\end{gathered}
+\]
+For fixed $k,K,Q$ and $\beta_0>2$, $\omega_1,\omega_2\to0$ ($M_1\asymp q_1^2$, $M_2\asymp q_2^2$, $q_1^2=o(q_2)$).
+
+\emph{Step 5.} Lemma~\ref{lem:pos}(b) with $\kappa=4/k+o(1)$ gives $\Wh_{K,q}\ge(1-4/k)^3/2-o(1)\ge0.9^3/2-o(1)>1/3$ for large $y$.
+\end{proof}
+The bound in (d) holds for every $q\le Q$, including the divisors $2$ and $4$ of $q^*$; that is the factor $1-g/k$. (A variant that we do not write out: with a prime period $q^*\ge4k-2$ instead, $g=1$ and the factor disappears, but the densities tend to $k/q^*$ instead of $1/4$.) All thresholds are effective except $y_0$ in the prime number theorem for progressions.
+
+\begin{corollary}\label{cor:csres}
+$\CSres[(2,\infty)]$ is false: Question~\ref{q:csres} has a negative answer for $I=(2,\infty)$.
+\end{corollary}
+\begin{proof}
+Take $\eta=1/2$, $\delta=1/3$, $c=1/3$. For any $K,Q,X_0$, Theorem~\ref{thm:periodic} (with any $\beta_0>2$ and a prime $k>\max(Q,40)$, $k\equiv1\pmod 3$) gives $X\ge X_0$ and $Y\ge X^{3/2}$ with $\log Y/\log X\in(2,\infty)$, $S_1\cup T$ Sidon, $|S_1|\ge\delta\sqrt X$, $|T|\ge\delta\sqrt Y$ and $\Wh_{K,q}\ge1/3=c$ for every $q\le Q$.
+\end{proof}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{lrrrrrrrr}
+$k$, $q^*$, $q_1$, $q_2$ & $X$ & $Y$ & $|S_1|$ & $d_1^2$ & $|T|$ & $|T|^2/Y$ & deletions & $\Wh_{K,q}$, $q\le12$\\\hline
+$7,\ 28,\ 11,\ 401$ & 560 & 645960 & 12 & 0.257 & 356 & 0.196 & 46 & 0.489--0.494\\
+$13,\ 52,\ 29,\ 2707$ & 3536 & 29329352 & 30 & 0.255 & 2445 & 0.204 & 263 & 0.490
+\end{tabular}
+\caption{Two instances of the construction of Theorem~\ref{thm:periodic} [computed; exact integers and fractions; $K=4$ and $8$]. In both, $\Wh_{K,q^*}=0$, and the union was re-verified to be Sidon by two independent checks. The instances use $k=7$ and $k=13$, below the hypothesis $k>40$ of the theorem (for $k=7$ the moduli $q\le12$ include $q=7$, so $g=7$ there); they illustrate the construction, not the bound~(d). In both, $k\,\|\,m_\nu$: $133=7\cdot19$, $161203=7\cdot23029$, $871=13\cdot67$, $7330557=13\cdot563889$.}\label{tab:periodic}
+\end{table}
+
+\begin{remark}\label{rem:periodic}
+The construction gives $(d_1,d_2)\to(1/2,1/2)$, below every value in Theorem~\ref{thm:var}; it is a counterexample to $\CSres$, not a better two-scale construction. It is placement performed at an intermediate period $q^*\ll X$: $T$ sits in the first quarter of every period and $S_1$ in the third. Informally, this suggests that a correct form of the cross-sum hypothesis should allow phases $t/q^*\bmod1$ for periods up to about $\sqrt X$ (the construction allows $k$ up to about $\sqrt X$), and more generally Bohr phases $\theta t\bmod1$; this is the purpose of Section~\ref{sec:profiles}'s position$\times$phase bound. For $1<\beta<2$ we know no way to use periodic placement: $\D(S_1)$ and $\D(T)$ have residues in the same set $(-k,k)$ modulo $q^*$, so the phase does not separate the differences.
+\end{remark}
+
+%======================================================================
+\section{The cross-sum question and its consequences}\label{sec:question}
+
+We use the notation of Corollary~\ref{cor:admissible}: $G=\Z_q\times\T^r$, $\varphi(n)=(n\bmod q,n\theta\bmod1)$, cells of side $1/\Gamma$, $w=\eps/(r\Gamma)$, the levels $h_1,h_2,h_3$, and admissibility. Let $G_\Gamma:=\Z_q\times\Z_\Gamma^r$; for a cell union $R\subset(0,1]\times G$ let $\bar R\subset G_\Gamma$ be the set of its phase cells, and $\bar R^{(+1)}$ its thickening by $\pm1$ in each $\Z_\Gamma$ coordinate. For a cell union $A\subset(0,1]\times G$ let $A_x\subset G_\Gamma$ be its fibre at position $x$.
+
+\begin{question}[$\CSB$]\label{q:csb}
+Is it true that for every $\eta,\delta,\eps>0$ there are $r_0,q_0,\Gamma_0,K_0$ and $X_0$ such that the following holds for all $X\ge X_0$, all $Y\ge X^{1+\eta}$, and all $S_1\subset[1,X]$, $T\subset(X,Y]$ with $S_1\cup T$ Sidon, $|S_1|\ge\delta\sqrt X$ and $|T|\ge\delta\sqrt Y$? There exist $q\le q_0$, $r\le r_0$, $\Gamma\le\Gamma_0$, $\theta\in\R^r$, $K',K\le K_0$ and cell unions $R,A$ as in Corollary~\ref{cor:admissible} such that:
+\begin{enumerate}
+\item[(0)] $(q,\theta)$ is admissible (with $w=\eps/(r\Gamma)$) at the levels $h_1$ and $h_2$, and also at $h_3$ if $Y\le X^{2-\eta}$;
+\item[(C)] (linking clause) all but $\eps|S_1|$ elements $s\in S_1$ satisfy $(s/X,\varphi(s))\in R$, and all but $\eps|T|$ elements $t\in T$ satisfy $((t-X)/(Y-X),\varphi(t))\in A$;
+\item[(ii)] $(A_x+A_y-A_{x+y})\cap\bar R^{(+1)}=\emptyset$ for almost every $(x,y)$ with $x+y\le1$.
+\end{enumerate}
+We call an affirmative answer \emph{Hypothesis $\CSB$}.
+\end{question}
+
+An affirmative answer to Question~\ref{q:csb}, even only for $\eta=2$ (that is, uniformly in $Y\ge X^3$), would make Kr\"uckeberg's $2^{-1/2}$ optimal for Erd\H{o}s Problem \#329 (by Proposition~\ref{prop:logic} and Theorem~\ref{thm:53} below), contrary to the conjecture of Erd\H{o}s and Kr\"uckeberg that $\limsup A(N)/\sqrt N=1$ is possible~\cite[p.~99]{Er80} (as cited on erdosproblems.com/329). We do not know the answer to Question~\ref{q:csb}; we have no evidence either way beyond the restricted computations of Section~\ref{sec:evidence}.
+
+The structures in Question~\ref{q:csb} include residues modulo bounded $q$, placement (position blocks: $A$ in the top half of $(0,1]$), parity, the periodic placement of Theorem~\ref{thm:periodic} ($r=1$, $\theta=1/q^*$, $\sigma=\tau=1/4$), and Bohr phases of bounded rank. The carries are handled by $\bar R^{(+1)}$: for reals, $\lfloor\Gamma a\rfloor+\lfloor\Gamma b\rfloor-\lfloor\Gamma c\rfloor-\lfloor\Gamma(a+b-c)\rfloor\in\{-1,0,1\}$.
+
+\begin{remark}[non-admissible phases; sketch]\label{rem:a25}
+Admissibility is the hypothesis that Corollary~\ref{cor:admissible} needs (Example~\ref{ex:nonadm}). In rank $r=1$ we have a sketch, not checked, that every structure with a non-admissible phase reduces to an admissible one, except that the drift case ($\theta$ very close to $0$ or to a rational with small denominator) needs an unbounded number (about $X^{1/8}$) of position blocks. In rank $r\ge2$ we do not know whether such a reduction exists. So Question~\ref{q:csb} asks for admissible structures from the start.
+\end{remark}
+
+\subsection*{From the question to two inequalities}
+\begin{definition}[Property (P)]\label{def:P}
+For $\eta>0$, \emph{Property (P)$[\eta]$} holds if for every $\delta,\eps>0$ there is $X_0=X_0(\eta,\delta,\eps)$ such that for all $X\ge X_0$, all $Y\ge X^{1+\eta}$, and all $S_1\subset[1,X]$, $T\subset(X,Y]$ with $S_1\cup T$ Sidon, $|S_1|\ge\delta\sqrt X$, $|T|\ge\delta\sqrt Y$, there are $\sigma,\tau\in[0,1]$ with
+\[
+d_1^2\le\sigma+\eps,\qquad d_2'^2\le\tau+\eps,\qquad \tau\le\max(1-\sigma,\tfrac12),
+\]
+and, if $Y\le X^{2-\eta}$, also $d_1^2/\sigma+d_2'^2/\tau\le1+\eps$ (with $0/0:=0$, and $a/0:=\infty$ for $a>0$).
+\end{definition}
+
+\begin{proposition}[Hypothesis $\CSB$ implies Property (P)]\label{prop:logic}
+Let $\eta>0$. If the statement of Question~\ref{q:csb} holds for this $\eta$ and all $\delta,\eps>0$, then Property~(P)$[\eta]$ holds. In particular, Hypothesis~$\CSB$ implies Property~(P)$[\eta]$ for every $\eta>0$.
+\end{proposition}
+\begin{proof}
+Fix $\delta,\eps'>0$. Choose $\eps\in(0,1/2]$ with $c_\eps-1<\eps'/2$ ($c_\eps$ as in Corollary~\ref{cor:admissible}) and take $r_0,q_0,\Gamma_0,K_0,X_0$ from Question~\ref{q:csb} for $(\eta,\delta,\eps)$. Let $\sigma$ be the measure of $R$, $\bar\sigma:=|\bar R|/|G_\Gamma|\ge\sigma$, and let $\tau$ be the measure of $A$ ($=\int_0^1|A_x|/|G_\Gamma|\,dx$, since a cell of $G$ has measure $1/|G_\Gamma|$). By (0), (C) and Corollary~\ref{cor:admissible}(a),(b): $d_1^2\le c_\eps\sigma+o(1)\le\bar\sigma+\eps'$ and $d_2'^2\le c_\eps\tau+o(1)\le\tau+\eps'$ for $X$ large; the $o(1)$ terms of Corollary~\ref{cor:admissible} depend only on $(\eps,r,q_0,\Gamma,K',K,\eta)$ and are uniform in $\theta$, $q$, the sets and $Y\ge X^{1+\eta}$; since $(r,\Gamma,K',K)$ ranges over a finite set, one threshold $X_0'(\eta,\delta,\eps')$ works for all of them, independent of $Y$ and of the sets (Theorem~\ref{thm:53} needs exactly this). By (ii) and the last statement of Lemma~\ref{lem:support}, applied in the finite group $G_\Gamma$ to $A$ and to $\bar R^{(+1)}\supseteq\bar R$, $\tau\le\max(1-\bar\sigma,\tfrac12)$. If $Y\le X^{2-\eta}$, Corollary~\ref{cor:admissible}(c) gives $d_1^2/\bar\sigma+d_2'^2/\tau\le d_1^2/\sigma+d_2'^2/\tau\le c_\eps+o(1)\le1+\eps'$. So Property (P)$[\eta]$ holds with $(\bar\sigma,\tau)$. The deduction uses only Corollary~\ref{cor:admissible} and Lemma~\ref{lem:support}.
+\end{proof}
+
+\subsection*{Conditional theorems}
+In Theorems~\ref{thm:52}--\ref{thm:54} the hypothesis enters only through the inequalities collected in Property~(P); Theorem~\ref{thm:51} assumes $\CSL$ instead. By Proposition~\ref{prop:logic}, Hypothesis~$\CSB$ (with the same $\eta$) implies Property~(P)$[\eta]$.
+
+\begin{theorem}\label{thm:51}
+Assume $\CSL[\eta_0]$ (Question~\ref{q:csres} with $I=[1+\eta_0,2-\eta_0]$) for some $\eta_0\in(0,1/2)$. Then $\sigma(\beta)\le3^{-1/2}$ for every $\beta\in[1+\eta_0,2-\eta_0]$.
+\end{theorem}
+\begin{proof}
+Suppose $\sigma(\beta)>\delta>3^{-1/2}$. Choose $\lambda\in(0,1/2]$ with $(1-\lambda)^{-2}(\frac13+3.5\lambda)<(\delta-2\lambda)^2$ and put $c:=\lambda^9$. Let $K,Q,X_0$ be given by $\CSL[\eta_0]$ for $(\eta_0,\delta/2,c)$ (note $Y=X^\beta\ge X^{1+\eta_0}$). For infinitely many $X$ there is a Sidon $S\subset[1,Y]$, $Y=X^\beta$, with $S[X]\ge\delta\sqrt X$ and $S[Y]\ge\delta\sqrt Y$; put $S_1:=S\cap[1,X]$, $T:=S\cap(X,Y]$. Then $|S_1|\ge\delta\sqrt X$ and $|T|/\sqrt Y=d_2-d_1\rho_X\ge\delta-2\rho_X\ge\delta/2$ for large $X$. By $\CSL[\eta_0]$ there is $q\le Q$ with $\Wh_{K,q}(p_T;s_{S_1})<c$. By the first inequality of Lemma~\ref{lem:residue} (modulus $q\le Q$, $K$ blocks, $b=|T|$, and $X$ so large that $X^{(2+\beta)/4}\ge2Q$), $d_1^2\norm s^2+(|T|^2/Y)\Pi_q\le1+e_X$ with $e_X:=(4Q+5KQ)\eta_X\to0$. The step profile $f$ of $T$ and $s$ satisfy $\Wh(f;s)=\Wh_{K,q}<c$, and the proof of Theorem~\ref{thm:var}, with right-hand side $1+e_X$, gives $\min(d_1,|T|/\sqrt Y)^2\le(1+e_X)(1-\lambda)^{-2}(\frac13+2.5\lambda+c/\lambda^8)=(1+e_X)(1-\lambda)^{-2}(\frac13+3.5\lambda)$. The left side is $\ge(\delta-2\rho_X)^2$. Letting $X\to\infty$ contradicts the choice of $\lambda$.
+\end{proof}
+
+\begin{theorem}\label{thm:52}
+Assume Property (P)$[\eta]$ for every $\eta>0$. (By Proposition~\ref{prop:logic}, Hypothesis~$\CSB$ implies this.) Then $\sigma(\beta)\le2^{-1/2}$ for every $\beta>1$, $\sigma(\beta)\le3^{-1/2}$ for $1<\beta<2$, and $\sigma(\beta)=2^{-1/2}$ for every $\beta>2$.
+\end{theorem}
+\begin{proof}
+The lower bound for $\beta>2$ is Theorem~\ref{thm:beta2}. Let $\beta>1$ and suppose $\sigma(\beta)>\delta>2^{-1/2}$; take $\eta$ with $1+\eta\le\beta$ (and $\beta\le2-\eta$ if $\beta<2$). For infinitely many $X$ there is a Sidon $S\subset[1,X^\beta]$ with $d_1,d_2>\delta$; with $S_1,T$ as usual, $d_2'\ge d_2-2\rho_X$, and (P) applies with $(\eta,\delta/2,\eps)$. Then $\min(d_1,d_2')^2\le\min(\sigma,\max(1-\sigma,\frac12))+\eps\le\frac12+\eps$. Let $\eps\to0$ and $X\to\infty$: $\delta^2\le\frac12$, a contradiction. For the bound $3^{-1/2}$, let $1<\beta<2$ and suppose $\sigma(\beta)>\delta>3^{-1/2}$; take $\eta$ with $1+\eta\le\beta\le2-\eta$ and proceed as above, now using also $d_1^2/\sigma+d_2'^2/\tau\le1+\eps$ (available since $Y=X^\beta\le X^{2-\eta}$) and $\tau\le\Phi(\sigma)$ (here $\sigma,\tau>0$, by the convention $a/0:=\infty$, since $d_1,d_2'>0$): as in the proof of Theorem~\ref{thm:var}, $\min(d_1,d_2')^2\le(1+\eps)\sigma\tau/(\sigma+\tau)\le(1+\eps)/3$. Letting $\eps\to0$ and $X\to\infty$ gives $\delta^2\le\frac13$, a contradiction.
+\end{proof}
+
+\begin{theorem}[Erd\H{o}s \#329, conditional]\label{thm:53}
+Assume Property (P)$[2]$, i.e.\ uniformly in $Y\ge X^3$. (By Proposition~\ref{prop:logic}, Hypothesis~$\CSB$ with $\eta=2$ implies this.) Then $\limsup_{N\to\infty}A(N)/\sqrt N\le2^{-1/2}$ for every infinite Sidon set $A$. Together with Kr\"uckeberg's theorem~\cite{Kr61}, the largest possible $\limsup$ would be exactly $2^{-1/2}$.
+\end{theorem}
+\begin{proof}
+Suppose $\limsup A(N)/\sqrt N>\delta>2^{-1/2}$. The set of dense scales $\{N:A(N)\ge\delta\sqrt N\}$ is infinite. Fix $\eps$ with $\frac12+2\eps<\delta^2$ and let $X_0=X_0(2,\delta/2,\eps)$. Choose a dense scale $N_1\ge X_0$ and then a dense scale $N_2\ge N_1^3$. Put $X:=N_1$, $Y:=N_2$, $S_1:=A\cap[1,X]$, $T:=A\cap(X,Y]$: $S_1\cup T$ is Sidon, $|S_1|=A(N_1)\ge\delta\sqrt X$, and $|T|\ge\delta\sqrt Y-\sqrt{2X}-1\ge(\delta/2)\sqrt Y$. Property (P) gives $\min(d_1,d_2')^2\le\frac12+\eps$, while $d_1\ge\delta$ and $d_2'\ge\delta-(\frac12+\sqrt{2X})/\sqrt Y\ge\delta-2/X$. For $N_1$ large, $(\delta-2/N_1)^2>\frac12+\eps$: a contradiction.
+\end{proof}
+\emph{The uniformity used:} $X_0$ depends only on $(\eta,\delta,\eps)$, not on $A$ and not on $Y$. Since the dense scales of $A$ may be arbitrarily sparse, $N_2/N_1^3$ cannot be bounded, and a version of (P) for $Y$ in a bounded range $[X^{1+\eta},X^C]$ does not suffice for this argument.
+
+\begin{theorem}[Erd\H{o}s \#44 with a dense start]\label{thm:54}
+Let $\delta,\gamma>0$, $A\subset[1,N]$ Sidon with $|A|\ge\delta\sqrt N$, and $B\subset(N,M]$ with $A\cup B$ Sidon and $|A\cup B|\ge\gamma\sqrt M$; all limits are as $N\to\infty$ with $\delta,\gamma$ fixed.
+\begin{enumerate}
+\item[(a)] (conditional) If $M\ge N^{1+\eta}$ and Property (P)$[\eta]$ holds, then $(\delta,\gamma)$ lies, up to $o(1)$, in $\{\delta^2\le1,\ \gamma^2\le\frac12\}\cup\{\delta^2+\gamma^2\le1\}$. In particular $\gamma=1-\kappa$ with $0<\kappa<1-2^{-1/2}$ forces $\delta^2\le1-(1-\kappa)^2+o(1)\le2\kappa+o(1)$.
+\item[(b)] (unconditional) If $M/N\to\infty$ and $M/N^2\to0$, then $\delta^2+\gamma^2\le1+o(1)$.
+\item[(c)] (unconditional) Suppose the densities are exact, $|A|=(\delta+o(1))\sqrt N$ and $|A\cup B|=(\gamma+o(1))\sqrt M$, and $M=CN$ with $C>1$ fixed. Then, with $\delta':=\delta/(\gamma\sqrt C)$,
+\[
+\gamma^2\bigl(\delta'^2C+(1-\delta')^2C/(C-1)\bigr)\le1+o(1).
+\]
+The limit is $N\to\infty$ first at a fixed number $K$ of blocks, then $K\to\infty$. At $\gamma=1$ this forces $\delta=1/\sqrt C$. For fixed $\gamma<1$ it allows an interval of $C$: writing $x=\sqrt C$, the condition is $(\gamma^2+\delta^2-1)x^2-2\gamma\delta x+1\le0$; for example $\delta=1/2$, $\gamma=0.95$ allows $C\in[1.80,23.9]$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(a) With $X=N$, $Y=M$, $S_1=A$, $T=B$; since $|B|\ge\gamma\sqrt M-2\sqrt N\ge(\gamma/2)\sqrt M$ for large $N$, (P) applies with the density parameter $\min(\delta,\gamma/2)$ and gives $\delta^2\le\sigma+\eps$, $d_2'^2\le\tau+\eps$, $\tau\le\max(1-\sigma,\frac12)$, and $d_2'\ge\gamma-|A|/\sqrt M\ge\gamma-2\sqrt{N/M}=\gamma-o(1)$. If $\sigma\le\frac12$ then $\gamma^2\le1-\sigma+o(1)\le1-\delta^2+o(1)$ (up to $\eps$); if $\sigma>\frac12$ then $\gamma^2\le\frac12+o(1)$. Let $\eps\to0$.
+(b) Proposition~\ref{prop:pc} with $X=N$, $\beta=\log M/\log N$: its error terms are $8(N/M)^{1/2}$ and $12(M/N^2)^{1/4}$, both $o(1)$.
+(c) Apply Corollary~\ref{cor:onepiece} to $U:=A\cup B\subset(0,M]$ (with $X=0$, $Z=M$) and $K$ blocks of length $M/K$. Since the densities are exact, $|A|/|U|=\delta'+o(1)$, so the profile of $U$ has mass $\delta'+o(1)$ on $(0,M/C]$ and hence mass $\mu\ge\delta'-o(1)$ on the blocks inside $(0,M/C]$, except for at most one straddling block, whose mass is at most $(\frac12+\sqrt{2M/K+2})/|U|\le2/(\gamma\sqrt K)$; the remaining mass $1-\delta'+o(1)$ lies in $(M/C,M]$. (With lower bounds instead of exact densities the statement fails: for a Singer set $U\subset[1,m]$, $N=\lfloor m/4\rfloor$, $M=4N$, $A=U\cap[1,N]$, the hypotheses hold with $(\delta,\gamma)=(1/5,0.99)$, while the inequality would need $1.096\le1+o(1)$.) Cauchy--Schwarz on the two groups of blocks gives $\Pi\ge(\delta'-2/(\gamma\sqrt K))_+^2\,K/\lceil K/C\rceil+(1-\delta'-2/(\gamma\sqrt K))_+^2\,K/(K-\lfloor K/C\rfloor)$, and Corollary~\ref{cor:onepiece} gives $\gamma^2\Pi\le1+(4+5K)M^{-1/4}+o(1)$. Let $M\to\infty$, then $K\to\infty$. At $\gamma=1$: $\delta^2+(\sqrt C-\delta)^2/(C-1)\le1$ is $(\delta\sqrt C-1)^2\le0$. For general $\gamma$, multiply out with $x=\sqrt C$.
+\end{proof}
+
+\begin{remark}[fixed prefixes]\label{rem:prefix}
+Theorem~\ref{thm:54}(a) concerns starts $A$ that are dense at a scale $N\to\infty$ with $\delta$ fixed. It does not apply to the result of Lopez~\cite[Theorem~1]{Lo26a} that every \emph{fixed} finite Sidon set $A\subseteq[1,N]$ with $k$ elements extends, for every large $M$, to a Sidon set in $[1,M]$ of size at least $(c(k)-o(1))\sqrt M$, with an explicit constant $c(k)>2^{-1/2}$ that tends to $2^{-1/2}$ as $k\to\infty$: there the prefix, and hence $N$, is fixed. If one views the prefix inside $[1,N']$ with $N'\to\infty$, its density $k/\sqrt{N'}$ tends to $0$, and (a) allows $\gamma^2\to1$ as $\delta\to0$; there is no conflict.
+\end{remark}
+
+\begin{remark}[{parity escape in $B_2[2]$; Kolountzakis}]\label{rem:kolo}
+Question~\ref{q:csb} and Theorem~\ref{thm:53} are statements about Sidon sets ($g=1$). For $B_2[2]$ sets (each $n$ has at most two representations $n=a+b$ with $a\le b$, so a relation $s+t_3=t_1+t_2$ may occur besides the trivial one), the analogous bound fails: Kolountzakis~\cite{Ko96} (as quoted in~\cite{CRT02} and on erdosproblems.com/329) uses $A=2A_0\cup(2A_0+1)$ with $A_0$ an infinite Sidon set. If $A_0$ is Sidon, then $A$ is $B_2[2]$ (an odd $n$ is a sum of one even and one odd element, i.e.\ of one unordered Sidon sum of $A_0$ up to the parity labels, so it has at most $2$ representations $n=x+y$ with $x\le y$; an even $n$ has at most one representation from the even part and one from the odd part), and $\limsup A(x)/\sqrt x=\sqrt2\,\limsup A_0(y)/\sqrt y$. With Kr\"uckeberg's $2^{-1/2}$ for $A_0$ this gives $\limsup\ge1$. Heuristically, any proof of an affirmative answer to Question~\ref{q:csb} would have to use, pointwise, that every sum has only one representation.
+\end{remark}
+
+%======================================================================
+\section{Evidence}\label{sec:evidence}
+
+\subsection{The Singer route}
+Let $F$ be one of three families of Sidon sets modulo $m$: Singer ($m=q^2+q+1$, $q$ prime, $U=D_q$, $|U|=q+1$~\cite{Si38}); Bose ($m=q^2-1$, $|U|=q$~\cite{Bo42}); Ruzsa ($m=p(p-1)$, $|U|=p-1$~\cite{Ru93}). In each family $|U|^2/m\to1$, and for a unit $u$ and $t\in\Z_m$ the set $(uU+t)\bmod m$ is again Sidon modulo $m$. For $\theta\in(0,1)$ and $X_m:=\lfloor m^\theta\rfloor$ put
+\[
+\rho_F(m,\theta):=\max_{u\in\Z_m^*,\ t\in\Z_m}\frac{|((uU+t)\bmod m)\cap[0,X_m)|}{X_m^{1/2}},
+\]
+the largest normalized count of an affine image in a window of $X_m$ consecutive residues (wrapping allowed).
+
+\begin{question}[$Q_S(F,\theta)$]\label{q:qs}
+Is $\lim_{m\to\infty,\ m\in F}\rho_F(m,\theta)=0$?
+\end{question}
+Trivially $\rho_F\le1+o(1)$ by Lindstr\"om's bound. For $\theta\in(1/2,1)$ the answer is yes, unconditionally, by the argument of Remark~\ref{rem:a31} (checked; Appendix~\ref{app:status}). For $\theta\le1/2$ it is open, to our knowledge.
+
+\begin{proposition}\label{prop:a31}
+Let $\theta\in(0,1/2]$ and let $F$ be one of the three families. Assume Property (P)$[\eta]$ with $\eta:=1/\theta-1$. Then $\rho_F(m,\theta)\to0$. (By Proposition~\ref{prop:logic}, Hypothesis~$\CSB$ with the same $\eta$ implies this assumption.)
+\end{proposition}
+\begin{proof}
+Suppose $\rho_F(m,\theta)\ge c>0$ for infinitely many $m$. Fix $\eps\in(0,\min(1/4,c^2/3))$ and $\delta:=\min(c,1/2)$. For each such $m$ take $(u,t)$ attaining the maximum, and put $V:=((uU+t)\bmod m)+1\subset[1,m]$ (Sidon in $\Z$, since it is Sidon modulo $m$), $X:=X_m$, $Y:=m$, $S_1:=V\cap[1,X]$, $T:=V\cap(X,Y]$. Then $S_1\cup T=V$ is Sidon, $|S_1|\ge c\sqrt X$, $|T|\ge|U|-\frac12-\sqrt{2X}\ge\delta\sqrt Y$ for large $m$, and $Y\ge X^{1/\theta}=X^{1+\eta}$. Property (P) gives $\sigma,\tau$ with $d_1^2\le\sigma+\eps$, $|T|^2/Y\le\tau+\eps$ and $\tau\le\max(1-\sigma,\frac12)$. But $|T|^2/Y\ge(|U|-\frac12-\sqrt{2X})^2/m\to1$, so $\max(1-\sigma,\frac12)\ge1-\eps-o(1)>\frac12$, i.e.\ $\sigma\le\eps+o(1)$, and $c^2\le d_1^2\le2\eps+o(1)<c^2$ for large $m$: a contradiction.
+\end{proof}
+\begin{remark}\label{rem:a31}
+The proof uses only that the cut $T$ has $d_2'\to1$, and it works for every $\theta\in(0,1)$. For $\theta\in(1/2,1)$ the same argument runs unconditionally with Proposition~\ref{prop:pc} in place of (P), applied with the real number $X:=m^\theta$ and $\beta:=1/\theta$, so that $V\subset[1,X^\beta]$ (the count $S[X]$ is unchanged, since $S_1$ is cut at the integer $\lfloor m^\theta\rfloor$): $d_1^2+d_2^2\le1+o(1)$ and $d_2\to1$ force $d_1\to0$. For windows of length $X$ with $X/\sqrt m\to\infty$ and $X=o(m)$, the same conclusion is obtained for all three families by a Fourier bound in~\cite{SC61}; that method does not cover $X=O(\sqrt m)$. For $\theta=1/2$ ($\beta=2$) the unconditional argument does not apply; so, to our knowledge, Question~\ref{q:qs} is open, unconditionally, exactly for $\theta\le1/2$.
+\end{remark}
+
+\begin{proposition}\label{prop:a33}
+If $\rho_F(m,\theta)\ge c>0$ along a sequence $m\to\infty$ with $\theta\in(0,1/2]$ fixed, then $\sigma(1/\theta)\ge\min(c,1)$, and, by Proposition~\ref{prop:a31}, Property (P)$[1/\theta-1]$ fails.
+\end{proposition}
+\begin{proof}
+Take $S:=V\subset[1,m]=[1,X^\beta]$ with the real number $X:=m^\theta$ and $\beta:=1/\theta$. Then $S[X]\ge c\sqrt{X_m}=c\sqrt X(1-o(1))$ and $S[X^\beta]/X^{\beta/2}=|U|/\sqrt m\to1$.
+\end{proof}
+
+So a single affine image of a Singer, Bose or Ruzsa set that is dense in a window of length $m^\theta$, $\theta\le1/2$, would contradict Property~(P), and hence, by Proposition~\ref{prop:logic}, answer Question~\ref{q:csb} negatively. As a two-scale construction it would, to our knowledge, be new for $\theta=1/2$ (the case $\beta=2$ is not treated in Section~\ref{sec:twoscale}); for $\theta<1/2$, Theorem~\ref{thm:beta2} already gives $\sigma(1/\theta)\ge2^{-1/2}$, and a single image would improve on it only with $c>2^{-1/2}$. For $\theta<1/2$, Theorem~\ref{thm:singer}(b) says nothing, because its error $m^{1/4}\log m$ exceeds $\sqrt{X_m}$.
+
+\begin{proposition}[null baseline]\label{prop:null}
+Let $1\le k\le m$, let $X\ge1$ be an integer, and let $R_1,\dots,R_n$ be random $k$-subsets of $\Z_m$, each uniformly distributed (any joint law). Put
+\[
+M_{\rm null}:=\max_{i\le n}\ \max_{t\in\Z_m}\,|R_i\cap\{t,\dots,t+X-1\}|.
+\]
+Then for every integer $j\ge1$, $\Pr(M_{\rm null}\ge j)\le nm(kX/m)^j/j!$.
+\end{proposition}
+\begin{proof}
+Fix a window $W$ of $X$ residues and a $j$-set $J\subset W$. Then $\Pr(J\subset R_i)=\binom{m-j}{k-j}/\binom mk=\prod_{i'<j}(k-i')/(m-i')\le(k/m)^j$. There are $\binom Xj\le X^j/j!$ such $J$; take the union bound over $J$ and over the $nm$ pairs $(i,t)$.
+\end{proof}
+If $n\le m$, $k\le2\sqrt m$ and $X\le m^\theta$ with $\theta<1/2$, then for every fixed $\gamma_0>0$, $\Pr(M_{\rm null}\ge j_0)\le2^{j_0}m^{-\gamma_0}/j_0!\to0$ for $j_0:=\lceil(2+\gamma_0)/(1/2-\theta)\rceil$: the null maximum is $O(1/(1/2-\theta))$, and for $X=\lfloor m^\theta\rfloor$ the null ratio $M_{\rm null}/\sqrt X$ is $O(m^{-\theta/2})$.
+
+\emph{Computation} [computed; exact integers]. For each family we took the ten parameters $q$ (or $p$) $\in\{101,199,307,401,503,701,907,1103,1301,1499\}$ (so $m$ up to about $2.25\cdot10^6$) and $\theta\in\{0.25,0.30,\dots,0.60\}$: $3\times10\times8=240$ cells. In the computation the window length is $X:=\mathrm{round}(m^\theta)$, the nearest integer, rather than $\lfloor m^\theta\rfloor$ (this changes window counts by at most $1$ and does not affect Question~\ref{q:qs}). In each cell we computed $M_{\rm alg}:=\max_{u,t}|((uU+t)\bmod m)\cap[0,X)|$ exhaustively over all units $u$ and all shifts $t$, with two independent implementations that agree in every cell. The search over $u$ was reduced exactly by the multipliers of $U$ and the symmetry $u\mapsto-u$ (a reduction with a written proof that has not been checked by the AI checker of Section~\ref{sec:ai}; it leaves $372{,}834$, $127{,}200$ and $318$ inequivalent images for Singer, Bose and Ruzsa at the largest modulus). We compared $M_{\rm alg}$ with $M_{\rm null}$ for the same number of uniformly random $k$-subsets. Results:
+\begin{itemize}
+\item $M_{\rm alg}$ exceeds $M_{\rm null}$ by at most $2$ in every cell, and by at most $1$ in $236$ of $240$ cells (the other four have $M_{\rm alg}=M_{\rm null}+2$); $M_{\rm alg}\le M_{\rm null}$ in $204$ cells.
+\item At fixed $\theta<1/2$ the ratio $M_{\rm alg}/\sqrt{X_m}$ falls with $m$; e.g.\ Singer, $\theta=0.40$: $0.791$ at $m=10303$, $0.429$ at $m=2{,}248{,}501$; $\theta=0.50$: $0.792$ and $0.310$.
+\item For $\theta\ge0.5$ the Singer cells satisfy the discrepancy bound of Theorem~\ref{thm:singer}(b), as they must (a check of the code).
+\end{itemize}
+At $\theta=0.25$ and the largest Singer modulus the ratio is $5/\sqrt{39}=0.801>2^{-1/2}$; the random null gives the same maximum $5$, and the value is an integer effect at $X=39$.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{l|rrrr|rrrr|rrrr}
+ & \multicolumn{4}{c|}{Singer, $m=2{,}248{,}501$} & \multicolumn{4}{c|}{Bose, $m=2{,}247{,}000$} & \multicolumn{4}{c}{Ruzsa, $m=2{,}245{,}502$}\\
+$\theta$ & $X$ & $M_{\rm alg}$ & ratio & $M_{\rm null}$ & $X$ & $M_{\rm alg}$ & ratio & $M_{\rm null}$ & $X$ & $M_{\rm alg}$ & ratio & $M_{\rm null}$\\\hline
+0.25 & 39 & 5 & 0.801 & 5 & 39 & 4 & 0.641 & 4 & 39 & 4 & 0.641 & 4\\
+0.30 & 80 & 6 & 0.671 & 6 & 80 & 5 & 0.559 & 5 & 80 & 4 & 0.447 & 4\\
+0.35 & 167 & 6 & 0.464 & 6 & 167 & 7 & 0.542 & 6 & 167 & 5 & 0.387 & 5\\
+0.40 & 347 & 8 & 0.429 & 8 & 347 & 7 & 0.376 & 8 & 347 & 5 & 0.268 & 6\\
+0.45 & 722 & 9 & 0.335 & 9 & 721 & 9 & 0.335 & 9 & 721 & 8 & 0.298 & 7\\
+0.50 & 1500 & 12 & 0.310 & 12 & 1499 & 12 & 0.310 & 13 & 1498 & 9 & 0.233 & 9
+\end{tabular}
+\caption{Largest window counts of affine images at the largest modulus of each family, window length $X=\mathrm{round}(m^\theta)$; ratio $=M_{\rm alg}/\sqrt X$ (rounded). $M_{\rm null}$: the same maximum for uniformly random $k$-subsets, one replicate, $n$ equal to the number of inequivalent images.}\label{tab:singer}
+\end{table}
+
+These are finite computations for three restricted families. They show no sign of concentration beyond the random null, and they cannot decide Question~\ref{q:qs}.
+
+\subsection{\texorpdfstring{A census of the sets $G(T)$}{A census of the sets G(T)}}
+For $U$ a Sidon set from one of several classes, $T:=U\cap(X,Y]$ and $Y=\mathrm{round}(X^\beta)\le10^7$, we computed $G(T)=\{v\in[1,X]:T\cup\{v\}\text{ Sidon}\}$ exactly on the grid $X\in\{100,300,1000,3000,10000\}$, $\beta\in\{1.25,1.5,1.75,2,2.5,3\}$ ($22$ grid points), for Singer, Bose, Ruzsa, Erd\H{o}s--Tur\'an, Mian--Chowla~\cite{MC44} and random greedy sets, and for thinned, top-half, odd and one-residue-class variants: $2178$ instances [computed; exact integers; $G(T)$ from one implementation, re-computed for $1430$ of the instances by an independent checker with no disagreement]. For each of the $153$ algebraic base instances (out of $176$) with $|T|^3/(2Y)>7.04$, $G(T)=U\cap[1,X]$ exactly: no $v$ outside $U$ is compatible with $T$. Variants that use placement (top half of $(X,Y]$ with margin $X$), parity (odd part) or a residue class have large $G(T)$, as Lemma~\ref{lem:char} predicts, but for those variants the greedy lower bounds for the largest compatible $S_1$ fall with $X$ (e.g.\ for the odd variant at $\beta=1.5$: $0.733,\,0.481,\,0.380,\,0.274,\,0.190$ times $\sqrt X$ for $X=100,\dots,10000$), because $\D(S_1)\cap\D(T)=\emptyset$ still has to hold. A local search over spread subsets $T$ of one Singer image with $|T|\ge0.6\sqrt Y$ found best compatible $|S_1|/\sqrt X$ falling with $X$ at each $\beta$ (e.g.\ $\beta=2$: $0.60$, $0.35$, $0.13$ at $X=100,300,1000$). Local search proves nothing about better $T$.
+
+\subsection{What remains open}
+\begin{itemize}
+\item Is $\sigma(\beta)>0$ for some $1<\beta<2$? Is $\sigma(\beta)>2^{-1/2}$ for some $\beta>2$? What is $\sigma(2)$?
+\item Question~\ref{q:csb}, and its residue form $\CSL$ for $1<\beta<2$.
+\item Question~\ref{q:qs} for $\theta\le1/2$, for any of the three families.
+\item The value of the variational problem when only the positional two-piece bound and one-piece phase bounds are available (large periods, $1<\beta<2$).
+\item The reduction of non-admissible phases in rank $r\ge2$ (Remark~\ref{rem:a25}).
+\end{itemize}
+
+\begin{remark}[heuristic: why this does not reach (i)]\label{rem:heur}
+The following is a heuristic only. Suppose one had a quantitative form of Question~\ref{q:csb} at density $\delta\asymp(\log X)^{-1/2}$. It would say that a counterexample to (i) carries placement or phase structure at every pair of scales $X<X^{1+\eta}$. It would not refute (i): at density $(\log X)^{-1/2}$ the variational constraints are far from binding, and phase structure costs only $d^2\le|C|/|G|$, which is affordable with $|G|$ up to about $\log X$. Phase tricks accumulate over mutually interacting scales ($\sum_jd_j^2\le1$ in a model computation), which at $d_j^2\asymp c^2/\log X$ allows about $\log X/c^2$ interacting scales, the same order as the number of dyadic scales up to $X$. So the accounting is borderline (it decides constants, as in Erd\H{o}s's proof that the $\liminf$ in (i) is finite), not contradictory.
+\end{remark}
+
+%======================================================================
+\section{Formal verification}\label{sec:lean}
+
+Three Lean~4 files contain the following theorems. They were checked with the toolchain \texttt{leanprover/lean4:v4.37.0-rc2} and Mathlib at the commit
+\begin{center}\small\texttt{0c200c9b54fe785fbaeea52be8f47c60245788bc}.\end{center} Each file compiles with \texttt{lake env lean <file>} without errors or \texttt{sorry}, and \texttt{\#print axioms} shows only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} for every theorem listed. No \texttt{native\_decide} is used. The statements below are copied from the files (in a smaller font; four long lines are broken by hand).
+
+\emph{Definitions} (identical in the namespaces \texttt{Erdos1191B} and \texttt{Erdos1191C}; \texttt{DiffDistinct} also in \texttt{Erdos1191}):
+{\footnotesize
+\begin{verbatim}
+def DiffDistinct (U : Finset ℤ) : Prop :=
+  ∀ a ∈ U, ∀ b ∈ U, ∀ c ∈ U, ∀ d ∈ U, a ≠ b → a - b = c - d → a = c ∧ b = d
+def SidonZ (A : Finset ℤ) : Prop :=
+  ∀ a ∈ A, ∀ b ∈ A, ∀ c ∈ A, ∀ d ∈ A,
+    a + b = c + d → (a = c ∧ b = d) ∨ (a = d ∧ b = c)
+def SidonN (A : Finset ℕ) : Prop :=
+  ∀ a ∈ A, ∀ b ∈ A, ∀ c ∈ A, ∀ d ∈ A,
+    a + b = c + d → (a = c ∧ b = d) ∨ (a = d ∧ b = c)
+\end{verbatim}
+}
+
+\emph{TwoPiece.lean} (the two-piece window bound behind Proposition~\ref{prop:pc}):
+{\footnotesize
+\begin{verbatim}
+theorem two_piece_window (S T : Finset ℤ) (a₁ a₂ : ℤ) (L₁ L₂ h : ℕ)
+    (hL₁ : 0 < L₁) (hL₂ : 0 < L₂) (hh : 0 < h)
+    (hS : ∀ x ∈ S, a₁ ≤ x ∧ x < a₁ + L₁)
+    (hT : ∀ x ∈ T, a₂ ≤ x ∧ x < a₂ + L₂)
+    (hST : Disjoint S T) (hU : DiffDistinct (S ∪ T)) :
+    (S.card : ℝ) ^ 2 * (h : ℝ) ^ 2 / ((L₁ : ℝ) + h - 1)
+      + (T.card : ℝ) ^ 2 * (h : ℝ) ^ 2 / ((L₂ : ℝ) + h - 1)
+      ≤ (h : ℝ) * ((h : ℝ) - 1) + ((S.card : ℝ) + T.card) * h
+\end{verbatim}
+}
+
+\emph{Bridge.lean}: \texttt{sidonZ\_diffDistinct (U : Finset ℤ) (hU : SidonZ U) : DiffDistinct U}; \texttt{two\_piece\_window\_sidon}, the statement of \texttt{two\_piece\_window} with \texttt{hU : SidonZ (S ∪ T)}; and the placement step of Proposition~\ref{prop:reform}:
+{\footnotesize
+\begin{verbatim}
+theorem placement (S T : Finset ℕ) (X B M : ℕ)
+    (hS : SidonN S) (hT : SidonN T)
+    (hSX : ∀ x ∈ S, x ≤ X) (hTB : ∀ x ∈ T, x ≤ B)
+    (hM1 : 2 * X < M) (hM2 : X + B < M)
+    (hD : ∀ a ∈ S, ∀ b ∈ S, ∀ c ∈ T, ∀ d ∈ T,
+      a ≠ b → (a : ℤ) - b ≠ (c : ℤ) - d) :
+    SidonN (S ∪ T.image (· + M))
+\end{verbatim}
+}
+Bridge.lean also proves that \texttt{SidonN} and \texttt{SidonZ} agree with a copy of the definition \texttt{IsSidon} of the \texttt{formal-conjectures} repository~\cite{FC} on finite sets (the two definitions differ only in the order of the quantifiers), and that a set of naturals satisfies that definition if and only if all its finite subsets are \texttt{SidonN}.
+
+\emph{Characterization.lean} (Lemma~\ref{lem:char} and the Sidon part of Lemma~\ref{lem:crt}):
+{\footnotesize
+\begin{verbatim}
+theorem sidon_union_iff (S T : Finset ℤ) (hlt : ∀ s ∈ S, ∀ t ∈ T, s < t) :
+    SidonZ (S ∪ T) ↔
+      SidonZ S ∧ SidonZ T ∧
+      (∀ a ∈ S, ∀ b ∈ S, ∀ c ∈ T, ∀ d ∈ T, a ≠ b → a - b ≠ c - d) ∧
+      (∀ s ∈ S, ∀ t₁ ∈ T, ∀ t₂ ∈ T, ∀ t₃ ∈ T, s + t₃ ≠ t₁ + t₂) ∧
+      (∀ t ∈ T, ∀ s₁ ∈ S, ∀ s₂ ∈ S, ∀ s₃ ∈ S, t + s₃ ≠ s₁ + s₂)
+
+theorem crt_lift_sidon (E : Finset ℤ) (M k : ℕ) (qs c : ℤ)
+    (hM : 0 < M) (hk : 0 < k) (hcop : Nat.Coprime M k)
+    (hSid : ∀ r₁ ∈ E, ∀ r₂ ∈ E, ∀ r₃ ∈ E, ∀ r₄ ∈ E,
+      (r₁ + r₂) % ((M : ℤ) * k) = (r₃ + r₄) % ((M : ℤ) * k) →
+      (r₁ = r₃ ∧ r₂ = r₄) ∨ (r₁ = r₄ ∧ r₂ = r₃))
+    (hq : 2 * (k : ℤ) - 1 ≤ qs) :
+    SidonZ (E.image (fun r => qs * (r % (M : ℤ)) + c + r % (k : ℤ)))
+\end{verbatim}
+}
+\begin{sloppypar}\noindent and \texttt{crt\_lift\_card} (same hypotheses without \texttt{hM}; the image has \texttt{E.card} elements) and \texttt{crt\_lift\_point} (each lifted point lies in $[c,\,q^*(M-1)+c+k-1]$ and is $\equiv c+(r\bmod k)\pmod{q^*}$). In \texttt{crt\_lift\_sidon}, $E$ is a finite set of integers whose pairwise sums are compared modulo $Mk$; for $E\subset[0,Mk)$ this is exactly ``Sidon modulo $N$'' in Lemma~\ref{lem:crt}. The hypothesis \texttt{hM} is not used in the proof.
+\end{sloppypar}
+
+\emph{What is not formalized.} The Lean statements cover finite combinatorial cores only: the window inequality, the placement step, the characterization and the CRT lift. The asymptotic statements (Propositions~\ref{prop:pc}, \ref{prop:reform}, Theorems~\ref{thm:beta2}, \ref{thm:periodic}), all analytic statements, and everything in Sections~\ref{sec:barrier}, \ref{sec:profiles}, \ref{sec:question} and~\ref{sec:evidence} are not formalized.
+
+%======================================================================
+\section{Use of AI}\label{sec:ai}
+
+All mathematical content, code, Lean proofs and text of this note were produced by AI: Anthropic's Claude, used as Claude Code (the ``worker'', which also ran several independent sub-agents) and as a separate Claude chat (the ``orchestrator'', which drafted the milestone plans, which the author approved, and checked the worker's reports). The author planned and directed the work, approved every step, and ran all computations of the repository on his own PC. He did not check the proofs himself.
+
+\begin{sloppypar}
+Proofs were checked by AI systems only. The orchestrator, which is the AI checker referred to in the rest of this note, read the written proofs of the statements marked ``checked'' in Appendix~\ref{app:status} line by line and re-derived them, and re-ran some of the computations with its own code; independent referee sub-agents with fresh contexts, which saw only the statements and proofs, refereed the proofs; some statements were checked in Lean. \textbf{No human expert has checked any proof in this note.} The statements machine-checked in Lean are exactly those listed in Section~\ref{sec:lean}: the window inequality \texttt{two\_piece\_window} (and \texttt{two\_piece\_window\_sidon}), \texttt{sidonZ\_diffDistinct}, \texttt{placement}, \texttt{sidon\_union\_iff} (Lemma~\ref{lem:char}), and \texttt{crt\_lift\_sidon}, \texttt{crt\_lift\_card}, \texttt{crt\_lift\_point} (the combinatorial part of Lemma~\ref{lem:crt}). Every set that this note calls Sidon on the basis of a computation was checked by exact integer code, in most cases by two independent implementations. Readers should treat the unformalized proofs as unrefereed.
+\end{sloppypar}
+
+%======================================================================
+\section{Data and code}\label{sec:data}
+
+The repository accompanying this note is
+\begin{center}\url{https://github.com/Bakeas/erdos-1191-two-scales}\end{center}
+\noindent and is archived on Zenodo (the DOI is given in its \texttt{README.md}). It contains: \texttt{code/}, the Python scripts that produced every computed number; \texttt{data/}, their outputs (CSV, JSON and text files); \texttt{lean/}, the three Lean files of Section~\ref{sec:lean} with a README giving the toolchain and the Mathlib commit; \texttt{reproduce.py}; \texttt{SHA256SUMS.txt} with the SHA-256 of every other file; and this paper. Commands, from the repository root:
+\begin{sloppypar}
+\begin{itemize}
+\item \texttt{python -X utf8 reproduce.py verify -{}-jobs 8}: re-checks with exact integers that every set stored in \texttt{data/*.json} is Sidon and has the stated sizes (39 files, 2583 records, all pass; about 7 minutes wall time on 16 logical CPUs; standard library only).
+\item \texttt{python -X utf8 reproduce.py quick}: regenerates the instances of Theorem~\ref{thm:beta2} (three small splices), the two instances of Table~\ref{tab:periodic} (byte-identical JSON), and the Singer-route cells for parameters up to $503$ (all three families, all $\theta$), and compares them with \texttt{data/} (exact for integers; 0 mismatches; about 70 seconds; needs numpy).
+\item \texttt{python -X utf8 reproduce.py full}: regenerates the whole Singer-route grid of Table~\ref{tab:singer} (240 cells, the null replicates, the tables, and the 72 two-scale sets with their verification) and compares it with \texttt{data/} (exact for integers; 9 checks, 0 mismatches; 2193 seconds, about 37 minutes; needs numpy).
+\item \texttt{python -X utf8 reproduce.py check-numbers paper/numbers.json}: \texttt{paper/numbers.json} lists every computed number and every data value printed in this note (172 entries), each with its source; the command compares every entry that has a stored or regenerated value with that value, and reports the others (such as running times) as not reproduced.
+\end{itemize}
+\end{sloppypar}
+Versions: Python 3.14 (3.14.8 for the standard-library runs, 3.14.6 with numpy 2.4.6 for \texttt{quick} and \texttt{full}); Lean and Mathlib as in Section~\ref{sec:lean}. SHA-256 of the main data files:
+{\footnotesize
+\begin{verbatim}
+data/m6_singer_route.csv
+  84631819b1424e5eb093682418adc5d3ef525149192388a009944b15fdac9710
+data/m6_singer_route_best.json
+  ecd83c8ad2d659801b88e132e81fc81705b130c167be51ab77ef8f270d35f3cc
+data/m6_A_instances.json
+  b4869852b09335a69510d53ccfeaa1fe7faa553d8568100991484d37b7ec4c91
+data/m3_checks.txt
+  576546d3759b82da2618c539119b1c62216a94fcd7da8202a2747378be73e7fa
+data/m5_census.csv
+  fd0e9454bfd3f68c9a3d76dd7603be6b156c6c5f0f557bd5ac16189fa51420b9
+data/m5_census_summary.txt
+  48903cac886aa6cc2b90530bf2cc7bd49201cd8ddbc0f2201f7a004ea6cd98d2
+\end{verbatim}
+}
+\noindent and of the Lean files: \texttt{TwoPiece.lean} \texttt{0377c227\dots c310d}, \texttt{Bridge.lean} \texttt{d47109e3\dots43984}, \texttt{Characterization.lean} \texttt{937265e7\dots bb2fe} (full hashes in \texttt{SHA256SUMS.txt}).
+
+\begin{sloppypar}
+\emph{Licences} (see \texttt{LICENSE}, \texttt{LICENSE-CC-BY-4.0.txt} and \texttt{NOTICE}). The code (\texttt{code/}, \texttt{reproduce.py}) and the Lean files (\texttt{lean/}) are licensed under the Apache License, Version~2.0. The file \texttt{lean/Bridge.lean} contains a copy of the definition \texttt{IsSidon} of~\cite{FC} (Copyright 2025 The Formal Conjectures Authors, Apache License~2.0). The text of this note and the data (\texttt{data/}) are licensed under the Creative Commons Attribution 4.0 International licence (CC~BY~4.0).
+\end{sloppypar}
+
+%======================================================================
+\appendix
+\section{Status of the numbered statements}\label{app:status}
+``Checked'' means: the written proof was read line by line and re-derived by the AI checker of Section~\ref{sec:ai}. ``Lean'' means: machine-checked as in Section~\ref{sec:lean} (for the part stated there). ``Literature'' means: quoted, with reference. The file \texttt{paper/STATUS.md} in the repository records the history of each statement, using the role names of Section~\ref{sec:ai} and references to unpublished working notes. The Facts at the start of Section~\ref{sec:twoscale} are standard and unnumbered.
+
+{\small
+\begin{longtable}{p{0.47\textwidth}p{0.47\textwidth}}
+Statement & Status\\\hline
+\endhead
+Proposition~\ref{prop:reform} & checked; placement step also Lean\\
+Lemma~\ref{lem:window} & checked; Lean (\texttt{two\_piece\_window})\\
+Proposition~\ref{prop:pc} & checked; window step Lean\\
+Corollary~\ref{cor:44} & checked\\
+Lemma~\ref{lem:etsse}, Corollary~\ref{cor:stab} & checked\\
+Lemma~\ref{lem:splice} & literature (O'Bryant, Lemma 9, $g=1$); proof re-derived\\
+Theorem~\ref{thm:beta2} & checked, given Singer, Bose, PNT\\
+Theorem~\ref{thm:singer} & checked ((a)--(c))\\
+Lemma~\ref{lem:mean} & checked\\
+Proposition~\ref{prop:conc} & checked\\
+Lemma~\ref{lem:char} & checked; Lean (\texttt{sidon\_union\_iff})\\
+Proposition~\ref{prop:deletion}, Lemmas~\ref{lem:singercut}, \ref{lem:delbound} & checked\\
+Lemma~\ref{lem:block}, Corollaries~\ref{cor:twopiece}, \ref{cor:onepiece} & checked\\
+Lemma~\ref{lem:residue} & checked\\
+Lemma~\ref{lem:fejer}, Theorem~\ref{thm:2d} & checked\\
+Corollary~\ref{cor:admissible} & checked\\
+Theorem~\ref{thm:huc} & literature (Huczynska 2014, Thms 3.3--3.4)\\
+Lemma~\ref{lem:schur} (both proofs), Proposition~\ref{prop:schurstab} & checked\\
+Lemma~\ref{lem:support}, Theorem~\ref{thm:var} & checked\\
+Proposition~\ref{prop:naive} & checked\\
+Lemma~\ref{lem:crt} & checked; Lean (Sidon, cardinality, location)\\
+Lemmas~\ref{lem:box}, \ref{lem:pos}, Corollary~\ref{cor:csres} & checked\\
+Theorem~\ref{thm:periodic} & checked\\
+Proposition~\ref{prop:logic} & checked\\
+Theorem~\ref{thm:51} & checked as an implication from $\CSL$\\
+Theorem~\ref{thm:52} & checked as an implication from Property~(P)\\
+Theorem~\ref{thm:53} & checked as an implication from Property~(P)\\
+Theorem~\ref{thm:54} & (a) checked as an implication from Property~(P); (b), (c) checked\\
+Remark~\ref{rem:kolo} (the representation count; \cite{Ko96} as quoted; its last sentence is a heuristic) & checked\\
+Proposition~\ref{prop:a31} & checked as an implication from Property~(P)\\
+Remark~\ref{rem:a31} (the case $\theta\in(1/2,1)$) & checked\\
+Propositions~\ref{prop:a33}, \ref{prop:null} & checked\\
+\end{longtable}
+}
+Not numbered as results, and not claimed: Remark~\ref{rem:barrier} (informal), Remark~\ref{rem:notsidon} (sketch), Remark~\ref{rem:a25} (sketch), Remark~\ref{rem:heur} (heuristic), the $L^2$ remark after Lemma~\ref{lem:delbound} (sketch), and the multiplier reduction used in Section~\ref{sec:evidence} (written proof, not yet checked).
+
+%======================================================================
+\begin{thebibliography}{99}
+
+\bibitem{AM25} B.~Alexeev and D.~G.~Mixon, Forbidden Sidon subsets of perfect difference sets, featuring a human-assisted proof, arXiv:2510.19804 (v2, 16 January 2026).
+
+\bibitem{AS16} N.~Alon and J.~H.~Spencer, \emph{The Probabilistic Method}, 4th ed., Wiley, 2016.
+
+\bibitem{Bl26} T.~F.~Bloom, comment of 13 July 2026 on the forum thread of Erd\H{o}s Problem \#44, \url{https://www.erdosproblems.com/forum/thread/44#post-7503}.
+
+\bibitem{Bo42} R.~C.~Bose, An affine analogue of Singer's theorem, \emph{J. Indian Math. Soc. (N.S.)} \textbf{6} (1942), 1--15.
+
+\bibitem{CHO23} D.~Carter, Z.~Hunter and K.~O'Bryant, On the diameter of finite Sidon sets, arXiv:2310.20032.
+
+\bibitem{CRT02} J.~Cilleruelo, I.~Ruzsa and C.~Trujillo, Upper and lower bounds for finite $B_h[g]$ sequences, \emph{J. Number Theory} \textbf{97} (2002), 26--34.
+
+\bibitem{Dav} H.~Davenport, \emph{Multiplicative Number Theory}, 3rd ed., Springer, 2000.
+
+\bibitem{SC61} C.~Davis, Erd\H{o}s--Kr\"uckeberg conjecture, issue \#61 of the GitHub repository \path{1337isnot1337/solved-conjectures} (opened 20 November 2026; release comment of 11 December 2026), with the proof file \path{research/erdos-44-sidon-extension/retention.md} at commit \texttt{2be1e258} (AI-assisted, self-checked, not refereed).
+
+\bibitem{Da26} C.~Davis, Erd\H{o}s--Kr\"uckeberg conjecture, research log for issue \#61 of the GitHub repository \path{1337isnot1337/solved-conjectures}, file \path{docs/erdos-kruckeberg-research.md} (read 28 December 2026; AI-assisted, not refereed).
+
+\bibitem{Er80} P.~Erd\H{o}s, A survey of problems in combinatorial number theory, \emph{Ann. Discrete Math.} \textbf{6} (1980), 89--115, MR~593525; the conjecture is on p.~99.
+
+\bibitem{EF84} P.~Erd\H{o}s and R.~Freud, On disjoint sets of differences, \emph{J. Number Theory} \textbf{18} (1984), 99--109.
+
+\bibitem{ET41} P.~Erd\H{o}s and P.~Tur\'an, On a problem of Sidon in additive number theory, and on some related problems, \emph{J. London Math. Soc.} \textbf{16} (1941), 212--215.
+
+\bibitem{EPAD44} \emph{Erd\H{o}s Problem a Day}, ``A real deletion barrier, not just a stalled attempt'', \url{https://erdosproblemaday.com/day/44-sidon-density-completion} (25 July 2026).
+
+\bibitem{FS22} J.-H.~Fang and C.~S\'andor, On disjoint sets, arXiv:2208.11357.
+
+\bibitem{FF26} FFFFF-AI-001, Sidon extensions by shared-gap pruning and triple covers, with a finite sum decoder, Lean contribution for Erd\H{o}s Problem \#44, pull request \#192 of the GitHub repository \path{conjectures-io/conjectures-contribution} (commit \texttt{01e4be5}, December 2026; AI-assisted, not refereed).
+
+\bibitem{FC} The Formal Conjectures Authors, The Formal Conjectures Repository, 2025, \url{https://github.com/google-deepmind/formal-conjectures} (definition \texttt{IsSidon} in \path{FormalConjecturesForMathlib/Combinatorics/Basic.lean}, commit \texttt{e67fd72}), Apache License~2.0.
+
+\bibitem{Hal47} M.~Hall, Jr., Cyclic projective planes, \emph{Duke Math. J.} \textbf{14} (1947), 1079--1090.
+
+\bibitem{Hoe63} W.~Hoeffding, Probability inequalities for sums of bounded random variables, \emph{J. Amer. Statist. Assoc.} \textbf{58} (1963), 13--30.
+
+\bibitem{Huc14} S.~Huczynska, Beyond sum-free sets in the natural numbers, \emph{Electron. J. Combin.} \textbf{21}(1) (2014), P1.21; arXiv:1106.3421.
+
+\bibitem{Ko96} M.~N.~Kolountzakis, The density of $B_h[g]$ sequences and the minimum of dense cosine sums, \emph{J. Number Theory} \textbf{56} (1996), 4--11 (as quoted in~\cite{CRT02} and on erdosproblems.com/329; not read by us).
+
+\bibitem{Kr61} F.~Kr\"uckeberg, $B_2$-Folgen und verwandte Zahlenfolgen, \emph{J. Reine Angew. Math.} \textbf{206} (1961), 53--60.
+
+\bibitem{Li69} B.~Lindstr\"om, An inequality for $B_2$-sequences, \emph{J. Combin. Theory} \textbf{6} (1969), 211--212.
+
+\bibitem{Lo26a} J.~Lopez, Extending finite Sidon prefixes beyond the separation bound, 23 December 2026, \url{https://github.com/Javilop/erdos-44-sidon-prefixes} (AI-assisted, not refereed).
+
+\bibitem{Lo26b} J.~Lopez, How many marks must a Sidon set lose in a finite-field construction?, 24 December 2026, \url{https://github.com/Javilop/erdos-44-sidon-subspaces} (AI-assisted, not refereed).
+
+\bibitem{MC44} A.~M.~Mian and S.~Chowla, On the $B_2$ sequences of Sidon, \emph{Proc. Nat. Acad. Sci. India Sect. A} \textbf{14} (1944), 3--4.
+
+\bibitem{MU05} M.~Mitzenmacher and E.~Upfal, \emph{Probability and Computing}, Cambridge University Press, 2005.
+
+\bibitem{OB22} K.~O'Bryant, On the size of finite Sidon sets, arXiv:2207.07800.
+
+\bibitem{OBI} K.~O'Bryant, On the thickness of infinite generalized Sidon sets, I, arXiv:2606.28651v3.
+
+\bibitem{OBII} K.~O'Bryant, On the thickness of infinite generalized Sidon sets, II: $B_h$-sets in $\Z^d$, arXiv:2607.23795v2.
+
+\bibitem{QA26} QuiqueAlfa, Complete proofs, Erd\H{o}s Problem \#329 (parabolic windows and the $7/10$ ceiling), file \texttt{problems/0329/PROOF.md} of the GitHub repository \texttt{QuiqueAlfa/erdos-miner}, December 2026 (submitted to \emph{Erd\H{o}s Problem a Day} on 24 December 2026; AI-assisted, not refereed).
+
+\bibitem{Ru93} I.~Z.~Ruzsa, Solving a linear equation in a set of integers I, \emph{Acta Arith.} \textbf{65} (1993), 259--282.
+
+\bibitem{Si38} J.~Singer, A theorem in finite projective geometry and some applications to number theory, \emph{Trans. Amer. Math. Soc.} \textbf{43} (1938), 377--385.
+
+\bibitem{St55} A.~St\"ohr, Gel\"oste und ungel\"oste Fragen \"uber Basen der nat\"urlichen Zahlenreihe II, \emph{J. Reine Angew. Math.} \textbf{194} (1955), 111--140.
+
+\bibitem{Vo26a} A.~Voskresenskii, Upper bounds, coupling laws, and first-moment barriers for lower densities of infinite $B_{2k+1}$ sets and Sidon sequences (Erd\H{o}s Problems \#41 and \#1191), Zenodo, doi:10.5281/zenodo.25465347 (21 December 2026).
+
+\bibitem{Vo26b} A.~Voskresenskii, An unconditional all-$N$ closed-form upper bound for finite Sidon sets, quantitative modular equidistribution, and symmetric window-and-table barriers, arXiv:2612.41028.
+
+\bibitem{WY26} G.~Wang and W.~Yang, Infinite generalized Sidon sets with a negative answer to a problem of Szemer\'edi, arXiv:2611.01871v2.
+
+\end{thebibliography}
+
+\end{document}

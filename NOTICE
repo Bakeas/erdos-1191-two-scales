@@ -1,0 +1,26 @@
+NOTICE
+Copyright 2026 Vasileios Bakeas
+
+Note, data, code and Lean files for "Barriers for averaging arguments and the two-scale problem for Sidon sets (around Erdős Problems #1191 and #329)".
+
+Licences (see README.md, section "Licences"):
+  - code/, reproduce.py and lean/: Apache License, Version 2.0 (file LICENSE).
+  - paper/ (the note and its companion files) and data/: Creative Commons Attribution 4.0 International
+    (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/ (file LICENSE-CC-BY-4.0.txt).
+
+Third-party material
+--------------------
+
+lean/Bridge.lean contains a copy of the Lean definition IsSidon from the formal-conjectures repository:
+
+  repository: https://github.com/google-deepmind/formal-conjectures
+  file:       FormalConjecturesForMathlib/Combinatorics/Basic.lean
+  commit:     e67fd72
+
+  Copyright 2025 The Formal Conjectures Authors, Apache License 2.0.
+
+Changes made to the copied definition: it is renamed IsSidonFC; its type-class assumptions
+({α : Type*} [AddCommMonoid α]) are written as binders of the definition instead of a `variable`
+line; it has its own doc comment. The body of the definition is unchanged. The definition is used
+only in the comparison section at the end of lean/Bridge.lean. Nothing else from formal-conjectures
+is copied, imported or compiled.

@@ -1,0 +1,1570 @@
+{
+ "note": "Every data number printed in paper/main.tex (version 1.0.0). Check with: cd release && python -X utf8 reproduce.py check-numbers ../paper/numbers.json (or paper/numbers.json once copied). Sources: key = release/reproduce.py key (NUMBERS_KEYS.md); file = path relative to release/; none = not reproduced in M7, with the reason. Mathematical constants inside proofs are not listed.",
+ "numbers": [
+  {
+   "id": "intro.max_modulus",
+   "value": "2.25e6",
+   "type": "text",
+   "where": "§1 Results in brief; §8 (moduli up to about 2.25·10^6)",
+   "source": {
+    "none": "rounded from sr.singer.1499.m = 2248501 (largest modulus); see entries sr.table.*.m"
+   }
+  },
+  {
+   "id": "n13.count.60_10",
+   "value": "11145",
+   "type": "int",
+   "where": "§3 Remark rem:notsidon",
+   "source": {
+    "none": "exact count of 4-sets with b - a < 10 in [1,60]; computed by code/m7_numbers_build.py (lead) and by referee R in M5; not in reproduce.py"
+   }
+  },
+  {
+   "id": "n13.claimed.60_10",
+   "value": "12900",
+   "type": "int",
+   "where": "§3 Remark rem:notsidon",
+   "source": {
+    "none": "sum_{d<10} (60-d)(57-d)/2, computed by code/m7_numbers_build.py; not in reproduce.py"
+   }
+  },
+  {
+   "id": "a13.k7.X",
+   "value": "560",
+   "type": "int",
+   "where": "§6 Table tab:periodic, row k = 7",
+   "source": {
+    "key": "a13.k7.X"
+   }
+  },
+  {
+   "id": "a13.k7.Y",
+   "value": "645960",
+   "type": "int",
+   "where": "§6 Table tab:periodic, row k = 7",
+   "source": {
+    "key": "a13.k7.Y"
+   }
+  },
+  {
+   "id": "a13.k7.S1_size",
+   "value": "12",
+   "type": "int",
+   "where": "§6 Table tab:periodic, row k = 7",
+   "source": {
+    "key": "a13.k7.S1_size"
+   }
+  },
+  {
+   "id": "a13.k7.d1sq",
+   "value": "0.257",
+   "type": "decimal",
+   "where": "§6 Table tab:periodic, row k = 7",
+   "source": {
+    "key": "a13.k7.d1sq"
+   }
+  },
+  {
+   "id": "a13.k7.T_size",
+   "value": "356",
+   "type": "int",
+   "where": "§6 Table tab:periodic, row k = 7",
+   "source": {
+    "key": "a13.k7.T_size"
+   }
+  },
+  {
+   "id": "a13.k7.T2_over_Y",
+   "value": "0.196",
+   "type": "decimal",
+   "where": "§6 Table tab:periodic, row k = 7",
+   "source": {
+    "key": "a13.k7.T2_over_Y"
+   }
+  },
+  {
+   "id": "a13.k7.deletions",
+   "value": "46",
+   "type": "int",
+   "where": "§6 Table tab:periodic, row k = 7",
+   "source": {
+    "key": "a13.k7.deletions"
+   }
+  },
+  {
+   "id": "a13.k13.X",
+   "value": "3536",
+   "type": "int",
+   "where": "§6 Table tab:periodic, row k = 13",
+   "source": {
+    "key": "a13.k13.X"
+   }
+  },
+  {
+   "id": "a13.k13.Y",
+   "value": "29329352",
+   "type": "int",
+   "where": "§6 Table tab:periodic, row k = 13",
+   "source": {
+    "key": "a13.k13.Y"
+   }
+  },
+  {
+   "id": "a13.k13.S1_size",
+   "value": "30",
+   "type": "int",
+   "where": "§6 Table tab:periodic, row k = 13",
+   "source": {
+    "key": "a13.k13.S1_size"
+   }
+  },
+  {
+   "id": "a13.k13.d1sq",
+   "value": "0.255",
+   "type": "decimal",
+   "where": "§6 Table tab:periodic, row k = 13",
+   "source": {
+    "key": "a13.k13.d1sq"
+   }
+  },
+  {
+   "id": "a13.k13.T_size",
+   "value": "2445",
+   "type": "int",
+   "where": "§6 Table tab:periodic, row k = 13",
+   "source": {
+    "key": "a13.k13.T_size"
+   }
+  },
+  {
+   "id": "a13.k13.T2_over_Y",
+   "value": "0.204",
+   "type": "decimal",
+   "where": "§6 Table tab:periodic, row k = 13",
+   "source": {
+    "key": "a13.k13.T2_over_Y"
+   }
+  },
+  {
+   "id": "a13.k13.deletions",
+   "value": "263",
+   "type": "int",
+   "where": "§6 Table tab:periodic, row k = 13",
+   "source": {
+    "key": "a13.k13.deletions"
+   }
+  },
+  {
+   "id": "a13.k7.W.low",
+   "value": "0.489",
+   "type": "decimal",
+   "where": "§6 Table tab:periodic, k = 7, smallest W over q <= 12 (K = 8)",
+   "source": {
+    "key": "a13.k7.W.K8.min_q1_12"
+   }
+  },
+  {
+   "id": "a13.k7.W.high",
+   "value": "0.494",
+   "type": "decimal",
+   "where": "§6 Table tab:periodic, k = 7, largest W over q <= 12 (K = 4)",
+   "source": {
+    "key": "a13.k7.W.K4.max_q1_12"
+   }
+  },
+  {
+   "id": "a13.k13.W.low",
+   "value": "0.490",
+   "type": "decimal",
+   "where": "§6 Table tab:periodic, k = 13 (K = 4 min)",
+   "source": {
+    "key": "a13.k13.W.K4.min_q1_12"
+   }
+  },
+  {
+   "id": "a13.k13.W.high",
+   "value": "0.490",
+   "type": "decimal",
+   "where": "§6 Table tab:periodic, k = 13 (K = 8 max)",
+   "source": {
+    "key": "a13.k13.W.K8.max_q1_12"
+   }
+  },
+  {
+   "id": "a13.k7.W.K4.qstar",
+   "value": "0",
+   "type": "int",
+   "where": "§6 Table caption (W_{K,q*} = 0)",
+   "source": {
+    "key": "a13.k7.W.K4.qstar"
+   }
+  },
+  {
+   "id": "a13.k7.W.K8.qstar",
+   "value": "0",
+   "type": "int",
+   "where": "§6 Table caption (W_{K,q*} = 0)",
+   "source": {
+    "key": "a13.k7.W.K8.qstar"
+   }
+  },
+  {
+   "id": "a13.k13.W.K4.qstar",
+   "value": "0",
+   "type": "int",
+   "where": "§6 Table caption (W_{K,q*} = 0)",
+   "source": {
+    "key": "a13.k13.W.K4.qstar"
+   }
+  },
+  {
+   "id": "a13.k13.W.K8.qstar",
+   "value": "0",
+   "type": "int",
+   "where": "§6 Table caption (W_{K,q*} = 0)",
+   "source": {
+    "key": "a13.k13.W.K8.qstar"
+   }
+  },
+  {
+   "id": "a13.k7.M1",
+   "value": "19",
+   "type": "int",
+   "where": "§6 Table caption (m1 = k·M1)",
+   "source": {
+    "key": "a13.k7.M1"
+   }
+  },
+  {
+   "id": "a13.k7.M2",
+   "value": "23029",
+   "type": "int",
+   "where": "§6 Table caption (m2 = k·M2)",
+   "source": {
+    "key": "a13.k7.M2"
+   }
+  },
+  {
+   "id": "a13.k13.M1",
+   "value": "67",
+   "type": "int",
+   "where": "§6 Table caption (m1 = k·M1)",
+   "source": {
+    "key": "a13.k13.M1"
+   }
+  },
+  {
+   "id": "a13.k13.M2",
+   "value": "563889",
+   "type": "int",
+   "where": "§6 Table caption (m2 = k·M2)",
+   "source": {
+    "key": "a13.k13.M2"
+   }
+  },
+  {
+   "id": "a13.caption.m.133",
+   "value": "133",
+   "type": "int",
+   "where": "§6 Table caption",
+   "source": {
+    "none": "m = q^2 + q + 1 for q = 11, 401, 29, 2707 (= k·M, with M from the a13.*.M1/M2 keys)"
+   }
+  },
+  {
+   "id": "a13.caption.m.161203",
+   "value": "161203",
+   "type": "int",
+   "where": "§6 Table caption",
+   "source": {
+    "none": "m = q^2 + q + 1 for q = 11, 401, 29, 2707 (= k·M, with M from the a13.*.M1/M2 keys)"
+   }
+  },
+  {
+   "id": "a13.caption.m.871",
+   "value": "871",
+   "type": "int",
+   "where": "§6 Table caption",
+   "source": {
+    "none": "m = q^2 + q + 1 for q = 11, 401, 29, 2707 (= k·M, with M from the a13.*.M1/M2 keys)"
+   }
+  },
+  {
+   "id": "a13.caption.m.7330557",
+   "value": "7330557",
+   "type": "int",
+   "where": "§6 Table caption",
+   "source": {
+    "none": "m = q^2 + q + 1 for q = 11, 401, 29, 2707 (= k·M, with M from the a13.*.M1/M2 keys)"
+   }
+  },
+  {
+   "id": "a13.caption.params",
+   "value": "k=7,q*=28,q1=11,q2=401;k=13,q*=52,q1=29,q2=2707",
+   "type": "text",
+   "where": "§6 Table, first column",
+   "source": {
+    "none": "instance parameters; the instance names in data/m6_A_instances.json"
+   }
+  },
+  {
+   "id": "sr.cells",
+   "value": "240",
+   "type": "int",
+   "where": "§8 Computation",
+   "source": {
+    "key": "sr.summary.cells"
+   }
+  },
+  {
+   "id": "sr.le_null_plus1",
+   "value": "236",
+   "type": "int",
+   "where": "§8 Computation, first bullet (exceeds M_null by at most 1 in 236 of 240 cells)",
+   "source": {
+    "key": "sr.summary.le_null_plus1"
+   }
+  },
+  {
+   "id": "sr.le_null",
+   "value": "204",
+   "type": "int",
+   "where": "§8 Computation, first bullet",
+   "source": {
+    "key": "sr.summary.le_null"
+   }
+  },
+  {
+   "id": "sr.ge_null_plus2",
+   "value": "4",
+   "type": "int",
+   "where": "§8 Computation, first bullet (four exceptions)",
+   "source": {
+    "key": "sr.summary.ge_null_plus2"
+   }
+  },
+  {
+   "id": "sr.max_excess.s8",
+   "value": "2",
+   "type": "int",
+   "where": "§8 Computation, first bullet (exceeds M_null by at most 2 in every cell; H3 wording)",
+   "source": {
+    "key": "sr.summary.max_excess"
+   }
+  },
+  {
+   "id": "sr.singer.1499.n_images",
+   "value": "372,834",
+   "type": "int",
+   "where": "§8 Computation (inequivalent images at the largest modulus)",
+   "source": {
+    "key": "sr.singer.1499.n_images"
+   }
+  },
+  {
+   "id": "sr.bose.1499.n_images",
+   "value": "127,200",
+   "type": "int",
+   "where": "§8 Computation (inequivalent images at the largest modulus)",
+   "source": {
+    "key": "sr.bose.1499.n_images"
+   }
+  },
+  {
+   "id": "sr.ruzsa.1499.n_images",
+   "value": "318",
+   "type": "int",
+   "where": "§8 Computation (inequivalent images at the largest modulus)",
+   "source": {
+    "key": "sr.ruzsa.1499.n_images"
+   }
+  },
+  {
+   "id": "sr.trend.singer.101.m",
+   "value": "10303",
+   "type": "int",
+   "where": "§8 second bullet",
+   "source": {
+    "key": "sr.singer.101.m"
+   }
+  },
+  {
+   "id": "sr.trend.singer.1499.m",
+   "value": "2,248,501",
+   "type": "int",
+   "where": "§8 second bullet",
+   "source": {
+    "key": "sr.singer.1499.m"
+   }
+  },
+  {
+   "id": "sr.trend.singer.101.t0.40.ratio",
+   "value": "0.791",
+   "type": "decimal",
+   "where": "§8 second bullet",
+   "source": {
+    "key": "sr.singer.101.t0.40.ratio"
+   }
+  },
+  {
+   "id": "sr.trend.singer.1499.t0.40.ratio",
+   "value": "0.429",
+   "type": "decimal",
+   "where": "§8 second bullet",
+   "source": {
+    "key": "sr.singer.1499.t0.40.ratio"
+   }
+  },
+  {
+   "id": "sr.trend.singer.101.t0.50.ratio",
+   "value": "0.792",
+   "type": "decimal",
+   "where": "§8 second bullet",
+   "source": {
+    "key": "sr.singer.101.t0.50.ratio"
+   }
+  },
+  {
+   "id": "sr.trend.singer.1499.t0.50.ratio",
+   "value": "0.310",
+   "type": "decimal",
+   "where": "§8 second bullet",
+   "source": {
+    "key": "sr.singer.1499.t0.50.ratio"
+   }
+  },
+  {
+   "id": "sr.text.singer.1499.t0.25.M_alg",
+   "value": "5",
+   "type": "int",
+   "where": "§8 paragraph after the bullets",
+   "source": {
+    "key": "sr.singer.1499.t0.25.M_alg"
+   }
+  },
+  {
+   "id": "sr.text.singer.1499.t0.25.X",
+   "value": "39",
+   "type": "int",
+   "where": "§8 paragraph after the bullets",
+   "source": {
+    "key": "sr.singer.1499.t0.25.X"
+   }
+  },
+  {
+   "id": "sr.text.singer.1499.t0.25.ratio",
+   "value": "0.801",
+   "type": "decimal",
+   "where": "§8 paragraph after the bullets",
+   "source": {
+    "key": "sr.singer.1499.t0.25.ratio"
+   }
+  },
+  {
+   "id": "sr.text.singer.1499.t0.25.M_null",
+   "value": "5",
+   "type": "int",
+   "where": "§8 paragraph after the bullets",
+   "source": {
+    "key": "sr.singer.1499.t0.25.M_null"
+   }
+  },
+  {
+   "id": "sr.params",
+   "value": "101,199,307,401,503,701,907,1103,1301,1499",
+   "type": "text",
+   "where": "§8 Computation (parameter list)",
+   "source": {
+    "none": "parameter list of the M6 grid (code/m6_singer_route.py); see the sr.<family>.<param>.* keys"
+   }
+  },
+  {
+   "id": "sr.table.singer.m",
+   "value": "2,248,501",
+   "type": "int",
+   "where": "§8 Table tab:singer header",
+   "source": {
+    "key": "sr.singer.1499.m"
+   }
+  },
+  {
+   "id": "sr.table.singer.t0.25.X",
+   "value": "39",
+   "type": "int",
+   "where": "§8 Table tab:singer, singer, theta = 0.25",
+   "source": {
+    "key": "sr.singer.1499.t0.25.X"
+   }
+  },
+  {
+   "id": "sr.table.singer.t0.25.M_alg",
+   "value": "5",
+   "type": "int",
+   "where": "§8 Table tab:singer, singer, theta = 0.25",
+   "source": {
+    "key": "sr.singer.1499.t0.25.M_alg"
+   }
+  },
+  {
+   "id": "sr.table.singer.t0.25.ratio",
+   "value": "0.801",
+   "type": "decimal",
+   "where": "§8 Table tab:singer, singer, theta = 0.25",
+   "source": {
+    "key": "sr.singer.1499.t0.25.ratio"
+   }
+  },
+  {
+   "id": "sr.table.singer.t0.25.M_null",
+   "value": "5",
+   "type": "int",
+   "where": "§8 Table tab:singer, singer, theta = 0.25",
+   "source": {
+    "key": "sr.singer.1499.t0.25.M_null"
+   }
+  },
+  {
+   "id": "sr.table.singer.t0.30.X",
+   "value": "80",
+   "type": "int",
+   "where": "§8 Table tab:singer, singer, theta = 0.30",
+   "source": {
+    "key": "sr.singer.1499.t0.30.X"
+   }
+  },
+  {
+   "id": "sr.table.singer.t0.30.M_alg",
+   "value": "6",
+   "type": "int",
+   "where": "§8 Table tab:singer, singer, theta = 0.30",
+   "source": {
+    "key": "sr.singer.1499.t0.30.M_alg"
+   }
+  },
+  {
+   "id": "sr.table.singer.t0.30.ratio",
+   "value": "0.671",
+   "type": "decimal",
+   "where": "§8 Table tab:singer, singer, theta = 0.30",
+   "source": {
+    "key": "sr.singer.1499.t0.30.ratio"
+   }
+  },
+  {
+   "id": "sr.table.singer.t0.30.M_null",
+   "value": "6",
+   "type": "int",
+   "where": "§8 Table tab:singer, singer, theta = 0.30",
+   "source": {
+    "key": "sr.singer.1499.t0.30.M_null"
+   }
+  },
+  {
+   "id": "sr.table.singer.t0.35.X",
+   "value": "167",
+   "type": "int",
+   "where": "§8 Table tab:singer, singer, theta = 0.35",
+   "source": {
+    "key": "sr.singer.1499.t0.35.X"
+   }
+  },
+  {
+   "id": "sr.table.singer.t0.35.M_alg",
+   "value": "6",
+   "type": "int",
+   "where": "§8 Table tab:singer, singer, theta = 0.35",
+   "source": {
+    "key": "sr.singer.1499.t0.35.M_alg"
+   }
+  },
+  {
+   "id": "sr.table.singer.t0.35.ratio",
+   "value": "0.464",
+   "type": "decimal",
+   "where": "§8 Table tab:singer, singer, theta = 0.35",
+   "source": {
+    "key": "sr.singer.1499.t0.35.ratio"
+   }
+  },
+  {
+   "id": "sr.table.singer.t0.35.M_null",
+   "value": "6",
+   "type": "int",
+   "where": "§8 Table tab:singer, singer, theta = 0.35",
+   "source": {
+    "key": "sr.singer.1499.t0.35.M_null"
+   }
+  },
+  {
+   "id": "sr.table.singer.t0.40.X",
+   "value": "347",
+   "type": "int",
+   "where": "§8 Table tab:singer, singer, theta = 0.40",
+   "source": {
+    "key": "sr.singer.1499.t0.40.X"
+   }
+  },
+  {
+   "id": "sr.table.singer.t0.40.M_alg",
+   "value": "8",
+   "type": "int",
+   "where": "§8 Table tab:singer, singer, theta = 0.40",
+   "source": {
+    "key": "sr.singer.1499.t0.40.M_alg"
+   }
+  },
+  {
+   "id": "sr.table.singer.t0.40.ratio",
+   "value": "0.429",
+   "type": "decimal",
+   "where": "§8 Table tab:singer, singer, theta = 0.40",
+   "source": {
+    "key": "sr.singer.1499.t0.40.ratio"
+   }
+  },
+  {
+   "id": "sr.table.singer.t0.40.M_null",
+   "value": "8",
+   "type": "int",
+   "where": "§8 Table tab:singer, singer, theta = 0.40",
+   "source": {
+    "key": "sr.singer.1499.t0.40.M_null"
+   }
+  },
+  {
+   "id": "sr.table.singer.t0.45.X",
+   "value": "722",
+   "type": "int",
+   "where": "§8 Table tab:singer, singer, theta = 0.45",
+   "source": {
+    "key": "sr.singer.1499.t0.45.X"
+   }
+  },
+  {
+   "id": "sr.table.singer.t0.45.M_alg",
+   "value": "9",
+   "type": "int",
+   "where": "§8 Table tab:singer, singer, theta = 0.45",
+   "source": {
+    "key": "sr.singer.1499.t0.45.M_alg"
+   }
+  },
+  {
+   "id": "sr.table.singer.t0.45.ratio",
+   "value": "0.335",
+   "type": "decimal",
+   "where": "§8 Table tab:singer, singer, theta = 0.45",
+   "source": {
+    "key": "sr.singer.1499.t0.45.ratio"
+   }
+  },
+  {
+   "id": "sr.table.singer.t0.45.M_null",
+   "value": "9",
+   "type": "int",
+   "where": "§8 Table tab:singer, singer, theta = 0.45",
+   "source": {
+    "key": "sr.singer.1499.t0.45.M_null"
+   }
+  },
+  {
+   "id": "sr.table.singer.t0.50.X",
+   "value": "1500",
+   "type": "int",
+   "where": "§8 Table tab:singer, singer, theta = 0.50",
+   "source": {
+    "key": "sr.singer.1499.t0.50.X"
+   }
+  },
+  {
+   "id": "sr.table.singer.t0.50.M_alg",
+   "value": "12",
+   "type": "int",
+   "where": "§8 Table tab:singer, singer, theta = 0.50",
+   "source": {
+    "key": "sr.singer.1499.t0.50.M_alg"
+   }
+  },
+  {
+   "id": "sr.table.singer.t0.50.ratio",
+   "value": "0.310",
+   "type": "decimal",
+   "where": "§8 Table tab:singer, singer, theta = 0.50",
+   "source": {
+    "key": "sr.singer.1499.t0.50.ratio"
+   }
+  },
+  {
+   "id": "sr.table.singer.t0.50.M_null",
+   "value": "12",
+   "type": "int",
+   "where": "§8 Table tab:singer, singer, theta = 0.50",
+   "source": {
+    "key": "sr.singer.1499.t0.50.M_null"
+   }
+  },
+  {
+   "id": "sr.table.bose.m",
+   "value": "2,247,000",
+   "type": "int",
+   "where": "§8 Table tab:singer header",
+   "source": {
+    "key": "sr.bose.1499.m"
+   }
+  },
+  {
+   "id": "sr.table.bose.t0.25.X",
+   "value": "39",
+   "type": "int",
+   "where": "§8 Table tab:singer, bose, theta = 0.25",
+   "source": {
+    "key": "sr.bose.1499.t0.25.X"
+   }
+  },
+  {
+   "id": "sr.table.bose.t0.25.M_alg",
+   "value": "4",
+   "type": "int",
+   "where": "§8 Table tab:singer, bose, theta = 0.25",
+   "source": {
+    "key": "sr.bose.1499.t0.25.M_alg"
+   }
+  },
+  {
+   "id": "sr.table.bose.t0.25.ratio",
+   "value": "0.641",
+   "type": "decimal",
+   "where": "§8 Table tab:singer, bose, theta = 0.25",
+   "source": {
+    "key": "sr.bose.1499.t0.25.ratio"
+   }
+  },
+  {
+   "id": "sr.table.bose.t0.25.M_null",
+   "value": "4",
+   "type": "int",
+   "where": "§8 Table tab:singer, bose, theta = 0.25",
+   "source": {
+    "key": "sr.bose.1499.t0.25.M_null"
+   }
+  },
+  {
+   "id": "sr.table.bose.t0.30.X",
+   "value": "80",
+   "type": "int",
+   "where": "§8 Table tab:singer, bose, theta = 0.30",
+   "source": {
+    "key": "sr.bose.1499.t0.30.X"
+   }
+  },
+  {
+   "id": "sr.table.bose.t0.30.M_alg",
+   "value": "5",
+   "type": "int",
+   "where": "§8 Table tab:singer, bose, theta = 0.30",
+   "source": {
+    "key": "sr.bose.1499.t0.30.M_alg"
+   }
+  },
+  {
+   "id": "sr.table.bose.t0.30.ratio",
+   "value": "0.559",
+   "type": "decimal",
+   "where": "§8 Table tab:singer, bose, theta = 0.30",
+   "source": {
+    "key": "sr.bose.1499.t0.30.ratio"
+   }
+  },
+  {
+   "id": "sr.table.bose.t0.30.M_null",
+   "value": "5",
+   "type": "int",
+   "where": "§8 Table tab:singer, bose, theta = 0.30",
+   "source": {
+    "key": "sr.bose.1499.t0.30.M_null"
+   }
+  },
+  {
+   "id": "sr.table.bose.t0.35.X",
+   "value": "167",
+   "type": "int",
+   "where": "§8 Table tab:singer, bose, theta = 0.35",
+   "source": {
+    "key": "sr.bose.1499.t0.35.X"
+   }
+  },
+  {
+   "id": "sr.table.bose.t0.35.M_alg",
+   "value": "7",
+   "type": "int",
+   "where": "§8 Table tab:singer, bose, theta = 0.35",
+   "source": {
+    "key": "sr.bose.1499.t0.35.M_alg"
+   }
+  },
+  {
+   "id": "sr.table.bose.t0.35.ratio",
+   "value": "0.542",
+   "type": "decimal",
+   "where": "§8 Table tab:singer, bose, theta = 0.35",
+   "source": {
+    "key": "sr.bose.1499.t0.35.ratio"
+   }
+  },
+  {
+   "id": "sr.table.bose.t0.35.M_null",
+   "value": "6",
+   "type": "int",
+   "where": "§8 Table tab:singer, bose, theta = 0.35",
+   "source": {
+    "key": "sr.bose.1499.t0.35.M_null"
+   }
+  },
+  {
+   "id": "sr.table.bose.t0.40.X",
+   "value": "347",
+   "type": "int",
+   "where": "§8 Table tab:singer, bose, theta = 0.40",
+   "source": {
+    "key": "sr.bose.1499.t0.40.X"
+   }
+  },
+  {
+   "id": "sr.table.bose.t0.40.M_alg",
+   "value": "7",
+   "type": "int",
+   "where": "§8 Table tab:singer, bose, theta = 0.40",
+   "source": {
+    "key": "sr.bose.1499.t0.40.M_alg"
+   }
+  },
+  {
+   "id": "sr.table.bose.t0.40.ratio",
+   "value": "0.376",
+   "type": "decimal",
+   "where": "§8 Table tab:singer, bose, theta = 0.40",
+   "source": {
+    "key": "sr.bose.1499.t0.40.ratio"
+   }
+  },
+  {
+   "id": "sr.table.bose.t0.40.M_null",
+   "value": "8",
+   "type": "int",
+   "where": "§8 Table tab:singer, bose, theta = 0.40",
+   "source": {
+    "key": "sr.bose.1499.t0.40.M_null"
+   }
+  },
+  {
+   "id": "sr.table.bose.t0.45.X",
+   "value": "721",
+   "type": "int",
+   "where": "§8 Table tab:singer, bose, theta = 0.45",
+   "source": {
+    "key": "sr.bose.1499.t0.45.X"
+   }
+  },
+  {
+   "id": "sr.table.bose.t0.45.M_alg",
+   "value": "9",
+   "type": "int",
+   "where": "§8 Table tab:singer, bose, theta = 0.45",
+   "source": {
+    "key": "sr.bose.1499.t0.45.M_alg"
+   }
+  },
+  {
+   "id": "sr.table.bose.t0.45.ratio",
+   "value": "0.335",
+   "type": "decimal",
+   "where": "§8 Table tab:singer, bose, theta = 0.45",
+   "source": {
+    "key": "sr.bose.1499.t0.45.ratio"
+   }
+  },
+  {
+   "id": "sr.table.bose.t0.45.M_null",
+   "value": "9",
+   "type": "int",
+   "where": "§8 Table tab:singer, bose, theta = 0.45",
+   "source": {
+    "key": "sr.bose.1499.t0.45.M_null"
+   }
+  },
+  {
+   "id": "sr.table.bose.t0.50.X",
+   "value": "1499",
+   "type": "int",
+   "where": "§8 Table tab:singer, bose, theta = 0.50",
+   "source": {
+    "key": "sr.bose.1499.t0.50.X"
+   }
+  },
+  {
+   "id": "sr.table.bose.t0.50.M_alg",
+   "value": "12",
+   "type": "int",
+   "where": "§8 Table tab:singer, bose, theta = 0.50",
+   "source": {
+    "key": "sr.bose.1499.t0.50.M_alg"
+   }
+  },
+  {
+   "id": "sr.table.bose.t0.50.ratio",
+   "value": "0.310",
+   "type": "decimal",
+   "where": "§8 Table tab:singer, bose, theta = 0.50",
+   "source": {
+    "key": "sr.bose.1499.t0.50.ratio"
+   }
+  },
+  {
+   "id": "sr.table.bose.t0.50.M_null",
+   "value": "13",
+   "type": "int",
+   "where": "§8 Table tab:singer, bose, theta = 0.50",
+   "source": {
+    "key": "sr.bose.1499.t0.50.M_null"
+   }
+  },
+  {
+   "id": "sr.table.ruzsa.m",
+   "value": "2,245,502",
+   "type": "int",
+   "where": "§8 Table tab:singer header",
+   "source": {
+    "key": "sr.ruzsa.1499.m"
+   }
+  },
+  {
+   "id": "sr.table.ruzsa.t0.25.X",
+   "value": "39",
+   "type": "int",
+   "where": "§8 Table tab:singer, ruzsa, theta = 0.25",
+   "source": {
+    "key": "sr.ruzsa.1499.t0.25.X"
+   }
+  },
+  {
+   "id": "sr.table.ruzsa.t0.25.M_alg",
+   "value": "4",
+   "type": "int",
+   "where": "§8 Table tab:singer, ruzsa, theta = 0.25",
+   "source": {
+    "key": "sr.ruzsa.1499.t0.25.M_alg"
+   }
+  },
+  {
+   "id": "sr.table.ruzsa.t0.25.ratio",
+   "value": "0.641",
+   "type": "decimal",
+   "where": "§8 Table tab:singer, ruzsa, theta = 0.25",
+   "source": {
+    "key": "sr.ruzsa.1499.t0.25.ratio"
+   }
+  },
+  {
+   "id": "sr.table.ruzsa.t0.25.M_null",
+   "value": "4",
+   "type": "int",
+   "where": "§8 Table tab:singer, ruzsa, theta = 0.25",
+   "source": {
+    "key": "sr.ruzsa.1499.t0.25.M_null"
+   }
+  },
+  {
+   "id": "sr.table.ruzsa.t0.30.X",
+   "value": "80",
+   "type": "int",
+   "where": "§8 Table tab:singer, ruzsa, theta = 0.30",
+   "source": {
+    "key": "sr.ruzsa.1499.t0.30.X"
+   }
+  },
+  {
+   "id": "sr.table.ruzsa.t0.30.M_alg",
+   "value": "4",
+   "type": "int",
+   "where": "§8 Table tab:singer, ruzsa, theta = 0.30",
+   "source": {
+    "key": "sr.ruzsa.1499.t0.30.M_alg"
+   }
+  },
+  {
+   "id": "sr.table.ruzsa.t0.30.ratio",
+   "value": "0.447",
+   "type": "decimal",
+   "where": "§8 Table tab:singer, ruzsa, theta = 0.30",
+   "source": {
+    "key": "sr.ruzsa.1499.t0.30.ratio"
+   }
+  },
+  {
+   "id": "sr.table.ruzsa.t0.30.M_null",
+   "value": "4",
+   "type": "int",
+   "where": "§8 Table tab:singer, ruzsa, theta = 0.30",
+   "source": {
+    "key": "sr.ruzsa.1499.t0.30.M_null"
+   }
+  },
+  {
+   "id": "sr.table.ruzsa.t0.35.X",
+   "value": "167",
+   "type": "int",
+   "where": "§8 Table tab:singer, ruzsa, theta = 0.35",
+   "source": {
+    "key": "sr.ruzsa.1499.t0.35.X"
+   }
+  },
+  {
+   "id": "sr.table.ruzsa.t0.35.M_alg",
+   "value": "5",
+   "type": "int",
+   "where": "§8 Table tab:singer, ruzsa, theta = 0.35",
+   "source": {
+    "key": "sr.ruzsa.1499.t0.35.M_alg"
+   }
+  },
+  {
+   "id": "sr.table.ruzsa.t0.35.ratio",
+   "value": "0.387",
+   "type": "decimal",
+   "where": "§8 Table tab:singer, ruzsa, theta = 0.35",
+   "source": {
+    "key": "sr.ruzsa.1499.t0.35.ratio"
+   }
+  },
+  {
+   "id": "sr.table.ruzsa.t0.35.M_null",
+   "value": "5",
+   "type": "int",
+   "where": "§8 Table tab:singer, ruzsa, theta = 0.35",
+   "source": {
+    "key": "sr.ruzsa.1499.t0.35.M_null"
+   }
+  },
+  {
+   "id": "sr.table.ruzsa.t0.40.X",
+   "value": "347",
+   "type": "int",
+   "where": "§8 Table tab:singer, ruzsa, theta = 0.40",
+   "source": {
+    "key": "sr.ruzsa.1499.t0.40.X"
+   }
+  },
+  {
+   "id": "sr.table.ruzsa.t0.40.M_alg",
+   "value": "5",
+   "type": "int",
+   "where": "§8 Table tab:singer, ruzsa, theta = 0.40",
+   "source": {
+    "key": "sr.ruzsa.1499.t0.40.M_alg"
+   }
+  },
+  {
+   "id": "sr.table.ruzsa.t0.40.ratio",
+   "value": "0.268",
+   "type": "decimal",
+   "where": "§8 Table tab:singer, ruzsa, theta = 0.40",
+   "source": {
+    "key": "sr.ruzsa.1499.t0.40.ratio"
+   }
+  },
+  {
+   "id": "sr.table.ruzsa.t0.40.M_null",
+   "value": "6",
+   "type": "int",
+   "where": "§8 Table tab:singer, ruzsa, theta = 0.40",
+   "source": {
+    "key": "sr.ruzsa.1499.t0.40.M_null"
+   }
+  },
+  {
+   "id": "sr.table.ruzsa.t0.45.X",
+   "value": "721",
+   "type": "int",
+   "where": "§8 Table tab:singer, ruzsa, theta = 0.45",
+   "source": {
+    "key": "sr.ruzsa.1499.t0.45.X"
+   }
+  },
+  {
+   "id": "sr.table.ruzsa.t0.45.M_alg",
+   "value": "8",
+   "type": "int",
+   "where": "§8 Table tab:singer, ruzsa, theta = 0.45",
+   "source": {
+    "key": "sr.ruzsa.1499.t0.45.M_alg"
+   }
+  },
+  {
+   "id": "sr.table.ruzsa.t0.45.ratio",
+   "value": "0.298",
+   "type": "decimal",
+   "where": "§8 Table tab:singer, ruzsa, theta = 0.45",
+   "source": {
+    "key": "sr.ruzsa.1499.t0.45.ratio"
+   }
+  },
+  {
+   "id": "sr.table.ruzsa.t0.45.M_null",
+   "value": "7",
+   "type": "int",
+   "where": "§8 Table tab:singer, ruzsa, theta = 0.45",
+   "source": {
+    "key": "sr.ruzsa.1499.t0.45.M_null"
+   }
+  },
+  {
+   "id": "sr.table.ruzsa.t0.50.X",
+   "value": "1498",
+   "type": "int",
+   "where": "§8 Table tab:singer, ruzsa, theta = 0.50",
+   "source": {
+    "key": "sr.ruzsa.1499.t0.50.X"
+   }
+  },
+  {
+   "id": "sr.table.ruzsa.t0.50.M_alg",
+   "value": "9",
+   "type": "int",
+   "where": "§8 Table tab:singer, ruzsa, theta = 0.50",
+   "source": {
+    "key": "sr.ruzsa.1499.t0.50.M_alg"
+   }
+  },
+  {
+   "id": "sr.table.ruzsa.t0.50.ratio",
+   "value": "0.233",
+   "type": "decimal",
+   "where": "§8 Table tab:singer, ruzsa, theta = 0.50",
+   "source": {
+    "key": "sr.ruzsa.1499.t0.50.ratio"
+   }
+  },
+  {
+   "id": "sr.table.ruzsa.t0.50.M_null",
+   "value": "9",
+   "type": "int",
+   "where": "§8 Table tab:singer, ruzsa, theta = 0.50",
+   "source": {
+    "key": "sr.ruzsa.1499.t0.50.M_null"
+   }
+  },
+  {
+   "id": "census.instances",
+   "value": "2178",
+   "type": "int",
+   "where": "§8 census",
+   "source": {
+    "file": "data/m5_census_summary.txt",
+    "anchor": "2178 instances"
+   }
+  },
+  {
+   "id": "census.gridpoints",
+   "value": "22",
+   "type": "int",
+   "where": "§8 census",
+   "source": {
+    "none": "N18 §2 (22 grid points with Y <= 10^7); not stored as a number in data/"
+   }
+  },
+  {
+   "id": "census.P1.exact",
+   "value": "153",
+   "type": "int",
+   "where": "§8 census",
+   "source": {
+    "none": "N18 §2 (P1), counted from data/m5_census.csv in M5; not recomputed by reproduce.py"
+   }
+  },
+  {
+   "id": "census.P1.total",
+   "value": "176",
+   "type": "int",
+   "where": "§8 census",
+   "source": {
+    "none": "N18 §2 (P1); not recomputed by reproduce.py"
+   }
+  },
+  {
+   "id": "census.P1.rho",
+   "value": "7.04",
+   "type": "decimal",
+   "where": "§8 census",
+   "source": {
+    "none": "N18 §2 (P1) threshold; not recomputed by reproduce.py"
+   }
+  },
+  {
+   "id": "census.odd.b1.5.X100",
+   "value": "0.733",
+   "type": "decimal",
+   "where": "§8 census (odd variant, beta = 1.5)",
+   "source": {
+    "file": "data/m5_census_summary.txt",
+    "anchor": "odd         b=1.5"
+   }
+  },
+  {
+   "id": "census.odd.b1.5.X300",
+   "value": "0.481",
+   "type": "decimal",
+   "where": "§8 census (odd variant, beta = 1.5)",
+   "source": {
+    "file": "data/m5_census_summary.txt",
+    "anchor": "odd         b=1.5"
+   }
+  },
+  {
+   "id": "census.odd.b1.5.X1000",
+   "value": "0.380",
+   "type": "decimal",
+   "where": "§8 census (odd variant, beta = 1.5)",
+   "source": {
+    "file": "data/m5_census_summary.txt",
+    "anchor": "odd         b=1.5"
+   }
+  },
+  {
+   "id": "census.odd.b1.5.X3000",
+   "value": "0.274",
+   "type": "decimal",
+   "where": "§8 census (odd variant, beta = 1.5)",
+   "source": {
+    "file": "data/m5_census_summary.txt",
+    "anchor": "odd         b=1.5"
+   }
+  },
+  {
+   "id": "census.odd.b1.5.X10000",
+   "value": "0.190",
+   "type": "decimal",
+   "where": "§8 census (odd variant, beta = 1.5)",
+   "source": {
+    "file": "data/m5_census_summary.txt",
+    "anchor": "odd         b=1.5"
+   }
+  },
+  {
+   "id": "census.b2.b2.X100",
+   "value": "0.60",
+   "type": "decimal",
+   "where": "§8 census (local search, beta = 2)",
+   "source": {
+    "none": "|S1 (best)| = 6 on line 40 of data/m5_census_b2_X100_b2.txt, ratio 6/sqrt(100); printed rounded to 2 decimals"
+   }
+  },
+  {
+   "id": "census.b2.b2.X300",
+   "value": "0.35",
+   "type": "decimal",
+   "where": "§8 census (local search, beta = 2)",
+   "source": {
+    "none": "|S1 (best)| = 6 on line 40 of data/m5_census_b2_X300_b2.txt, ratio 6/sqrt(300); printed rounded to 2 decimals"
+   }
+  },
+  {
+   "id": "census.b2.b2.X1000",
+   "value": "0.13",
+   "type": "decimal",
+   "where": "§8 census (local search, beta = 2)",
+   "source": {
+    "none": "|S1 (best)| = 4 on line 40 of data/m5_census_b2_X1000_b2.txt, ratio 4/sqrt(1000); printed rounded to 2 decimals"
+   }
+  },
+  {
+   "id": "census.b2.dmin",
+   "value": "0.6",
+   "type": "decimal",
+   "where": "§8 census (|T| >= 0.6 sqrt Y)",
+   "source": {
+    "none": "search parameter n_min = ceil(0.6 sqrt Y) (N18 §3)"
+   }
+  },
+  {
+   "id": "data.verify.files",
+   "value": "39",
+   "type": "int",
+   "where": "§11 verify",
+   "source": {
+    "key": "verify.summary.files"
+   }
+  },
+  {
+   "id": "data.verify.records",
+   "value": "2583",
+   "type": "int",
+   "where": "§11 verify",
+   "source": {
+    "key": "verify.summary.records_pass"
+   }
+  },
+  {
+   "id": "data.verify.A",
+   "value": "2",
+   "type": "int",
+   "where": "§6 Table (both instances re-verified)",
+   "source": {
+    "key": "verify.m6_A_instances.json.pass"
+   }
+  },
+  {
+   "id": "data.quick.params",
+   "value": "503",
+   "type": "int",
+   "where": "§11 quick (parameters up to 503)",
+   "source": {
+    "none": "reproduce.py quick covers params 101-503 (N31)"
+   }
+  },
+  {
+   "id": "data.runtime.verify",
+   "value": "about 7 minutes",
+   "type": "text",
+   "where": "§11",
+   "source": {
+    "none": "M8 lead re-run: 427 s wall with --jobs 8 (N31: 374 s for 38 files)"
+   }
+  },
+  {
+   "id": "data.runtime.quick",
+   "value": "about 70 seconds",
+   "type": "text",
+   "where": "§11",
+   "source": {
+    "none": "N31: 69 s and 71 s"
+   }
+  },
+  {
+   "id": "data.runtime.full",
+   "value": "2193 seconds",
+   "type": "text",
+   "where": "§11",
+   "source": {
+    "none": "N33 (subagent C, M8): full run 06:45:19-07:21:52, 2193 s, 9 checks, 0 mismatches"
+   }
+  },
+  {
+   "id": "data.cpus",
+   "value": "16",
+   "type": "int",
+   "where": "§11",
+   "source": {
+    "none": "machine used by C (N31)"
+   }
+  },
+  {
+   "id": "data.python",
+   "value": "3.14.8;3.14.6;numpy 2.4.6",
+   "type": "text",
+   "where": "§11 versions",
+   "source": {
+    "none": "N31"
+   }
+  },
+  {
+   "id": "sha256.data/m6_singer_route.csv",
+   "value": "84631819b1424e5eb093682418adc5d3ef525149192388a009944b15fdac9710",
+   "type": "text",
+   "where": "§11 SHA-256 list",
+   "source": {
+    "file": "SHA256SUMS.txt",
+    "anchor": "  data/m6_singer_route.csv"
+   }
+  },
+  {
+   "id": "sha256.data/m6_singer_route_best.json",
+   "value": "ecd83c8ad2d659801b88e132e81fc81705b130c167be51ab77ef8f270d35f3cc",
+   "type": "text",
+   "where": "§11 SHA-256 list",
+   "source": {
+    "file": "SHA256SUMS.txt",
+    "anchor": "  data/m6_singer_route_best.json"
+   }
+  },
+  {
+   "id": "sha256.data/m6_A_instances.json",
+   "value": "b4869852b09335a69510d53ccfeaa1fe7faa553d8568100991484d37b7ec4c91",
+   "type": "text",
+   "where": "§11 SHA-256 list",
+   "source": {
+    "file": "SHA256SUMS.txt",
+    "anchor": "  data/m6_A_instances.json"
+   }
+  },
+  {
+   "id": "sha256.data/m3_checks.txt",
+   "value": "576546d3759b82da2618c539119b1c62216a94fcd7da8202a2747378be73e7fa",
+   "type": "text",
+   "where": "§11 SHA-256 list",
+   "source": {
+    "file": "SHA256SUMS.txt",
+    "anchor": "  data/m3_checks.txt"
+   }
+  },
+  {
+   "id": "sha256.data/m5_census.csv",
+   "value": "fd0e9454bfd3f68c9a3d76dd7603be6b156c6c5f0f557bd5ac16189fa51420b9",
+   "type": "text",
+   "where": "§11 SHA-256 list",
+   "source": {
+    "file": "SHA256SUMS.txt",
+    "anchor": "  data/m5_census.csv"
+   }
+  },
+  {
+   "id": "sha256.data/m5_census_summary.txt",
+   "value": "48903cac886aa6cc2b90530bf2cc7bd49201cd8ddbc0f2201f7a004ea6cd98d2",
+   "type": "text",
+   "where": "§11 SHA-256 list",
+   "source": {
+    "file": "SHA256SUMS.txt",
+    "anchor": "  data/m5_census_summary.txt"
+   }
+  },
+  {
+   "id": "lean.toolchain",
+   "value": "v4.37.0-rc2",
+   "type": "text",
+   "where": "§9, §11",
+   "source": {
+    "file": "lean/README.md",
+    "anchor": "Lean toolchain"
+   }
+  },
+  {
+   "id": "lean.mathlib",
+   "value": "0c200c9b54fe785fbaeea52be8f47c60245788bc",
+   "type": "text",
+   "where": "§9, §11",
+   "source": {
+    "file": "lean/README.md",
+    "anchor": "Mathlib commit"
+   }
+  },
+  {
+   "id": "sha256.prefix.lean/TwoPiece.lean",
+   "value": "0377c227",
+   "type": "text",
+   "where": "§11 (Lean file hash prefix)",
+   "source": {
+    "file": "SHA256SUMS.txt",
+    "anchor": "  lean/TwoPiece.lean"
+   }
+  },
+  {
+   "id": "sha256.prefix.lean/Bridge.lean",
+   "value": "d47109e3",
+   "type": "text",
+   "where": "§11 (Lean file hash prefix)",
+   "source": {
+    "file": "SHA256SUMS.txt",
+    "anchor": "  lean/Bridge.lean"
+   }
+  },
+  {
+   "id": "sha256.prefix.lean/Characterization.lean",
+   "value": "937265e7",
+   "type": "text",
+   "where": "§11 (Lean file hash prefix)",
+   "source": {
+    "file": "SHA256SUMS.txt",
+    "anchor": "  lean/Characterization.lean"
+   }
+  },
+  {
+   "id": "thm54.interval.low",
+   "value": "1.80",
+   "type": "decimal",
+   "where": "§7 Theorem thm:54(c)",
+   "source": {
+    "none": "root of (g^2+d^2-1)x^2 - 2gdx + 1 at d = 1/2, g = 0.95, C = x^2 = 1.799709; computed by code/m7_numbers_build.py; also J2 (orchestrator) and R (M6)"
+   }
+  },
+  {
+   "id": "thm54.interval.high",
+   "value": "23.9",
+   "type": "decimal",
+   "where": "§7 Theorem thm:54(c)",
+   "source": {
+    "none": "as above, C = 23.892310"
+   }
+  },
+  {
+   "id": "thm54.cex.value",
+   "value": "1.096",
+   "type": "decimal",
+   "where": "§7 proof of Theorem thm:54(c) (counterexample to the lower-bound form)",
+   "source": {
+    "none": "exact value 8221/7500 computed by code/m7_numbers_build.py; hypotheses checked on Singer sets q = 101, 199, 307, 401 by the lead (M7, Step 3)"
+   }
+  },
+  {
+   "id": "thm54.cex.delta",
+   "value": "1/5",
+   "type": "text",
+   "where": "§7 proof of Theorem thm:54(c)",
+   "source": {
+    "none": "parameter of R2's counterexample"
+   }
+  },
+  {
+   "id": "thm54.cex.gamma",
+   "value": "0.99",
+   "type": "decimal",
+   "where": "§7 proof of Theorem thm:54(c)",
+   "source": {
+    "none": "parameter of R2's counterexample"
+   }
+  },
+  {
+   "id": "sr.max_excess",
+   "value": "2",
+   "type": "int",
+   "where": "§1.3 Evidence bullet (M_alg exceeds the maximum over one random replicate by at most 2 in every cell; H3 wording)",
+   "source": {
+    "key": "sr.summary.max_excess"
+   }
+  },
+  {
+   "id": "sr.le_null_plus1.intro",
+   "value": "236",
+   "type": "int",
+   "where": "§1.3 Evidence bullet",
+   "source": {
+    "key": "sr.summary.le_null_plus1"
+   }
+  },
+  {
+   "id": "sr.cells.intro",
+   "value": "240",
+   "type": "int",
+   "where": "§1.3 Evidence bullet",
+   "source": {
+    "key": "sr.summary.cells"
+   }
+  },
+  {
+   "id": "census.verify.records",
+   "value": "1430",
+   "type": "int",
+   "where": "§8 census paragraph (re-computed by an independent checker)",
+   "source": {
+    "none": "notes/N18_census.md §6: 22 files data/m5_census_verify_X*_b*.json, 1430 records, all with a G field, 1430 PASS (re-counted by the lead in M7)"
+   }
+  },
+  {
+   "id": "periodic.k_hyp",
+   "value": "40",
+   "type": "int",
+   "where": "§6 Table caption and Theorem thm:periodic (k > max(Q, 40))",
+   "source": {
+    "none": "hypothesis of the theorem, not a computed number"
+   }
+  }
+ ]
+}

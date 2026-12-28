@@ -1,0 +1,56 @@
+Part A: two-piece window identity (N13 §1), exact rationals
+ Mian-Chowla: 211 elements up to 2*10^5, largest 199646; Sidon (diff/sum): True/True
+ MC cap [1, 89442] (beta = 1.5): X = 2000, h = 773, n1 = 35, n2 = 119, tau_S1 = 2668, tau_T = 87310
+   identity exact: True   (both sides = 715798);  sum F^2 via windows = via pairs: True
+   V_S1/h^2 = 0.17213, V_T/h^2 = 0.14282, 2W^x/h^2 = 0.01211, 2M_h/h^2 = 0.24953;  Q = 0.57659
+   corollary (b), exact form with X^beta <= 89442.720: Q <= 1 - 1/h + (n1+n2)/h - n1^2/(X+h) - n2^2/X^beta: True
+ MC cap [1, 89442] (beta = 1.5): X = 2000, h = 400, n1 = 35, n2 = 119, tau_S1 = 2295, tau_T = 86937
+   identity exact: True   (both sides = 221200);  sum F^2 via windows = via pairs: True
+   V_S1/h^2 = 0.26712, V_T/h^2 = 0.25016, 2W^x/h^2 = 0.00626, 2M_h/h^2 = 0.16230;  Q = 0.68584
+   corollary (b), exact form with X^beta <= 89442.720: Q <= 1 - 1/h + (n1+n2)/h - n1^2/(X+h) - n2^2/X^beta: True
+ MC cap [1, 89442] (beta = 1.5): X = 2000, h = 1500, n1 = 35, n2 = 119, tau_S1 = 3395, tau_T = 88037
+   identity exact: True   (both sides = 2479500);  sum F^2 via windows = via pairs: True
+   V_S1/h^2 = 0.12435, V_T/h^2 = 0.09909, 2W^x/h^2 = 0.02400, 2M_h/h^2 = 0.33289;  Q = 0.58032
+   corollary (b), exact form with X^beta <= 89442.720: Q <= 1 - 1/h + (n1+n2)/h - n1^2/(X+h) - n2^2/X^beta: True
+ MC cap [1, 2*10^5] (identity holds for any split): X = 2000, h = 773, n1 = 35, n2 = 176, tau_S1 = 2668, tau_T = 198390
+   identity exact: True   (both sides = 759859);  sum F^2 via windows = via pairs: True
+   V_S1/h^2 = 0.17213, V_T/h^2 = 0.23204, 2W^x/h^2 = 0.01211, 2M_h/h^2 = 0.24011;  Q = 0.65639
+   corollary (b), exact form with X^beta <= 200000.000: Q <= 1 - 1/h + (n1+n2)/h - n1^2/(X+h) - n2^2/X^beta: True
+ T0(719)+1 (beta = 1.25): X = 65536, h = 1500, n1 = 46, n2 = 673, tau_S1 = 66797, tau_T = 967159
+   identity exact: True   (both sides = 3327000);  sum F^2 via windows = via pairs: True
+   V_S1/h^2 = 0.00111, V_T/h^2 = 0.07584, 2W^x/h^2 = 0.00000, 2M_h/h^2 = 0.90173;  Q = 0.97868
+   corollary (b): d1 = 0.1797, d2 = 0.7021, d1^2+d2^2 = 0.5253, err = 0.5425;  Q <= 1 - d1^2 - d2^2 + err exactly: True
+ T0(719)+1 (beta = 1.25): X = 65536, h = 4099, n1 = 46, n2 = 673, tau_S1 = 69396, tau_T = 969758
+   identity exact: True   (both sides = 19744883);  sum F^2 via windows = via pairs: True
+   V_S1/h^2 = 0.00141, V_T/h^2 = 0.01094, 2W^x/h^2 = 0.00069, 2M_h/h^2 = 0.66457;  Q = 0.67762
+   corollary (b): d1 = 0.1797, d2 = 0.7021, d1^2+d2^2 = 0.5253, err = 0.2403;  Q <= 1 - d1^2 - d2^2 + err exactly: True
+ T0(719)+1 (beta = 1.25): X = 65536, h = 30000, n1 = 46, n2 = 673, tau_S1 = 95297, tau_T = 995659
+   identity exact: True   (both sides = 921540000);  sum F^2 via windows = via pairs: True
+   V_S1/h^2 = 0.00483, V_T/h^2 = 0.00859, 2W^x/h^2 = 0.00484, 2M_h/h^2 = 0.52856;  Q = 0.54683
+   corollary (b): d1 = 0.1797, d2 = 0.7021, d1^2+d2^2 = 0.5253, err = 0.1018;  Q <= 1 - d1^2 - d2^2 + err exactly: True
+ Part A all identities exact: True
+
+Part B: one sample of the random two-piece model (N13 §2), X = 10^4, beta = 3/2, d1 = d2 = 2^(-1/2), h = 3000
+ |S1| = 69 (mean 70.7), |T| = 678 (mean 700.0)
+ mean r_S(d) over 1 <= d < h: 0.8613 (exact expectation formula: 0.9268)
+ d < h with r_S(d) >= 2: 625 of 2999 (0.208; Poisson heuristic with the same mean: 0.237)
+ sum_(d<h) C(r_S(d),2) = 1163  (heuristic (h-1) E[r]^2/2 = 1288)
+ sum_(d<h) (h-d) r_S(d) / (h(h-1)/2) = 0.8857   (a Sidon set has <= 1)
+ the sample is Sidon: False
+
+Part C: beta > 2 splice construction (N13 §4)
+ X = 100, beta = 5/2, floor(X^beta) = 100000: q1 = 7 (|V| = 8), q2 = 223 (|W| = 223, m = 49728), deleted 25 (<= C(|V|,2) = 28: True)
+   union Sidon (diff and sum): True; inside [1, X^beta]: True; S[X]^2/X = 0.6400; S[X^beta]^2/X^beta >= 0.4244 (target 1/2 as X -> infinity)
+ X = 64, beta = 7/3, floor(X^beta) = 16384: q1 = 7 (|V| = 8), q2 = 89 (|W| = 89, m = 7920), deleted 25 (<= C(|V|,2) = 28: True)
+   union Sidon (diff and sum): True; inside [1, X^beta]: True; S[X]^2/X = 1.0000; S[X^beta]^2/X^beta >= 0.3164 (target 1/2 as X -> infinity)
+ X = 400, beta = 9/4, floor(X^beta) = 715541: q1 = 19 (|V| = 20), q2 = 593 (|W| = 593, m = 351648), deleted 170 (<= C(|V|,2) = 190: True)
+   union Sidon (diff and sum): True; inside [1, X^beta]: True; S[X]^2/X = 1.0000; S[X^beta]^2/X^beta >= 0.2743 (target 1/2 as X -> infinity)
+ Part C all checks pass: True
+
+Part D: LTS step R2.H2.R2.H1.R1.H1.R1.H2.R1, hypothesis H2, against the N7 chain (N13 §6); d = 3, J = 12, first block only
+ start: T0(37)+1, a = 37; 2^J < 4a^2: True; 1000 d a^2 < (1000 d - 1) 2^J: True; C 2^J < a^2 J holds exactly for C <= 4
+ block 1: p = 8209, Y = 134775362, block in [134779459, 269554820], union of 8246 elements Sidon (differences / sums): True / True
+ shells k with E(k) >= 1/20: [27]; E there = [0.4943]
+ for every n = 0..28: 6d(1 + sum E) >= sum 1/(J+i+1), i.e. H2's conclusion fails: True; smallest margin 17.212 at n = 15
+
+runtime 23.3 s

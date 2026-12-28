@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this note, its data or its code, please cite it as below."
+title: "Barriers for averaging arguments and the two-scale problem for Sidon sets (around Erdős Problems #1191 and #329)"
+type: software
+authors:
+  - family-names: "Bakeas"
+    given-names: "Vasileios"
+    affiliation: "University of Thessaly"
+    orcid: "https://orcid.org/0009-0002-9714-9372"
+repository-code: "https://github.com/Bakeas/erdos-1191-two-scales"
+# Code (code/, reproduce.py, lean/): Apache-2.0. The text of the note (paper/) and the data (data/) are licensed CC-BY-4.0.
+# See README.md, section "Licences", and NOTICE.
+license: "Apache-2.0"
+version: "1.0.0"
+keywords:
+  - "Sidon sets"
+  - "Erdos problems"
+  - "additive combinatorics"

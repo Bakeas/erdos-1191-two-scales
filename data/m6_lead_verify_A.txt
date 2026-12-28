@@ -1,0 +1,4 @@
+M6 Step 3: lead's re-verification of A's instances (2026-12-28). Command: python -X utf8 code/m5_verify.py data/m6_A_instances.json (about 4 s)
+PASS A1 periodic placement k=7 q*=28 q1=11 q2=401 | d1^2 = 9/35 ~ 0.2571; (|T|/sqrt Y)^2 = 15842/80745 ~ 0.1962
+PASS A1 periodic placement k=13 q*=52 q1=29 q2=2707 | d1^2 = 225/884 ~ 0.2545; (|T|/sqrt Y)^2 = 5978025/29329352 ~ 0.2038
+ALL PASS

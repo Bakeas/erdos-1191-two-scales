@@ -1,0 +1,18 @@
+M6 S: exhaustive multiplier groups (u with uD a translate of D), code/m6_singer_route.py multipliers
+singer 5: m=31 |Z_m^*|=30 |multiplier group|=3; <h0> subset of it: True; -1 multiplier: False; |H|=6
+singer 7: m=57 |Z_m^*|=36 |multiplier group|=3; <h0> subset of it: True; -1 multiplier: False; |H|=6
+singer 11: m=133 |Z_m^*|=108 |multiplier group|=3; <h0> subset of it: True; -1 multiplier: False; |H|=6
+singer 13: m=183 |Z_m^*|=120 |multiplier group|=3; <h0> subset of it: True; -1 multiplier: False; |H|=6
+singer 31: m=993 |Z_m^*|=660 |multiplier group|=3; <h0> subset of it: True; -1 multiplier: False; |H|=6
+singer 101: m=10303 |Z_m^*|=10302 |multiplier group|=3; <h0> subset of it: True; -1 multiplier: False; |H|=6
+bose 5: m=24 |Z_m^*|=8 |multiplier group|=2; <h0> subset of it: True; -1 multiplier: False; |H|=4
+bose 7: m=48 |Z_m^*|=16 |multiplier group|=2; <h0> subset of it: True; -1 multiplier: False; |H|=4
+bose 11: m=120 |Z_m^*|=32 |multiplier group|=2; <h0> subset of it: True; -1 multiplier: False; |H|=4
+bose 13: m=168 |Z_m^*|=48 |multiplier group|=2; <h0> subset of it: True; -1 multiplier: False; |H|=4
+bose 31: m=960 |Z_m^*|=256 |multiplier group|=2; <h0> subset of it: True; -1 multiplier: False; |H|=4
+bose 101: m=10200 |Z_m^*|=2560 |multiplier group|=2; <h0> subset of it: True; -1 multiplier: False; |H|=4
+ruzsa 7: m=42 |Z_m^*|=12 |multiplier group|=6; <h0> subset of it: True; -1 multiplier: False; |H|=12
+ruzsa 11: m=110 |Z_m^*|=40 |multiplier group|=10; <h0> subset of it: True; -1 multiplier: False; |H|=20
+ruzsa 13: m=156 |Z_m^*|=48 |multiplier group|=12; <h0> subset of it: True; -1 multiplier: False; |H|=24
+ruzsa 31: m=930 |Z_m^*|=240 |multiplier group|=30; <h0> subset of it: True; -1 multiplier: False; |H|=60
+ruzsa 101: m=10100 |Z_m^*|=4000 |multiplier group|=100; <h0> subset of it: True; -1 multiplier: False; |H|=200
