@@ -12,6 +12,7 @@ repository-code: "https://github.com/Bakeas/erdos-1191-two-scales"
 # See README.md, section "Licences", and NOTICE.
 license: "Apache-2.0"
 version: "1.0.0"
+doi: "10.5281/zenodo.25728928"
 keywords:
   - "Sidon sets"
   - "Erdos problems"

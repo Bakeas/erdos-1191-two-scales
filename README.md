@@ -2,7 +2,7 @@
 
 Note, data, code and Lean files. Version 1.0.0.
 Author: Vasileios Bakeas (ORCID 0009-0002-9714-9372).
-Repository: https://github.com/Bakeas/erdos-1191-two-scales. Zenodo DOI: to be added after the release of v1.0.0.
+Repository: https://github.com/Bakeas/erdos-1191-two-scales. Zenodo DOI of v1.0.0: https://doi.org/10.5281/zenodo.25728928
 Licences: code and Lean files under the Apache License 2.0; the note and the data under CC BY 4.0; see
 [Licences](#licences) below.
 
